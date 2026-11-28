@@ -50,8 +50,18 @@ function applyCategorySale(p) {
   return { ...p, price: Math.round(p.price * (1 - pct / 100)), old: p.price, tag: `-${pct}%`, sale: pct };
 }
 
+// عرض بعداد (PRODUCT_DEALS في data.js): قبل "until" السعر زي اللوحة + عداد، وبعده السعر بيبقى "after".
+// بيتطبق بس لو سعر اللوحة لسه = سعر العرض (لو اتغيّر من اللوحة، اللوحة هي اللي بتمشي). المتجر بس، مش اللوحة.
+function applyDeal(p) {
+  const { dealUntil, dealAfter, ...q } = p;
+  const d = !IN_ADMIN && typeof PRODUCT_DEALS !== "undefined" && PRODUCT_DEALS[q.id];
+  if (!d || q.price !== d.price) return q;
+  if (Date.now() < Date.parse(d.until)) return { ...q, dealUntil: d.until, dealAfter: d.after };
+  return { ...q, price: d.after, old: q.old > d.after ? q.old : null };
+}
+
 function normalizeProduct(p) {
-  return applyCategorySale({
+  return applyCategorySale(applyDeal({
     brand: "", desc: "", highlights: [], options: {}, specs: {}, images: [], old: null, tag: "",
     rating: 5, reviews: 0, stock: 0, active: true,
     ...p,
@@ -59,7 +69,7 @@ function normalizeProduct(p) {
     cat: productCategory(p),
     icon: p.icon || CATEGORY_ICONS[productCategory(p)] || "📦",
     tint: p.tint || CATEGORY_TINTS[productCategory(p)] || "rgba(10,132,255,.3)",
-  });
+  }));
 }
 
 function setProducts(list) {

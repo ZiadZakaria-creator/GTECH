@@ -195,6 +195,7 @@ function renderDetail(p) {
           <b>${fmt(p.price)}</b>
           ${p.old ? `<del>${fmt(p.old)}</del><span class="save">وفّر ${fmt(p.old - p.price)} (${num(off)}%)</span>` : ""}
         </div>
+        ${soldOut ? "" : dealTimer(p, true)}
         <p class="pd__terms">💵 الدفع عند الاستلام · 🚚 توصيل القاهرة والجيزة</p>
         ${(() => {
           const b = typeof BUNDLES !== "undefined" && BUNDLES.find((x) => x.items.includes(p.id) && bundleAvailable(x));

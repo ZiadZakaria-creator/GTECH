@@ -20,6 +20,14 @@ const FS = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/
 
 // نفس عرض القسم اللي في data.js (CATEGORY_SALES) عشان السعر في جوجل يطابق المتجر
 const CATEGORY_SALES = JSON.parse(readFileSync("data.js", "utf8").match(/const CATEGORY_SALES = (\{[^}]*\});/)?.[1] || "{}");
+// عروض بعداد (PRODUCT_DEALS في data.js): بعد آخر يوم السعر في جوجل بيبقى "after" زي المتجر، وقبلها priceValidUntil = آخر العرض
+const PRODUCT_DEALS = JSON.parse(readFileSync("data.js", "utf8").match(/const PRODUCT_DEALS = (\{[\s\S]*?\n\});/)?.[1] || "{}");
+const dealPrice = (p) => {
+  const d = PRODUCT_DEALS[p.id];
+  if (!d || p.price !== d.price) return p;
+  if (Date.now() < Date.parse(d.until)) return { ...p, dealUntil: d.until };
+  return { ...p, price: d.after, old: p.old > d.after ? p.old : null };
+};
 const CATEGORIES = Object.fromEntries(
   [...readFileSync("data.js", "utf8").match(/const categories = \{([\s\S]*?)\};/)[1].matchAll(/(\w+):\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
 
@@ -172,7 +180,7 @@ let DUP_NAMES = new Set(); // أسماء منتجات متكررة (نفس ال�
 
 function productPage(template, p, images, reviews = []) {
   const url = `${SITE}p/${p.id}.html`;
-  p = { ...p, cat: productCategory(p) };
+  p = dealPrice({ ...p, cat: productCategory(p) });
   const sale = Number(CATEGORY_SALES[p.cat]) || 0;
   if (sale && p.price > 0) p = { ...p, old: p.price, price: Math.round(p.price * (1 - sale / 100)) };
   const cat = CATEGORIES[p.cat] || "منتجات";
@@ -208,6 +216,7 @@ function productPage(template, p, images, reviews = []) {
       url,
       priceCurrency: "EGP",
       price: p.price,
+      ...(p.dealUntil && { priceValidUntil: p.dealUntil.slice(0, 10) }),
       availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: "GTECH MASR" },
@@ -332,6 +341,7 @@ const CATEGORY_SEO = {
 const BRAND_NAMES = { HYPERX: "HyperX", "WESTERN DIGITAL": "WD", GAMESIR: "GameSir", "T-DAGGER": "T-Dagger", JBL: "JBL", AULA: "AULA", SODO: "SODO", JEDEL: "JeDEL", "COUGAR-EGY": "Cougar" };
 const brandName = (b) => BRAND_NAMES[b] || b.toLowerCase().replace(/(^|[\s-])\S/g, (m) => m.toUpperCase());
 const salePrice = (p) => {
+  p = dealPrice(p);
   const sale = Number(CATEGORY_SALES[productCategory(p)]) || 0;
   return sale && p.price > 0 ? Math.round(p.price * (1 - sale / 100)) : p.price;
 };

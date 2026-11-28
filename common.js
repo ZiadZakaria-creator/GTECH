@@ -30,6 +30,35 @@ const bellIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 
 
 const stars = (r) => "★".repeat(Math.round(r)) + "☆".repeat(5 - Math.round(r));
 
+// ============ عداد العرض (PRODUCT_DEALS في data.js) ============
+// الوقت الباقي على آخر العرض الحقيقي، وبعده السعر بيتغير لوحده (applyDeal في catalog.js)
+const DEAL_UNITS = [["يوم", 86400], ["ساعة", 3600], ["دقيقة", 60], ["ثانية", 1]];
+function dealTimer(p, big = false) {
+  if (!p.dealUntil) return "";
+  return `<div class="deal-timer ${big ? "deal-timer--big" : ""}" data-until="${escapeHtml(p.dealUntil)}" role="timer" aria-label="العرض بيخلص بعد">
+      ${big ? `<span class="deal-timer__label">⏳ العرض بيخلص بعد</span>` : ""}
+      <div class="deal-timer__boxes">${DEAL_UNITS.map(([u]) => `<span><b>--</b><small>${u}</small></span>`).join("")}</div>
+      ${big && p.dealAfter ? `<span class="deal-timer__after">بعدها السعر هيبقى ${fmt(p.dealAfter)}</span>` : ""}
+    </div>`;
+}
+function tickDealTimers() {
+  const now = Date.now();
+  let ended = false;
+  for (const el of document.querySelectorAll(".deal-timer[data-until]")) {
+    let left = Math.max(0, Math.floor((Date.parse(el.dataset.until) - now) / 1000));
+    if (!left) ended = true;
+    el.querySelectorAll(".deal-timer__boxes b").forEach((b, i) => {
+      const v = Math.floor(left / DEAL_UNITS[i][1]);
+      left -= v * DEAL_UNITS[i][1];
+      const t = num(v).padStart(2, num(0));
+      if (b.textContent !== t) b.textContent = t;
+    });
+  }
+  // العرض خلص والصفحة مفتوحة ← نعيد التحميل عشان السعر الجديد يظهر في كل حتة (السلة كمان)
+  if (ended && !tickDealTimers.reloaded) { tickDealTimers.reloaded = true; setTimeout(() => location.reload(), 1500); }
+}
+if (typeof PRODUCT_DEALS !== "undefined" && Object.keys(PRODUCT_DEALS).length) setInterval(tickDealTimers, 500);
+
 // ============ كارت المنتج ============
 // كارت بسيط: صورة كبيرة + الاسم في سطرين بالكتير + السعر + زرار واحد
 function productCard(p, i = 0) {
@@ -46,6 +75,7 @@ function productCard(p, i = 0) {
       <div class="product__body">
         <h3 class="product__name"><a href="${url}" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</a></h3>
         ${typeof ratingHtml === "function" ? ratingHtml(p.id) : ""}
+        ${inStock(p) ? dealTimer(p) : ""}
         <div class="product__foot">
           <div class="product__price">
             ${p.old ? `<del>${fmt(p.old)}</del>` : ""}

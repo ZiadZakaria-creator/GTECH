@@ -570,6 +570,21 @@ html body .toast.toast--top.show { transform: translate(-50%, 0); }
 .pd__price del { color: var(--muted); font-size: 1.1rem; }
 .save { padding: 3px 12px; border-radius: 999px; background: rgba(255,77,109,.14); color: var(--danger); font-weight: 700; font-size: .88rem; }
 
+/* عداد العرض (PRODUCT_DEALS في data.js) */
+.deal-timer { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.deal-timer__boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; direction: rtl; }
+.deal-timer__boxes span { display: flex; flex-direction: column; align-items: center; padding: 5px 2px; border-radius: 8px;
+  background: rgba(255,77,109,.1); border: 1px solid rgba(255,77,109,.28); line-height: 1.1; }
+.deal-timer__boxes b { font-size: .98rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.deal-timer__boxes small { font-size: .68rem; color: var(--muted); }
+.deal-timer--big { margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px; background: rgba(255,77,109,.06); border: 1px solid rgba(255,77,109,.25); max-width: 420px; }
+.deal-timer__label { font-weight: 800; color: var(--danger-text); font-size: .95rem; }
+.deal-timer--big .deal-timer__boxes { gap: 8px; }
+.deal-timer--big .deal-timer__boxes span { padding: 8px 4px; background: var(--surface); border-color: var(--border); }
+.deal-timer--big .deal-timer__boxes b { font-size: 1.5rem; }
+.deal-timer--big .deal-timer__boxes small { font-size: .8rem; }
+.deal-timer__after { font-size: .85rem; color: var(--muted); }
+
 .pd__highlights { display: grid; gap: 8px; margin: 22px 0; }
 .pd__highlights li { position: relative; padding-inline-start: 28px; color: var(--text-2); }
 .pd__highlights li::before {
