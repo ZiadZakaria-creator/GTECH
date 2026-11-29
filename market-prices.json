@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-29",
  "note": "سيجما و2B (عن طريق Qarenly) بيتحدّثوا أوتوماتيك مع كل نشر. الباقي من نتايج البحث. افتح اللينك واتأكد قبل ما تطبّق.",
  "trusted": [
   "Games2Egypt",
@@ -14,8 +14,10 @@
   "14": [
    {
     "store": "Amazon.eg",
-    "price": 990,
-    "url": "https://www.amazon.eg/-/en/Logitech-LightSync-Gaming-Grade-Sensor-Computer/dp/B092ZP78R5"
+    "price": 915,
+    "url": "https://www.amazon.eg/-/en/Logitech-LightSync-Gaming-Grade-Sensor-Computer/dp/B092ZP78R5",
+    "note": "السعر من Pricena",
+    "checked": "2026-11-29"
    },
    {
     "store": "Pricena",
@@ -34,7 +36,7 @@
     "store": "Noon",
     "price": 899,
     "note": "السعر من Pricena",
-    "checked": "2026-11-21"
+    "checked": "2026-11-29"
    }
   ],
   "15": [
@@ -305,7 +307,7 @@
     "store": "2B",
     "price": 3639,
     "url": "https://2b.com.eg/en/audio/logitech-g435-lightspeed-wireless-rgb-gaming-headset-emea-981-001050-black.html",
-    "checked": "2026-11-11"
+    "checked": "2026-11-29"
    },
    {
     "store": "Games2Egypt",
@@ -620,7 +622,7 @@
     "store": "Jumia",
     "price": 2399,
     "url": "https://www.jumia.com.eg/logitech-mouse-gaming-logitech-g502-910-005471-131932950.html",
-    "checked": "2026-11-21"
+    "checked": "2026-11-29"
    }
   ],
   "78": [
@@ -636,7 +638,7 @@
     "store": "Games2Egypt",
     "price": 4199,
     "url": "https://www.games2egypt.com/Product/24887/dualsense-ps5-controller-white",
-    "checked": "2026-11-23"
+    "checked": "2026-11-29"
    },
    {
     "store": "Games2Egypt",
@@ -755,7 +757,7 @@
     "store": "Amazon.eg",
     "price": 4374,
     "note": "السعر من Pricena",
-    "checked": "2026-11-23"
+    "checked": "2026-11-29"
    }
   ],
   "95": [
@@ -774,7 +776,7 @@
     "price": 8559,
     "url": "https://www.gamesworldegypt.com/hyperx-cloud-iii-s-wireless-gaming-headset-black-red",
     "stock": "out",
-    "checked": "2026-11-21"
+    "checked": "2026-11-29"
    },
    {
     "store": "Sigma",
@@ -787,7 +789,7 @@
     "store": "2B",
     "price": 8039,
     "url": "https://2b.com.eg/en/hyperx-cloud-iii-s-wireless-gaming-headset-a59z0aa-black-red.html",
-    "checked": "2026-11-25"
+    "checked": "2026-11-29"
    }
   ],
   "96": [
@@ -824,7 +826,7 @@
     "price": 4307,
     "url": "https://www.noon.com/egypt-en/dualsense-wireless-ps5-controller-grey-camouflage-official-version/N53358520A/p/",
     "note": "السعر من موقع مقارنة",
-    "checked": "2026-11-23"
+    "checked": "2026-11-29"
    }
   ],
   "100": [
@@ -1041,17 +1043,17 @@
   "91": "2026-11-27",
   "109": "2026-11-15",
   "110": "2026-11-15",
-  "74": "2026-11-15",
-  "71": "2026-11-15",
+  "74": "2026-11-29",
+  "71": "2026-11-29",
   "75": "2026-11-15",
-  "76": "2026-11-15",
+  "76": "2026-11-29",
   "72": "2026-11-15",
   "77": "2026-11-15",
   "36": "2026-11-15",
   "41": "2026-11-15",
-  "43": "2026-11-15",
+  "43": "2026-11-29",
   "34": "2026-11-15",
-  "23": "2026-11-15",
+  "23": "2026-11-29",
   "24": "2026-11-15",
   "48": "2026-11-15",
   "103": "2026-11-17",
@@ -1094,18 +1096,19 @@
   "26": "2026-11-21",
   "50": "2026-11-21",
   "89": "2026-11-21",
-  "14": "2026-11-21",
-  "27": "2026-11-21",
-  "35": "2026-11-25",
-  "68": "2026-11-25",
-  "95": "2026-11-25",
+  "14": "2026-11-29",
+  "27": "2026-11-29",
+  "35": "2026-11-29",
+  "68": "2026-11-29",
+  "95": "2026-11-29",
   "102": "2026-11-23",
   "104": "2026-11-23",
   "105": "2026-11-23",
-  "44": "2026-11-23",
-  "81": "2026-11-23",
-  "94": "2026-11-23",
-  "98": "2026-11-23",
-  "100": "2026-11-23"
+  "44": "2026-11-29",
+  "81": "2026-11-29",
+  "94": "2026-11-29",
+  "98": "2026-11-29",
+  "100": "2026-11-23",
+  "114": "2026-11-29"
  }
 }
