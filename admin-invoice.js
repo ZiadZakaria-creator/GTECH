@@ -61,7 +61,7 @@ function invoiceHtml(o) {
   const dueLabel = cancelled ? "الطلب ده اتلغى" : paid ? "اتدفع بالكامل" : isCod ? "المطلوب دفعه عند الاستلام" : "المطلوب تحويله";
   const payNote = cancelled ? "مفيش أي مبلغ مطلوب."
     : paid ? `اتدفع بـ${escapeHtml(o.payment?.label || "")}${o.payment?.paidAt ? ` يوم ${new Date(o.payment.paidAt).toLocaleDateString("ar-EG", { day: "numeric", month: "long" })}` : ""}، والمندوب مش هيحصّل أي فلوس.`
-    : isCod ? "تقدر تفتح الشحنة وتتأكد منها قبل ما تدفع."
+    : isCod ? "بتدفع للمندوب الأول وبعدها تفتح الشحنة وتتأكد منها، ولو فيه أي مشكلة كلمنا على واتساب على طول."
     : "طلبك بيتأكد أول ما التحويل يوصلنا.";
 
   return `
