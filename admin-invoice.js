@@ -221,3 +221,74 @@ function printInvoice(o) {
   const ready = document.fonts?.load ? Promise.all(["400 13px \"IBM Plex Sans Arabic\"", "700 13px \"IBM Plex Sans Arabic\""].map((f) => document.fonts.load(f))) : Promise.resolve();
   Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]).catch(() => {}).then(() => window.print());
 }
+
+// ============ ملصق الشحنة (بيتلزق على الكيس من برّه) ============
+// زرار "🏷 ملصق الشحنة" في تفاصيل الطلب: بيانات المستلم كبيرة وواضحة للمندوب + مبلغ التحصيل + المرسل.
+// مقاسه 14.8 × 10.5 سم (A6 بالعرض) فوق صفحة A4 وحواليه خط قص. أبيض وأسود عشان يطلع كويس على أي طابعة.
+// مابنكتبش أسماء المنتجات من برّه (أمان الشحنة)، بس عدد القطع.
+function labelHtml(o) {
+  const c = o.customer || {};
+  const a = o.address || {};
+  const t = o.totals || {};
+  const paid = o.payment?.status === "paid";
+  const isCod = o.payment?.method === "cod" || /الاستلام/.test(o.payment?.label || "");
+  const due = paid || !isCod ? 0 : Number(t.total || 0);
+  const pieces = (o.items || []).reduce((s, i) => s + (Number(i.qty) || 1), 0) || 1;
+  const date = new Date(o.createdAt).toLocaleDateString("ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" });
+  const track = o.shipment?.trackingNumber;
+  const site = siteUrl("").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return `
+  <article class="lbl" dir="rtl">
+    <header class="lbl__top">
+      <div class="lbl__brand"><span class="lbl__logo">G</span><div><b>GTECH MASR</b><small dir="ltr">${escapeHtml(site)}</small></div></div>
+      <div class="lbl__order"><small>رقم الطلب</small><b dir="ltr">${escapeHtml(o.id)}</b><small>${date}</small></div>
+    </header>
+
+    <section class="lbl__to">
+      <span class="lbl__tag">إلى · المستلم</span>
+      <p class="lbl__name">${escapeHtml(c.name || "")}</p>
+      <p class="lbl__phone" dir="ltr">${escapeHtml(c.phone || "")}</p>
+      <p class="lbl__addr">${escapeHtml([a.street, a.city, a.gov].filter(Boolean).join("، "))}</p>
+      ${a.notes ? `<p class="lbl__note">📍 ${escapeHtml(a.notes)}</p>` : ""}
+    </section>
+
+    <section class="lbl__row">
+      <div class="lbl__cod ${due ? "" : "lbl__cod--paid"}">
+        <small>${due ? "المطلوب تحصيله من العميل" : "مدفوع"}</small>
+        <b>${due ? `${due.toLocaleString("en-US")} <span>ج.م</span>` : "لا يُحصّل أي مبلغ"}</b>
+      </div>
+      <div class="lbl__meta">
+        <p><small>عدد القطع</small><b>${pieces}</b></p>
+        <p><small>الشحن</small><b>${escapeHtml(o.shipping?.label || "—")}</b></p>
+        ${track ? `<p><small>رقم الشحنة</small><b dir="ltr">${escapeHtml(track)}</b></p>` : ""}
+      </div>
+    </section>
+
+    <footer class="lbl__from">
+      <p><span class="lbl__tag">من · المرسل</span> <b>${INVOICE_STORE.name}</b> · <span dir="ltr">${INVOICE_STORE.phone}</span></p>
+      <p class="lbl__hint">📞 من فضلك كلّم العميل قبل ما توصل</p>
+    </footer>
+  </article>`;
+}
+
+function printLabel(o) {
+  if (!o) return;
+  let el = document.getElementById("invoice");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "invoice";
+    document.body.appendChild(el);
+  }
+  el.innerHTML = `<div class="lbl-sheet">${labelHtml(o)}<p class="lbl-cut">✂ قص على الخط والزق الملصق على الكيس من برّه</p></div>`;
+  const prevTitle = document.title;
+  document.title = `ملصق ${o.id}`;
+  document.body.classList.add("printing-invoice");
+  const done = () => {
+    document.body.classList.remove("printing-invoice");
+    document.title = prevTitle;
+    removeEventListener("afterprint", done);
+  };
+  addEventListener("afterprint", done);
+  const ready = document.fonts?.load ? Promise.all(["400 13px \"IBM Plex Sans Arabic\"", "700 13px \"IBM Plex Sans Arabic\""].map((f) => document.fonts.load(f))) : Promise.resolve();
+  Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]).catch(() => {}).then(() => window.print());
+}

@@ -534,7 +534,10 @@ function openOrder(id, show = true) {
       ${paymentBlock(o)}
     </section>
 
-    <button class="btn btn--ghost btn--block" id="printBtn">🖨 طباعة الفاتورة</button>`;
+    <div class="od-print">
+      <button class="btn btn--ghost btn--block" id="printBtn">🖨 طباعة الفاتورة</button>
+      <button class="btn btn--ghost btn--block" id="labelBtn" title="ملصق فيه اسم المستلم ورقمه وعنوانه ومبلغ التحصيل، تلزقه على الكيس من برّه للمندوب">🏷 ملصق الشحنة</button>
+    </div>`;
 
   if (isTransfer(o.payment.method)) loadProof(o.id);
 
@@ -643,6 +646,7 @@ document.addEventListener("keydown", (e) => e.key === "Escape" && closeOrder());
 
 $("#drawerBody").addEventListener("click", async (e) => {
   if (e.target.id === "printBtn") return printInvoice(orders.find((x) => x.id === openId));
+  if (e.target.id === "labelBtn") return printLabel(orders.find((x) => x.id === openId));
   if (e.target.closest("[data-edit-ship]") && openId) return editShipping(orders.find((x) => x.id === openId));
   const b = e.target.closest("[data-set-status]");
   if (!b || !openId) return;
