@@ -446,6 +446,28 @@ function openOrder(id, show = true) {
     `رد علينا برقم الاختيار، وشكراً لتفهّم حضرتك 🙏`,
   ].join("\n");
 
+  // العميل اختار شحن سريع ومش متاح دلوقتي: نعرض عليه الشحن العادي بسعره والإجمالي الجديد، أو الإلغاء.
+  // لو وافق: «✏️ تعديل» جنب الشحن تحت بيحوّل الطلب لشحن عادي ويحسب الإجمالي لوحده
+  const isExpress = o.shipping?.method === "express";
+  const stdFee = typeof shipCost === "function" ? shipCost(a.gov, "standard", t.subtotal) : null;
+  const stdTotal = stdFee == null ? null : t.subtotal - (t.discount || 0) + stdFee;
+  const expressMsg = isExpress ? [
+    `أهلاً ${c.name} 👋`,
+    `معاك GTECH MASR بخصوص طلبك رقم ${o.id} 📦`,
+    ``,
+    `حضرتك اخترت الشحن السريع (24 ساعة)، وللأسف الشحن السريع مش متاح حالياً على طلبك 😔`,
+    `المتاح دلوقتي الشحن العادي، وبيوصل خلال 2 لـ 4 أيام عمل.`,
+    stdFee == null ? null : ``,
+    stdFee == null ? null : `🚚 الشحن العادي: ${stdFee ? egpTxt(stdFee) : "مجاناً"} بدل ${egpTxt(t.shipping || 0)}`,
+    stdTotal == null ? null : `💵 الإجمالي الجديد: ${egpTxt(stdTotal)}${paid ? "" : " (بتدفعه للمندوب عند الاستلام)"}`,
+    ``,
+    `اختار اللي يناسبك:`,
+    `1️⃣ نكمّل بالشحن العادي`,
+    `2️⃣ نلغي الطلب${paid ? " ونرجّعلك المبلغ كامل خلال 3 لـ 7 أيام عمل" : " من غير أي مصاريف"}`,
+    ``,
+    `رد علينا برقم الاختيار، ونعتذر عن الإزعاج 🙏`,
+  ].filter((l) => l !== null).join("\n") : "";
+
   $("#drawerTitle").innerHTML = `طلب <span class="mono">${escapeHtml(o.id)}</span>`;
   $("#drawerBody").innerHTML = `
     <div class="od-status">
@@ -469,6 +491,7 @@ function openOrder(id, show = true) {
         ${shipMsg ? `<a class="btn btn--ghost btn--sm" href="${waLink(shipMsg, intlPhone)}" target="_blank" rel="noopener">🚚 ابعت إنه اتشحن</a>` : ""}
         ${rateMsg ? `<a class="btn btn--ghost btn--sm" href="${waLink(rateMsg, intlPhone)}" target="_blank" rel="noopener" title="رسالة للعميل فيها لينك يقيّم المنتج بالنجوم">⭐ اطلب رأيه</a>` : ""}
         <a class="btn btn--sm btn--warn" href="${waLink(zoneMsg, intlPhone)}" target="_blank" rel="noopener" title="ابعت للعميل إن منطقته خارج نطاق التوصيل">⚠️ مشكلة توصيل</a>
+        ${isExpress && ["new", "confirmed"].includes(o.status) ? `<a class="btn btn--sm btn--warn" href="${waLink(expressMsg, intlPhone)}" target="_blank" rel="noopener" title="ابعت للعميل إن الشحن السريع مش متاح والمتاح العادي بسعره والإجمالي الجديد. لو وافق، دوس «✏️ تعديل» جنب الشحن تحت">⏱️ السريع مش متاح</a>` : ""}
         ${["new", "confirmed"].includes(o.status) ? `<a class="btn btn--sm btn--warn" href="${waLink(outMsg, intlPhone)}" target="_blank" rel="noopener" title="ابعت للعميل إن المنتج نفد، ويختار: بديل، يستنى، أو إلغاء${multi ? " — امسح من الرسالة المنتجات المتوفرة" : ""}">🚫 الكمية نفدت</a>` : ""}
         ${["confirmed", "shipped"].includes(o.status) ? `<a class="btn btn--sm btn--warn" href="${waLink(noAnswerMsg, intlPhone)}" target="_blank" rel="noopener" data-no-answer title="المندوب كلّم العميل أكتر من مرة ومحدش رد: يختار يعيد التوصيل خلال 4 أيام عمل أو يلغي">📵 العميل مابيردش</a>
           <a class="btn btn--sm btn--danger" href="${waLink(cancelMsg, intlPhone)}" target="_blank" rel="noopener" data-cancel-notify title="بيلغي الطلب (والمخزون يرجع) ويفتح واتساب برسالة الإلغاء للعميل">✖ العميل اختار الإلغاء</a>` : ""}
