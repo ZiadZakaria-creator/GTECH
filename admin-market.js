@@ -78,16 +78,20 @@ function mkRender() {
     || a.p.id - b.p.id);
 
   if (!productsLoaded) { box.innerHTML = `<p class="muted">بنحمّل المنتجات...</p>`; return; }
-  const cnt = { all: mkRows.length, diff: 0, ok: 0, none: 0 };
-  mkRows.forEach((r) => { cnt[mkKind(r)]++; });
+  // القسم المختار: التبويبات وأعدادها والبحث كلهم جوه القسم ده بس
+  mkRenderCats();
+  const inCat = mkRows.filter((r) => mkCat === "all" || mkCatOf(r.p) === mkCat);
+  const cnt = { all: inCat.length, diff: 0, ok: 0, none: 0 };
+  inCat.forEach((r) => { cnt[mkKind(r)]++; });
   $$("#mkTabs [data-mk-tab]").forEach((b) => {
     b.classList.toggle("active", b.dataset.mkTab === mkTab);
     b.querySelector("b").textContent = num(cnt[b.dataset.mkTab]);
   });
   // البحث بالكلمات: كل كلمة لازم تبقى في الاسم أو الماركة أو الموديل (Anker Liberty / انكر ليبرتي / 56)
   const words = mkNorm(toLatinDigits($("#mkSearch").value || "")).split(/\s+/).filter(Boolean);
-  const shown = mkRows.filter((r) => (mkTab === "all" || mkKind(r) === mkTab)
+  const shown = inCat.filter((r) => (mkTab === "all" || mkKind(r) === mkTab)
     && (!words.length || words.every((w) => mkHay(r.p).includes(w) || String(r.p.id) === w)));
+  mkShown = shown;
   if (!shown.length) { box.innerHTML = `<p class="muted">مفيش منتجات هنا.</p>`; mkCount(); return; }
   box.innerHTML = shown.map((r) => {
     if (r.nodata) return `
@@ -162,6 +166,19 @@ $("#mkTabs").addEventListener("click", (e) => {
 });
 $("#mkSearch").addEventListener("input", () => mkRender());
 
+// فلتر القسم: بيظهر بس الأقسام اللي فيها منتجات، وجنب كل قسم عدد منتجاته
+let mkCat = "all";
+const mkCatOf = (p) => (typeof productCategory === "function" ? productCategory(p) : p.cat);
+function mkRenderCats() {
+  const n = {};
+  mkRows.forEach((r) => { const c = mkCatOf(r.p); n[c] = (n[c] || 0) + 1; });
+  if (mkCat !== "all" && !n[mkCat]) mkCat = "all";
+  $("#mkCat").innerHTML = `<option value="all">كل الأقسام (${num(mkRows.length)})</option>`
+    + Object.keys(categories).filter((c) => n[c]).map((c) => `<option value="${c}">${escapeHtml(categories[c])} (${num(n[c])})</option>`).join("");
+  $("#mkCat").value = mkCat;
+}
+$("#mkCat").addEventListener("change", (e) => { mkCat = e.target.value; mkRender(); });
+
 function mkRenderTrust() {
   const stores = [...new Set(Object.values(mkData.items || {}).flat().map((s) => s.store))];
   const on = mkTrusted();
@@ -212,9 +229,11 @@ $("#mkList").addEventListener("change", (e) => {
   mkCount();
 });
 
+// «تحديد / إلغاء الكل» على المنتجات الظاهرة بس (القسم والتبويب والبحث اللي إنت فيهم)
+let mkShown = [];
 $("#mkAll").addEventListener("click", () => {
-  const all = mkRows.every((r) => r.on);
-  mkRows.forEach((r) => { r.on = !all; });
+  const all = mkShown.every((r) => r.on);
+  mkShown.forEach((r) => { r.on = !all; });
   mkRender();
 });
 
