@@ -336,6 +336,7 @@ const CATEGORY_SEO = {
   games: "ألعاب بلايستيشن",
   monitors: "شاشات كمبيوتر",
   gpus: "كروت شاشة",
+  pcparts: "قطع كمبيوتر: بروسيسور ومازربورد",
   accessories: "إكسسوارات جيمنج وإضاءة سيت أب",
 };
 const BRAND_NAMES = { HYPERX: "HyperX", "WESTERN DIGITAL": "WD", GAMESIR: "GameSir", "T-DAGGER": "T-Dagger", JBL: "JBL", AULA: "AULA", SODO: "SODO", JEDEL: "JeDEL", "COUGAR-EGY": "Cougar" };

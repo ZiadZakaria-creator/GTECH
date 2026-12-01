@@ -460,6 +460,7 @@ const I18N_EN = {
 "سبيكرات بلوتوث": "Bluetooth speakers",
 "شاشات": "Monitors",
 "كروت شاشة": "Graphics cards",
+"قطع كمبيوتر": "PC components",
 "GTECH MASR | ماوسات وكيبوردات جيمنج وإكسسوارات كمبيوتر في مصر": "GTECH MASR | Gaming mice, keyboards and computer accessories in Egypt",
 "🚚 توصيل القاهرة والجيزة — والدفع عند الاستلام": "🚚 Cairo & Giza delivery — cash on delivery",
 "تتبع طلبك": "Track your order",

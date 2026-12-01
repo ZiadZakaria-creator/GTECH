@@ -236,7 +236,7 @@ function renderCart() {
 const COMPLEMENTS = {
   mice: ["keyboards", "audio"], keyboards: ["mice", "audio"], audio: ["mice", "keyboards"],
   earphones: ["storage", "mice"], storage: ["keyboards", "mice"],
-  monitors: ["keyboards", "mice"], gpus: ["monitors", "storage"],
+  monitors: ["keyboards", "mice"], gpus: ["monitors", "storage"], pcparts: ["gpus", "storage"],
   controllers: ["audio", "earphones"], speakers: ["earphones", "storage"],
   consoles: ["controllers", "audio"],
   games: ["controllers", "audio"],

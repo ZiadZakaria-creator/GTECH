@@ -8,6 +8,7 @@ const categories = {
   speakers: "سبيكرات بلوتوث",
   monitors: "شاشات",
   gpus: "كروت شاشة",
+  pcparts: "قطع كمبيوتر",
   controllers: "دراعات جيمنج",
   consoles: "أجهزة ألعاب",
   games: "ألعاب",
