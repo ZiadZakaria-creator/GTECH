@@ -288,7 +288,7 @@ function renderDetail(p) {
 // أرقام حقيقية من عدّاد الزوار (productViews: كل زائر بيتعد مرة واحدة في اليوم لكل منتج، ومتصفح صاحب المتجر مش بيتعد).
 // tools/build-seo.mjs بيجمعها وقت النشر في p/views.json، فالصفحة مش بتقرا من Firestore خالص.
 // بنخبي العدّاد لو الرقم أقل من VIEWS_MIN عشان المنتجات الجديدة ماتبانش فاضية.
-const VIEWS_MIN = 30;
+const VIEWS_MIN = 20;
 let viewsJob = null;
 function showViews(id) {
   viewsJob ||= fetch("p/views.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
