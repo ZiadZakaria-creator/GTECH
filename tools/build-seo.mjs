@@ -528,6 +528,44 @@ function contentPages(pageTemplate, list, imagesById) {
   console.log(`📖 ${n} صفحة مقارنة ودليل`);
 }
 
+// ============ عدّاد المشاهدات p/views.json ============
+// مجموع productViews لكل منتج (أرقام حقيقية: زائر واحد في اليوم لكل منتج). استعلام SUM واحد لكل منتج
+// = قراءة واحدة تقريباً لكل منتج في النشر، والصفحة نفسها بتقرا الملف الثابت بس.
+// لو Firestore ماردّش بنرجع لنسخة النشر اللي فات، ولو مفيش بنكتب {} (العدّاد بيستخبى) — من غير ما نوقف النشر.
+async function productViews(list) {
+  const views = {};
+  let failed = 0;
+  const one = async (p) => {
+    try {
+      const res = await fetch(`${FS}:runAggregationQuery?key=${apiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ structuredAggregationQuery: {
+          structuredQuery: { from: [{ collectionId: "productViews" }], where: { fieldFilter: { field: { fieldPath: "productId" }, op: "EQUAL", value: { integerValue: String(p.id) } } } },
+          aggregations: [{ alias: "v", sum: { field: { fieldPath: "count" } } }],
+        } }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const v = (await res.json())?.[0]?.result?.aggregateFields?.v;
+      const n = Number(v?.integerValue ?? v?.doubleValue ?? 0);
+      if (n > 0) views[p.id] = n;
+    } catch (err) {
+      failed++;
+      if (failed === 1) console.warn("views:", err.message);
+    }
+  };
+  for (let i = 0; i < list.length; i += 8) await Promise.all(list.slice(i, i + 8).map(one));
+  let out = views;
+  if (failed) {
+    try {
+      const prev = await (await fetch(`${SITE}p/views.json`)).json();
+      out = { ...prev, ...views };
+    } catch {}
+  }
+  writeFileSync(join(OUT, "p/views.json"), JSON.stringify(out));
+  console.log(`👁 مشاهدات ${Object.keys(out).length} منتج${failed ? ` (${failed} استعلام فشل، رجعنا للنسخة اللي فاتت)` : ""}`);
+}
+
 const template = readFileSync("product.html", "utf8");
 mkdirSync(join(OUT, "p/img"), { recursive: true });
 const entries = [{ url: SITE }, { url: `${SITE}setup.html` }, { url: `${SITE}policies.html` }];
@@ -570,6 +608,7 @@ try {
   }
   if (fatalReads) throw new Error(`Firestore رفض ${fatalReads} قراءة (غالباً الحصة اليومية خلصت)`);
   writeFileSync(join(OUT, "p/img/map.json"), JSON.stringify(IMG_MAP));
+  await productViews(list);
   console.log(`✅ ${list.length} صفحة منتج · ${Object.keys(IMG_MAP).length} صورة (${Object.keys(IMG_MAP).filter((k) => PREV_MAP[k]).length} من النشر اللي فات)`);
   categoryPages(readFileSync("index.html", "utf8"), list);
   contentPages(readFileSync("wishlist.html", "utf8"), list, imagesById);

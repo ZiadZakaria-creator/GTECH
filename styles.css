@@ -562,6 +562,8 @@ html body .toast.toast--top.show { transform: translate(-50%, 0); }
 .pd__meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: .92rem; }
 .pd__meta a:hover { color: var(--primary-2); text-decoration: underline; }
 .pd__meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+.pd__views { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.pd__views svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; }
 .stock { color: var(--success); font-weight: 700; }
 .stock--low { color: var(--warn); }
 

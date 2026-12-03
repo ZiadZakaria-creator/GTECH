@@ -172,7 +172,7 @@ service cloud.firestore {
 
     // مشاهدات كل منتج في اليوم (للمنتجات الأكتر مشاهدة)
     match /productViews/{viewId} {
-      allow read: if isAdmin();
+      allow read: if true; // أرقام بس (اليوم، رقم المنتج، العدد) — عدّاد المشاهدات في صفحة المنتج بيتجمع منها وقت النشر
       allow create: if request.resource.data.keys().hasOnly(["day", "productId", "count"])
         && request.resource.data.day is string
         && request.resource.data.day.matches("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")

@@ -189,6 +189,7 @@ function renderDetail(p) {
         <h1>${esc(p.name)}</h1>
         <div class="pd__meta">
           <span id="pdRating"></span>
+          <span id="pdViews" class="pd__views" hidden></span>
           <span class="stock ${soldOut ? "stock--out" : lowStock ? "stock--low" : ""}">${soldOut ? "خلص 😕" : lowStock ? `⚠️ باقي ${num(p.stock)} قطع بس` : "✔ متوفر في المخزون"}</span>
         </div>
 
@@ -280,6 +281,24 @@ function renderDetail(p) {
 
   renderReviews(p);
   bindDetail(p);
+  showViews(p.id);
+}
+
+// ============ عدّاد المشاهدات ============
+// أرقام حقيقية من عدّاد الزوار (productViews: كل زائر بيتعد مرة واحدة في اليوم لكل منتج، ومتصفح صاحب المتجر مش بيتعد).
+// tools/build-seo.mjs بيجمعها وقت النشر في p/views.json، فالصفحة مش بتقرا من Firestore خالص.
+// بنخبي العدّاد لو الرقم أقل من VIEWS_MIN عشان المنتجات الجديدة ماتبانش فاضية.
+const VIEWS_MIN = 30;
+let viewsJob = null;
+function showViews(id) {
+  viewsJob ||= fetch("p/views.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  viewsJob.then((all) => {
+    const n = Number(all?.[id]) || 0;
+    const el = $("#pdViews");
+    if (!el || n < VIEWS_MIN) return;
+    el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>${num(n)} مشاهدة`;
+    el.hidden = false;
+  });
 }
 
 // ============ التقييمات (من العملاء بس) ============
