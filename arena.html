@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="author" content="ZiraTech" />
+  <meta name="copyright" content="© ZiraTech. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTECH Arena | اختبر سرعة إيدك ورد فعلك وتصويبك</title>
+  <meta name="description" content="GTECH Arena: 3 تحديات مجانية للجيمرز. كام كليك في الثانية؟ رد فعلك كام ملي ثانية؟ وتصويبك سريع قد إيه؟ جرّب وشارك نتيجتك مع صحابك." />
+  <meta property="og:title" content="GTECH Arena ⚡ اقدر تكسر رقمي؟" />
+  <meta property="og:description" content="3 تحديات للجيمرز: سرعة الكليك ورد الفعل والتصويب. جرّب وشارك نتيجتك." />
+  <meta property="og:image" content="https://gtechmasr.com/icons/icon-512.png" />
+  <link rel="canonical" href="https://gtechmasr.com/arena.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=Cairo:wght@400;600;700;800&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet" />
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("gtech-theme")||"dark"}catch(e){}</script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css?v=104" />
+  <link rel="stylesheet" href="arena.css?v=1" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+</head>
+<body class="arena-page">
+  <!-- الصفحة دي مابتقراش من Firestore خالص: المنتجات من catalog.json والصور من p/img/map.json (ملفات ثابتة) -->
+  <header class="ar-head">
+    <div class="container ar-head__in">
+      <a href="./" class="logo" aria-label="GTECH MASR الرئيسية">
+        <span class="logo__mark">G</span>
+        <span class="logo__text">TECH</span><span class="logo__sub">MASR</span>
+      </a>
+      <a href="./#products" class="ar-back">🛒 المتجر</a>
+    </div>
+  </header>
+
+  <main class="container ar-main" id="main">
+    <section class="ar-hero" id="hero">
+      <span class="ar-kicker">GTECH ARENA</span>
+      <h1>اختبر إيدك <em>⚡</em></h1>
+      <p>3 تحديات للجيمرز. خلّص التحدي، وشارك نتيجتك، وتحدّى صحابك يكسروا رقمك.</p>
+      <div class="ar-pick" id="pick">
+        <button class="ar-card" data-game="cps" style="--c:#00D4FF">
+          <span class="ar-card__ic">🖱️</span><b>سرعة الكليك</b><small>كام كليك في 5 ثواني؟</small><i id="best-cps"></i>
+        </button>
+        <button class="ar-card" data-game="react" style="--c:#34D399">
+          <span class="ar-card__ic">⚡</span><b>رد الفعل</b><small>أول ما الشاشة تخضرّ… دوس</small><i id="best-react"></i>
+        </button>
+        <button class="ar-card" data-game="aim" style="--c:#FF4D6D">
+          <span class="ar-card__ic">🎯</span><b>التصويب</b><small>اضرب 20 هدف بأسرع وقت</small><i id="best-aim"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="ar-play" id="play" hidden>
+      <div class="ar-play__bar">
+        <button class="ar-x" id="quit" aria-label="رجوع">→ رجوع</button>
+        <b id="gTitle"></b>
+        <span id="gStat"></span>
+      </div>
+      <div class="ar-stage" id="stage"></div>
+    </section>
+
+    <section class="ar-result" id="result" hidden>
+      <span class="ar-kicker" id="rTest"></span>
+      <div class="ar-score"><b id="rScore"></b><small id="rUnit"></small></div>
+      <h2 id="rTier"></h2>
+      <p id="rNote"></p>
+      <div class="ar-actions">
+        <button class="btn btn--primary" id="share">📤 شارك نتيجتك</button>
+        <button class="btn btn--ghost" id="again">🔁 جرّب تاني</button>
+        <button class="btn btn--ghost" id="other">🎮 تحدي تاني</button>
+      </div>
+      <div class="ar-reco" id="reco" hidden>
+        <h3>ماوسات جيمنج من GTECH</h3>
+        <div class="ar-reco__list" id="recoList"></div>
+        <p class="ar-reco__note">💵 الدفع عند الاستلام · 🚚 توصيل القاهرة والجيزة</p>
+      </div>
+    </section>
+
+    <p class="ar-foot">النتايج بتتحفظ على جهازك بس. الأرقام بتتأثر بالجهاز والشاشة والنت، فاللعب على كمبيوتر وماوس كويس بيفرق 😉</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="analytics.js"></script>
+  <script src="core.js"></script>
+  <script src="visits.js"></script>
+  <script src="arena.js"></script>
+</body>
+</html>
