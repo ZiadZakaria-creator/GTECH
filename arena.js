@@ -216,11 +216,11 @@ async function shareCard() {
   x.fillStyle = "#AFC3E8"; x.font = "800 50px Alexandria, sans-serif"; x.direction = "rtl"; x.fillText(G.unit, W / 2, 650);
   x.fillStyle = "#fff"; x.font = "900 76px Alexandria, sans-serif"; x.fillText(tierOf(g, v), W / 2, 790);
   x.fillStyle = "#AFC3E8"; x.font = "700 36px Alexandria, sans-serif"; x.fillText(extra, W / 2, 860);
-  x.fillStyle = "#FFC24A"; x.font = "900 64px Alexandria, sans-serif"; x.fillText("اقدر تكسر رقمي؟ 😏", W / 2, 1040);
+  x.fillStyle = "#FFC24A"; x.font = "900 64px Alexandria, sans-serif"; x.fillText("1v1 في الـ Arena؟ 🔥", W / 2, 1040);
   x.fillStyle = "#fff"; x.font = "800 44px Outfit, sans-serif"; x.direction = "ltr"; x.fillText("gtechmasr.com/arena.html", W / 2, 1130);
   const blob = await new Promise((ok) => c.toBlob(ok, "image/png"));
   const file = new File([blob], `gtech-arena-${g}.png`, { type: "image/png" });
-  const text = `${tierOf(g, v)} — ${en(v, G.dec)} ${G.unit} في GTECH Arena 🎮 اقدر تكسر رقمي؟`;
+  const text = `${tierOf(g, v)} — ${en(v, G.dec)} ${G.unit} في GTECH Arena 🎮 1v1؟ ورّيني رقمك 🔥`;
   const url = new URL("arena.html", location.href).href + "?utm_source=share";
   ev("arena_share", { game: g });
   try {
