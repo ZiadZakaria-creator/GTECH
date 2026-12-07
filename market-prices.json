@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-07",
  "note": "سيجما و2B (عن طريق Qarenly) بيتحدّثوا أوتوماتيك مع كل نشر. الباقي من نتايج البحث. افتح اللينك واتأكد قبل ما تطبّق.",
  "trusted": [
   "Games2Egypt",
@@ -36,7 +36,7 @@
     "store": "Noon",
     "price": 899,
     "note": "السعر من Pricena",
-    "checked": "2026-11-29"
+    "checked": "2026-12-07"
    }
   ],
   "15": [
@@ -202,9 +202,10 @@
    },
    {
     "store": "Jumia",
-    "price": 2199,
+    "price": 2309,
     "url": "https://www.jumia.com.eg/logitech-g305-lightspeed-wireless-gaming-mouse-black-38454698.html",
-    "checked": "2026-11-21"
+    "checked": "2026-12-07",
+    "note": "السعر من Pricena"
    }
   ],
   "28": [
@@ -598,8 +599,10 @@
    },
    {
     "store": "Amazon.eg",
-    "price": 2222,
-    "url": "https://www.amazon.eg/-/en/Logitech-G502-Hero-Gaming-Mouse/dp/B076HSH2D9"
+    "price": 2199,
+    "url": "https://www.amazon.eg/-/en/Logitech-G502-Hero-Gaming-Mouse/dp/B076HSH2D9",
+    "note": "السعر من Pricena",
+    "checked": "2026-12-07"
    },
    {
     "store": "Vodafone",
@@ -645,7 +648,7 @@
     "store": "Games2Egypt",
     "price": 4199,
     "url": "https://www.games2egypt.com/Product/24887/dualsense-ps5-controller-white",
-    "checked": "2026-11-29"
+    "checked": "2026-12-07"
    },
    {
     "store": "Games2Egypt",
@@ -758,13 +761,13 @@
     "store": "Jumia",
     "price": 5409,
     "url": "https://www.jumia.com.eg/sony-sony-dualsense-ps5-controller-midnight-black-45016390.html",
-    "checked": "2026-11-23"
+    "checked": "2026-12-07"
    },
    {
     "store": "Amazon.eg",
     "price": 4374,
     "note": "السعر من Pricena",
-    "checked": "2026-11-29"
+    "checked": "2026-12-07"
    }
   ],
   "95": [
@@ -827,7 +830,8 @@
    {
     "store": "Games2Egypt",
     "price": 4690,
-    "note": "من نتايج البحث، مفيش لينك مباشر"
+    "note": "السعر من نتايج البحث، الصفحة مش بتعرضه",
+    "url": "https://www.games2egypt.com/Product/27205/dualsense-ps5-controller-grey-camouflage"
    },
    {
     "store": "Jumia",
@@ -839,7 +843,7 @@
     "price": 4307,
     "url": "https://www.noon.com/egypt-en/dualsense-wireless-ps5-controller-grey-camouflage-official-version/N53358520A/p/",
     "note": "السعر من موقع مقارنة",
-    "checked": "2026-11-29"
+    "checked": "2026-12-07"
    }
   ],
   "100": [
@@ -917,13 +921,13 @@
     "price": 4250,
     "note": "الأسود · من Pricena",
     "url": "https://eg.pricena.com/en/product/liberty-4-pro-by-anker-noise-cancelling-wireless-earbuds-7-sensor-and-real-time-adaptive-noise-cancelling-2-faster-charging-studio-level-hi-fi-music-clear-calls-with-9-mics-and-ai-black-price-in-Egypt-30265611",
-    "checked": "2026-11-11"
+    "checked": "2026-12-07"
    },
    {
     "store": "2B",
     "price": 7499,
     "url": "https://2b.com.eg/en/anker-soundcore-liberty-4-pro-earbuds-blue.html",
-    "checked": "2026-11-23"
+    "checked": "2026-12-07"
    }
   ],
   "65": [
@@ -1070,9 +1074,9 @@
   "101": "2026-11-25",
   "107": "2026-11-25",
   "56": "2026-11-23",
-  "57": "2026-11-23",
-  "58": "2026-11-27",
-  "59": "2026-11-23",
+  "57": "2026-12-07",
+  "58": "2026-12-07",
+  "59": "2026-12-07",
   "60": "2026-11-25",
   "61": "2026-11-25",
   "62": "2026-11-25",
@@ -1152,19 +1156,19 @@
   "26": "2026-12-05",
   "50": "2026-12-05",
   "89": "2026-12-05",
-  "14": "2026-11-29",
-  "27": "2026-11-29",
+  "14": "2026-12-07",
+  "27": "2026-12-07",
   "35": "2026-11-29",
-  "68": "2026-11-29",
-  "95": "2026-11-29",
-  "102": "2026-11-23",
+  "68": "2026-12-07",
+  "95": "2026-12-07",
+  "102": "2026-12-07",
   "104": "2026-11-23",
   "105": "2026-11-23",
-  "44": "2026-11-29",
-  "81": "2026-11-29",
-  "94": "2026-11-29",
-  "98": "2026-11-29",
-  "100": "2026-11-23",
+  "44": "2026-12-07",
+  "81": "2026-12-07",
+  "94": "2026-12-07",
+  "98": "2026-12-07",
+  "100": "2026-12-07",
   "114": "2026-11-29",
   "115": "2026-12-03",
   "116": "2026-12-03",
