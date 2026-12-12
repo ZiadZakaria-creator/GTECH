@@ -38,7 +38,8 @@ const discount = (p) => (p.old ? Math.round((1 - p.price / p.old) * 100) : 0);
 const isForSale = (p) => p.active !== false;
 const inStock = (p) => (p.stock ?? 1) > 0;
 const shopProducts = () => products.filter(isForSale);
-const productTag = (p) => p.tag || (discount(p) ? `-${discount(p)}%` : "");
+// الخصم بيتكتب بالجنيه ("وفّر 350 ج.م") مش بالنسبة: أوضح للعميل وأصدق من نسبة كبيرة
+const productTag = (p) => p.tag || (discount(p) ? (typeof IS_EN !== "undefined" && IS_EN ? `Save ${num(p.old - p.price)} EGP` : `وفّر ${num(p.old - p.price)} ج.م`) : "");
 
 // بيكمّل أي بيانات ناقصة عشان باقي الموقع يشتغل من غير مشاكل
 // عرض القسم (CATEGORY_SALES في data.js) بيتطبق على المتجر بس — اللوحة لازم تشوف وتحفظ السعر الأصلي

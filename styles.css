@@ -2356,15 +2356,25 @@ main:focus { outline: none; }
   .pd-review__video { width: min(100%, 32vh); justify-self: center; }
 }
 
-/* الموبايل: أول شاشة لازم تبيع — الهيرو بيبقى عنوان قصير بس، وتحته على طول «معاك كام؟» وصف المنتجات */
+/* الموبايل: أول شاشة لازم تبيع — الهيرو شريط رفيع: منتج بصورته وسعره وزرار «اطلبه»، وتحته على طول «معاك كام؟» وصف المنتجات.
+   التوصيل والدفع عند الاستلام مكتوبين في الشريط اللي فوق، فمش بيتكرروا هنا */
 @media (max-width: 600px) {
   .hb { padding: 8px 0 0; }
-  .hb__card { display: block; min-height: 0; padding: 12px 16px; border-radius: 18px; }
-  .hb__fx, .hb__word, .hb__floor, .hb__stage, .hb__thumbs, .hb__bar, .hb__kicker, .hb__product, .hb__cta { display: none !important; }
-  .hb__copy { display: grid; gap: 4px; }
-  .hb__h1 { font-size: 1.2rem; line-height: 1.45; font-weight: 900; color: #fff; }
+  .hb__card { display: grid; grid-template-columns: 1fr 96px; grid-template-areas: "copy stage"; align-items: center; column-gap: 8px; min-height: 0; padding: 10px 14px; border-radius: 18px; }
+  .hb__fx, .hb__word, .hb__floor, .hb__thumbs, .hb__bar, .hb__kicker, .hb__trust, .hb__cta .btn--ghost { display: none !important; }
+  .hb__stage { display: block; grid-area: stage; position: relative; left: auto; top: auto; width: 96px; height: 96px; }
+  .hb__img { filter: drop-shadow(0 12px 14px rgba(0,0,0,.5)); }
+  .hb__copy { grid-area: copy; position: relative; right: auto; top: auto; translate: none; width: auto; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 8px; text-align: right; }
+  .hb__copy > .hb__h1 { grid-column: 1 / -1; }
+  .hb__h1 { font-size: .92rem; line-height: 1.45; font-weight: 900; color: #fff; }
   :root[data-theme="light"] .hb__h1 { color: var(--text); }
-  .hb__trust { display: block !important; font-size: .78rem; }
+  .hb__product { display: grid; gap: 0; padding: 0; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .hb__product b { -webkit-line-clamp: 1; font-size: .8rem; font-weight: 700; opacity: .85; }
+  .hb__price { font-size: 1.1rem; }
+  .hb__price s, .hb__price em { display: none; }
+  .hb__cta { display: flex; }
+  .hb__cta .btn { flex: 0 0 auto; padding: 7px 14px; font-size: .85rem; min-height: 0; }
+  :root[data-theme="light"] .hb__product { color: var(--text); }
 }
 
 /* ============ «إيه الفرق؟» في صفحة المنتج ============ */
@@ -2387,4 +2397,21 @@ main:focus { outline: none; }
   .pd-cmp__table { font-size: .82rem; }
   .pd-cmp__table th, .pd-cmp__table td { padding: 9px 6px; }
   .pd-cmp__tag { display: block; width: max-content; margin: 4px 0 0; }
+}
+
+/* ============ الموبايل: تعديلات «بيع أكتر» (ديسمبر 2026) ============ */
+@media (max-width: 600px) {
+  /* التوصيل والدفع عند الاستلام في الشريط اللي فوق بس (اتشالوا من الهيرو) */
+  .topbar__extra { display: inline; }
+  .topbar p { font-size: .78rem; }
+  /* زرار السلة بكلمة «أضف» تحت السعر بعرض الكارت، أوضح من الأيقونة لوحدها */
+  .product__foot { flex-direction: column; align-items: stretch; gap: 8px; }
+  .product .add-btn, .quick__row .add-btn { width: 100%; min-width: 0; height: 38px; padding: 0 10px; }
+  .product .add-btn__txt { display: inline; }
+  .notify-btn { width: 100%; height: 38px; padding: 0 10px; justify-content: center; }
+  .notify-btn span { display: inline; }
+  /* زرار الواتساب العائم: أصغر وعلى الشمال عشان مايغطيش الكلام (الكلام عربي بيبدأ من اليمين) */
+  .wa-float { width: 50px; height: 50px; right: auto; left: 14px; }
+  .wa-float svg { width: 26px; height: 26px; }
+  .wa-float__tip { right: auto; left: calc(100% + 10px); }
 }
