@@ -35,7 +35,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=107" />
+  <link rel="stylesheet" href="styles.css?v=108" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -164,6 +164,49 @@
       </div>
     </section>
 
+    <!-- عرض الأسبوع: منتج عليه عداد حقيقي (PRODUCT_DEALS في data.js) — مستخبي لو مفيش عرض (home-extras.js) -->
+    <section class="section xs" id="dealWeek" hidden aria-labelledby="dealWeekTitle"></section>
+
+    <!-- الأكتر مشاهدة: بعدد المشاهدات الحقيقي (p/views.json) — home-extras.js -->
+    <section class="section xs" id="mostViewed" hidden aria-labelledby="mostViewedTitle">
+      <div class="container">
+        <div class="xs__head"><div><h2 id="mostViewedTitle">👀 الأكتر مشاهدة على الموقع</h2><small class="muted">المنتجات اللي الناس بتفتحها أكتر، بعدد المشاهدات الحقيقي</small></div></div>
+        <div class="quick__row" id="mostViewedRow"></div>
+      </div>
+    </section>
+
+    <!-- اختار على حسب لعبتك (GAME_PICKS في data.js) — home-extras.js -->
+    <section class="section xs" id="gamePicks" hidden aria-labelledby="gamePicksTitle">
+      <div class="container">
+        <div class="xs__head"><div><h2 id="gamePicksTitle">🎮 اختار على حسب لعبتك</h2><small class="muted" id="gamePicksSub"></small></div></div>
+        <div class="gp__chips" id="gamePicksChips" role="group" aria-label="اختار لعبتك"></div>
+        <div class="quick__row" id="gamePicksRow" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- سيت أبات جاهزة (BUNDLES في data.js) — home.js ← renderBundles -->
+    <section class="section xs" id="bundles" hidden>
+      <div class="container">
+        <div class="xs__head"><div><h2>🎁 سيت أبات جاهزة</h2><small class="muted">خدهم مع بعض بسعر أقل من القطع لوحدها، والخصم بيتحسب لوحده في السلة</small></div></div>
+        <div class="bundles" id="bundleCards"></div>
+      </div>
+    </section>
+
+    <!-- جرّب إيدك: تحدي الكليك من GTECH Arena جوه الرئيسية — home-extras.js -->
+    <section class="section xs marena" id="miniArena" aria-labelledby="miniArenaTitle">
+      <div class="container">
+        <div class="marena__box">
+          <div class="marena__txt">
+            <span class="marena__kick">🎯 GTECH ARENA</span>
+            <h2 id="miniArenaTitle">كام كليك تقدر تعمل في 5 ثواني؟</h2>
+            <p class="muted">جرّب دلوقتي… ولو عديت 9 كليك في الثانية تبقى ماكينة ⚡</p>
+          </div>
+          <button type="button" class="marena__pad" id="maPad"><b id="maBig">دوس هنا عشان تبدأ</b><small id="maSmall">عندك 5 ثواني من أول ضغطة</small></button>
+          <div class="marena__res" id="maRes" hidden></div>
+        </div>
+      </div>
+    </section>
+
     <!-- الأقسام -->
     <section class="section" id="categories">
       <div class="container">
@@ -240,19 +283,6 @@
             <a class="btn btn--primary" href="setup.html">ابدأ جهّز سيتك ←</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- باكدجات السيت أب -->
-    <section class="section" id="bundles" hidden>
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <span class="eyebrow">🎁 خصم 10% لما تاخدهم مع بعض</span>
-            <h2>كمّل السيت أب</h2>
-          </div>
-        </div>
-        <div class="bundles" id="bundleCards"></div>
       </div>
     </section>
 
@@ -367,5 +397,6 @@
   <script src="tracking.js"></script>
   <script src="float-images.js"></script>
   <script src="home.js"></script>
+  <script src="home-extras.js"></script>
 </body>
 </html>

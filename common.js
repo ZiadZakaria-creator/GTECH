@@ -136,14 +136,16 @@ function bump(el, value) {
 const bundleProducts = (b) => b.items.map(findProduct);
 const bundleAvailable = (b) => bundleProducts(b).every((p) => p && isForSale(p) && inStock(p));
 const bundleFull = (b) => bundleProducts(b).reduce((s, p) => s + p.price, 0);
-const bundlePrice = (b) => bundleFull(b) - Math.round(bundleFull(b) * b.off / 100);
+// الخصم: سعر الباكدج الثابت (لو أقل من مجموع القطع دلوقتي)، وإلا نسبة off — فلو سعر قطعة اتغير الخصم عمره ما يبقى بالسالب
+const bundleCut = (b) => { const f = bundleFull(b); return b.price > 0 && b.price < f ? f - b.price : Math.round(f * (b.off || 0) / 100); };
+const bundlePrice = (b) => bundleFull(b) - bundleCut(b);
 function bundleDiscounts(items = cart) {
   if (typeof BUNDLES === "undefined") return [];
   const qty = (id) => items.filter((i) => i.id === id).reduce((s, i) => s + i.qty, 0);
   return BUNDLES.filter((b) => bundleProducts(b).every((p) => p))
     .map((b) => {
       const sets = Math.min(...b.items.map(qty));
-      return { id: b.id, name: b.name, sets, amount: sets * Math.round(bundleFull(b) * b.off / 100) };
+      return { id: b.id, name: b.name, sets, amount: sets * bundleCut(b) };
     })
     .filter((d) => d.sets > 0);
 }

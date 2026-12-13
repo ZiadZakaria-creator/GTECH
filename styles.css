@@ -2415,3 +2415,58 @@ main:focus { outline: none; }
   .wa-float svg { width: 26px; height: 26px; }
   .wa-float__tip { right: auto; left: calc(100% + 10px); }
 }
+
+/* ============ الرئيسية: أقسام بتشد العين (home-extras.js) ============ */
+.section.xs { padding-block: 26px; }
+.xs__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+.xs__head h2 { font-size: 1.45rem; font-weight: 900; }
+.xs__head small { display: block; margin-top: 4px; font-size: .88rem; }
+.views-pill { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px;
+  font-size: .74rem; font-weight: 800; color: var(--primary-2, #3b9bff); background: color-mix(in srgb, var(--primary, #0a84ff) 12%, transparent); }
+.views-pill svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+.gp__chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; padding-bottom: 2px; }
+.gp__chips::-webkit-scrollbar { display: none; }
+.gp__chips .chip { flex: none; white-space: nowrap; }
+/* عرض الأسبوع */
+.dw { display: grid; grid-template-columns: minmax(200px, 340px) 1fr; gap: 24px; align-items: center; padding: 20px; border-radius: 24px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cc) 16%, var(--surface)), var(--surface) 70%); border: 1.5px solid color-mix(in srgb, var(--cc) 50%, transparent); }
+.dw__img { display: grid; place-items: center; aspect-ratio: 1; border-radius: 18px; background: #fff; overflow: hidden; font-size: 4rem; }
+.dw__img img { width: 88%; height: 88%; object-fit: contain; }
+.dw__txt { display: grid; gap: 10px; justify-items: start; }
+.dw__kick { font-weight: 900; font-size: .85rem; padding: 5px 12px; border-radius: 999px; background: var(--cc); color: #111; }
+.dw h2 { font-size: 1.4rem; font-weight: 900; line-height: 1.5; }
+.dw__price { display: flex; align-items: baseline; gap: 10px; }
+.dw__price b { font-size: 2rem; font-weight: 900; }
+.dw__price del { color: var(--muted); }
+.dw__cta { display: flex; gap: 10px; flex-wrap: wrap; }
+/* الباكدجات: صورة السيت أب فوق الكارت */
+.bundle__pic { width: 100%; height: auto; min-height: 0; flex: none; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 56%; border-radius: 16px; background: #fff; }
+/* تحدي الكليك */
+.marena__box { display: grid; grid-template-columns: 1fr minmax(260px, 420px); grid-template-areas: "txt pad" "res res"; gap: 18px 24px; align-items: center; padding: 22px; border-radius: 24px;
+  background: radial-gradient(60% 80% at 85% 50%, rgba(0,212,255,.16), transparent 70%), var(--surface); border: 1px solid rgba(0,212,255,.35); }
+.marena__txt { grid-area: txt; display: grid; gap: 8px; }
+.marena__kick { justify-self: start; font-family: 'Outfit', sans-serif; font-weight: 800; letter-spacing: 4px; font-size: .8rem; color: #00d4ff; direction: ltr; }
+.marena__txt h2 { font-size: 1.5rem; font-weight: 900; line-height: 1.45; }
+.marena__pad { grid-area: pad; display: grid; place-items: center; gap: 4px; min-height: 150px; padding: 18px; border-radius: 22px; cursor: pointer; color: #eaf1ff;
+  font: inherit; border: 2px dashed rgba(0,212,255,.55); background: radial-gradient(circle, rgba(0,212,255,.22), rgba(10,17,32,.95) 70%);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: border-color .2s; }
+.marena__pad b { font-size: 1.5rem; font-weight: 900; }
+.marena__pad small { font-size: .85rem; opacity: .8; }
+.marena__pad.is-on { border-style: solid; border-color: #00d4ff; }
+.marena__pad.is-on b { font-family: 'Outfit', sans-serif; font-size: 3rem; line-height: 1; }
+.marena__pad.hit { animation: maHit .12s ease-out; }
+@keyframes maHit { from { transform: scale(.97); } to { transform: scale(1); } }
+.marena__res { grid-area: res; display: grid; gap: 12px; }
+.marena__score { display: grid; gap: 4px; }
+.marena__score b { font-size: 1.4rem; font-weight: 900; }
+.marena__score span { color: var(--muted); font-size: .9rem; }
+.marena__reco { font-size: 1.1rem; font-weight: 800; margin-top: 4px; }
+:root[data-theme="light"] .marena__pad { color: #eaf1ff; }
+@media (max-width: 700px) {
+  .dw { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+  .dw__img { max-height: 240px; aspect-ratio: auto; height: 220px; }
+  .marena__box { grid-template-columns: 1fr; grid-template-areas: "txt" "pad" "res"; padding: 16px; }
+  .marena__pad { min-height: 130px; }
+  .xs__head h2 { font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .marena__pad.hit { animation: none; } }

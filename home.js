@@ -508,6 +508,7 @@ function renderBundles() {
     const ps = bundleProducts(b);
     return `
       <article class="bundle card-box">
+        ${b.img ? `<img class="bundle__pic" src="${b.img}" alt="${escapeHtml(b.name)}" loading="lazy" width="900" height="900">` : ""}
         <span class="bundle__tag">${b.tag}</span>
         <h3>${b.name}</h3>
         <p class="muted">${b.desc}</p>
