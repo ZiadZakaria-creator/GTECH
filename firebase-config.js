@@ -75,4 +75,5 @@ const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/profile.php?id=61582595856275",
   tiktok: "https://www.tiktok.com/@gtech_masr",
   instagram: "https://www.instagram.com/gtechmasr",
+  youtube: "https://www.youtube.com/@gtechmasr",
 };
