@@ -20,7 +20,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=109" />
+  <link rel="stylesheet" href="styles.css?v=110" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -124,12 +124,30 @@
             <b id="setupTotal"></b>
             <small id="setupLeft"></small>
           </div>
-          <button type="button" class="btn btn--primary" id="setupAdd">🛒 ضيف السيت كله للسلة</button>
+          <div class="setup-bar__actions">
+            <button type="button" class="btn btn--ghost setup-share" id="setupShare" aria-label="شيّر السيت بتاعك كصورة">📸 <span>شيّر سيتك</span></button>
+            <button type="button" class="btn btn--primary" id="setupAdd">🛒 ضيف السيت كله للسلة</button>
+          </div>
         </div>
         <p class="setup-note muted">💵 الدفع عند الاستلام · 🚚 توصيل القاهرة والجيزة · الشحن بيتحسب في صفحة الدفع</p>
       </div>
     </section>
   </main>
+
+  <!-- صورة السيت للمشاركة (setup.js ← shareSetup) -->
+  <div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal__box card-box share-box">
+      <button type="button" class="icon-btn modal__close" id="shareClose" aria-label="إغلاق">✕</button>
+      <h3 id="shareTitle">📸 صورة السيت بتاعك</h3>
+      <img id="shareImg" alt="صورة السيت أب بالأسعار" width="1080" height="1350">
+      <div class="share-box__btns">
+        <button type="button" class="btn btn--primary" id="shareNative" hidden>📤 شيّرها</button>
+        <a class="btn btn--primary" id="shareDownload" download="gtech-setup.png">⬇️ نزّل الصورة</a>
+        <a class="btn btn--ghost" id="shareWa" target="_blank" rel="noopener">ابعت اللينك على واتساب</a>
+      </div>
+      <small class="muted">اللينك بيفتح نفس السيت بنفس القطع عند صاحبك</small>
+    </div>
+  </div>
 
   <!-- الفوتر -->
   <footer class="footer" id="contact">
