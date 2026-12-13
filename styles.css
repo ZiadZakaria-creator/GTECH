@@ -2470,3 +2470,33 @@ main:focus { outline: none; }
   .xs__head h2 { font-size: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .marena__pad.hit { animation: none; } }
+
+/* ============ لمسة مميزة: خط بلون البراند تحت العناوين + نويز خفيف + نيون للأقسام المميزة بس ============ */
+.section__head h2, .xs__head h2, .quick__head h2 { position: relative; padding-bottom: 12px; }
+.section__head h2::after, .xs__head h2::after, .quick__head h2::after {
+  content: ""; position: absolute; bottom: 0; inset-inline-start: 0; width: 46px; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2)); box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+.section__head--center h2::after { left: 50%; right: auto; transform: translateX(-50%); }
+.quick__head h2 { padding-bottom: 8px; }
+.quick__head h2::after { width: 34px; height: 3px; }
+/* أهم قسم في الصفحة عنوانه أكبر */
+#bundles .xs__head h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); }
+#bundles .xs__head h2::after { width: 64px; }
+
+/* نويز خفيف جداً ورا الصفحة (ورا الكروت والأقسام اللي ليها خلفية، فالمنتجات بتفضل نضيفة) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="light"] body::before { opacity: .06; filter: invert(1); }
+
+/* نيون على الأقسام المميزة بس: عرض الأسبوع، السيت أبات الجاهزة، تحدي الكليك */
+.dw, #bundles .bundle, .marena__box { position: relative; isolation: isolate;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary-2) 30%, transparent), 0 0 36px -10px color-mix(in srgb, var(--primary) 60%, transparent), inset 0 1px 0 rgba(255,255,255,.06); }
+.dw::after, #bundles .bundle::after, .marena__box::after {
+  content: ""; position: absolute; top: -1px; inset-inline: 14%; height: 2px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--primary-2), #00d4ff, var(--primary-2), transparent); filter: drop-shadow(0 0 6px #00d4ff);
+}
+.dw { box-shadow: 0 0 0 1px color-mix(in srgb, var(--cc) 35%, transparent), 0 0 40px -10px color-mix(in srgb, var(--cc) 60%, transparent); }
+:root[data-theme="light"] .dw, :root[data-theme="light"] #bundles .bundle, :root[data-theme="light"] .marena__box { box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent), 0 14px 34px -16px color-mix(in srgb, var(--primary) 45%, transparent); }
