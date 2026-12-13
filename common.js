@@ -3,7 +3,7 @@ const findProduct = (id) => products.find((p) => p.id === id);
 // صفحة المنتج الثابتة اللي جوجل بيفهرسها (بتتعمل وقت النشر — tools/build-seo.mjs)
 const productUrl = (id) => (FIREBASE_CONFIG ? `p/${id}.html` : `product.html?id=${id}`);
 
-let cart = store.get("gtech-cart", []).filter((i) => findProduct(i.id));
+let cart = store.get("gtech-cart", []); // بيتفلتر تحت في pruneCart (بعد فك أي منتج باقة لقطعه)
 
 // رابط التذكير بالسلة المتروكة بيرجّع المنتجات: ?cart=رقم.كمية.الاختيارات,...
 (() => {
@@ -19,7 +19,18 @@ let cart = store.get("gtech-cart", []).filter((i) => findProduct(i.id));
   });
   history.replaceState(null, "", location.pathname + location.hash);
 })();
-const pruneCart = () => (cart = cart.filter((i) => { const p = findProduct(i.id); return p && isForSale(p); }));
+// لو منتج باقة دخل السلة قبل الربط: بيتفك لقطعه (عشان المخزون والخصم يتحسبوا على القطع)
+const unpackBundleItems = () => {
+  if (typeof BUNDLES === "undefined") return;
+  const out = [];
+  cart.forEach((i) => {
+    const b = BUNDLES.find((x) => x.product === i.id);
+    if (!b) return out.push(i);
+    b.items.forEach((pid) => { const it = out.find((x) => x.id === pid && !x.opts); it ? (it.qty += i.qty) : out.push({ id: pid, qty: i.qty, opts: "" }); });
+  });
+  cart = out;
+};
+const pruneCart = () => { unpackBundleItems(); return (cart = cart.filter((i) => { const p = findProduct(i.id); return p && isForSale(p); })); };
 pruneCart();
 let wishlist = store.get("gtech-wish", []);
 
@@ -150,14 +161,15 @@ function bundleDiscounts(items = cart) {
     .filter((d) => d.sets > 0);
 }
 const bundleTotal = (items = cart) => bundleDiscounts(items).reduce((s, d) => s + d.amount, 0);
-function addBundle(id) {
+const bundleInCart = (b) => b.items.every((pid) => cart.some((i) => i.id === pid));
+function addBundle(id, qty = 1) {
   const b = BUNDLES.find((x) => x.id === id);
   if (!b || !bundleAvailable(b)) return toast("الباكدج ده مش متاح دلوقتي");
   b.items.forEach((pid) => {
     const p = findProduct(pid);
     const item = cart.find((i) => i.id === pid && !i.opts);
-    item ? item.qty++ : cart.push({ id: pid, qty: 1, opts: "" });
-    if (typeof track === "function") track("add_to_cart", { items: [{ id: p.id, name: p.name, price: p.price, qty: 1 }] });
+    item ? (item.qty += qty) : cart.push({ id: pid, qty, opts: "" });
+    if (typeof track === "function") track("add_to_cart", { items: [{ id: p.id, name: p.name, price: p.price, qty }] });
   });
   renderCart();
   toast(`🎁 اتضاف "${b.name}" للسلة — وفّرت ${fmt(bundleFull(b) - bundlePrice(b))}`);
@@ -291,6 +303,7 @@ function renderFreeShip(sub) {
 function addToCart(id, qty = 1, opts = "") {
   const p = findProduct(id);
   if (!p || !isForSale(p)) return toast("المنتج ده مش متاح دلوقتي");
+  if (p.bundle) return addBundle(p.bundle, qty); // منتج باقة: القطع نفسها بتنزل في السلة بخصم الباقة
   if (!inStock(p)) return toast("😔 المنتج ده نفد من المخزون");
   const item = cart.find((i) => i.id === id && (i.opts || "") === opts);
   item ? (item.qty += qty) : cart.push({ id, qty, opts });
@@ -324,7 +337,7 @@ document.addEventListener("click", (e) => {
   if (add) {
     addToCart(+add.dataset.add);
     // علامة ✓ صغيرة على الزرار نفسه إن المنتج اتضاف
-    if (add.classList.contains("add-btn") && cart.some((i) => i.id === +add.dataset.add)) {
+    if (add.classList.contains("add-btn") && (cart.some((i) => i.id === +add.dataset.add) || findProduct(+add.dataset.add)?.bundle)) {
       add.classList.remove("is-added"); void add.offsetWidth; add.classList.add("is-added");
       clearTimeout(add._addedT); add._addedT = setTimeout(() => add.classList.remove("is-added"), 1200);
     }

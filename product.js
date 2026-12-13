@@ -450,7 +450,8 @@ function bindDetail(p) {
 
   const buy = () => {
     const opts = selectedOptions();
-    const has = () => cart.some((i) => i.id === p.id && (i.opts || "") === opts);
+    const b = p.bundle && BUNDLES.find((x) => x.id === p.bundle);
+    const has = () => (b ? bundleInCart(b) : cart.some((i) => i.id === p.id && (i.opts || "") === opts));
     if (!has()) add(); // لو موجود في السلة مانزوّدش الكمية تاني
     if (has()) location.href = "checkout.html";
   };

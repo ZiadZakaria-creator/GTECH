@@ -73,8 +73,24 @@ function normalizeProduct(p) {
   }));
 }
 
+// منتج الباقة في اللوحة (BUNDLES[].product): سعره = سعر الباقة، ومخزونه = أقل قطعة فيها، وبيتقفل لو أي قطعة خلصت أو اتخفت.
+// كده المخزون الحقيقي هو بتاع القطع، والسلة بتاخد القطع نفسها (addToCart ← addBundle). المتجر بس، مش اللوحة.
+function linkBundleProducts(list) {
+  if (IN_ADMIN || typeof BUNDLES === "undefined") return list;
+  const byId = new Map(list.map((p) => [p.id, p]));
+  return list.map((p) => {
+    const b = BUNDLES.find((x) => x.product === p.id);
+    if (!b) return p;
+    const parts = b.items.map((id) => byId.get(id));
+    if (parts.some((q) => !q || q.active === false)) return { ...p, bundle: b.id, stock: 0 };
+    const full = parts.reduce((s, q) => s + q.price, 0);
+    const cut = b.price > 0 && b.price < full ? full - b.price : Math.round(full * (b.off || 0) / 100);
+    return { ...p, bundle: b.id, price: full - cut, old: cut > 0 ? full : null, stock: Math.min(...parts.map((q) => q.stock ?? 0)) };
+  });
+}
+
 function setProducts(list) {
-  const next = list.map(normalizeProduct).sort((a, b) => a.id - b.id);
+  const next = linkBundleProducts(list.map(normalizeProduct)).sort((a, b) => a.id - b.id);
   if (JSON.stringify(next) === JSON.stringify(products)) return false;
   products = next;
   return true;

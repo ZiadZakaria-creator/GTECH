@@ -33,9 +33,9 @@ const PRODUCT_DEALS = {
 // items: أرقام المنتجات (من اللوحة) — price: سعر الباكدج (لو أقل من مجموع القطع)، وإلا off: نسبة الخصم على مجموعهم.
 // img: صورة الباكدج. لو منتج خلص، الباكدج بيستخبى لوحده.
 const BUNDLES = [
-  { id: "first", name: "باقة أول سيت أب", tag: "🟦 للبداية", desc: "ماوس لوجيتك G102 + كيبورد ريدراجون K552 ميكانيكال + سماعة أونيكوما K19 + ماوس باد هافيت كبير", items: [14, 34, 55, 93], price: 3599, off: 10, img: "images/bundles/bundle-1-1.jpg" },
-  { id: "wireless", name: "سيت أب من غير أسلاك", tag: "🟣 كله لاسلكي", desc: "سماعة HyperX Cloud II Core + كيبورد AULA F75 + ماوس Attack Shark X8 Pro + ماوس باد هافيت", items: [49, 90, 88, 93], price: 10199, off: 10, img: "images/bundles/bundle-2-1.jpg" },
-  { id: "full", name: "جهّز نفسك مرة واحدة", tag: "👑 الكاملة", desc: "سماعة HyperX Cloud III S + كيبورد Attack Shark M86 + ماوس لوجيتك G502 HERO + دراع DualSense + ماوس باد ريدراجون P018", items: [95, 29, 68, 81, 92], price: 16799, off: 10, img: "images/bundles/bundle-3-1.jpg" },
+  { id: "first", product: 121, name: "باقة أول سيت أب", tag: "🟦 للبداية", desc: "ماوس لوجيتك G102 + كيبورد ريدراجون K552 ميكانيكال + سماعة أونيكوما K19 + ماوس باد هافيت كبير", items: [14, 34, 55, 93], price: 3599, off: 10, img: "images/bundles/bundle-1-1.jpg" },
+  { id: "wireless", product: 122, name: "سيت أب من غير أسلاك", tag: "🟣 كله لاسلكي", desc: "سماعة HyperX Cloud II Core + كيبورد AULA F75 + ماوس Attack Shark X8 Pro + ماوس باد هافيت", items: [49, 90, 88, 93], price: 10199, off: 10, img: "images/bundles/bundle-2-1.jpg" },
+  { id: "full", product: 123, name: "جهّز نفسك مرة واحدة", tag: "👑 الكاملة", desc: "سماعة HyperX Cloud III S + كيبورد Attack Shark M86 + ماوس لوجيتك G502 HERO + دراع DualSense + ماوس باد ريدراجون P018", items: [95, 29, 68, 81, 92], price: 16799, off: 10, img: "images/bundles/bundle-3-1.jpg" },
 ];
 
 // ============ «اختار على حسب لعبتك» في الرئيسية ============
