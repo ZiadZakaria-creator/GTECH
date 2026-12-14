@@ -2289,7 +2289,7 @@ main:focus { outline: none; }
 .quick__chips .chip { flex: none; white-space: nowrap; padding: 8px 14px; font-variant-numeric: tabular-nums; color: var(--text); text-decoration: none; }
 .quick__chips .chip--setup { border-style: dashed; }
 .quick__row { --qw: 230px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 2px;
-  padding: 4px 2px 12px; margin-inline: -2px; scrollbar-width: thin; overscroll-behavior-x: contain; }
+  padding: 4px 2px 12px; margin-inline: -2px; overscroll-behavior-x: contain; }
 .quick__row > .product { flex: 0 0 var(--qw); scroll-snap-align: start; animation: none; }
 .quick__row > .product:hover { transform: none; }
 .quick__row .product__media { height: 170px; }
@@ -2663,3 +2663,11 @@ a[data-fi]:hover::before { background: #d9a441; }
   .is-dragging { cursor: grabbing; user-select: none; }
   .is-dragging a, .is-dragging button { pointer-events: none; }
 }
+
+/* شريط التمرير تحت صفوف المنتجات: خط رفيع مدوّر (أزرق ← دهبي) من غير أسهم الويندوز */
+.quick__row::-webkit-scrollbar, .rd__grid::-webkit-scrollbar { height: 5px; }
+.quick__row::-webkit-scrollbar-track, .rd__grid::-webkit-scrollbar-track { background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 99px; margin-inline: 30%; }
+.quick__row::-webkit-scrollbar-thumb, .rd__grid::-webkit-scrollbar-thumb { background: linear-gradient(90deg, rgba(39,104,216,.75), rgba(242,196,109,.75)); border-radius: 99px; }
+.quick__row::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg, #4f86e8, #f2c46d); }
+.quick__row::-webkit-scrollbar-button, .rd__grid::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+@supports (-moz-appearance: none) { .quick__row { scrollbar-width: thin; scrollbar-color: rgba(127,178,255,.45) transparent; } }
