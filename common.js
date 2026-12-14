@@ -1150,7 +1150,7 @@ document.addEventListener("click", (e) => {
 // ============ سحب الصفوف الأفقية بالماوس (زي الموبايل) + تزحلق خفيف بعد ما تسيب ============
 // على الكمبيوتر: امسك أي صف منتجات/تابات بالماوس واسحبه يمين وشمال. اللمس والتراك باد شغالين زي ما هما.
 (() => {
-  const SEL = ".quick__row, .sb__tabs, .na__chips, .gp__chips, .rd__grid, .quick__chips, .shelf__track, .reels, .tt-land__grid, .chips, .cat-bar__track";
+  const SEL = ".quick__row, .sb__tabs, .na__chips, .gp__chips, .rd__grid, .quick__chips, .shelf__track, .reels, .tt-land__grid, .chips, .cat-bar__track, .tabs, .needs__chips, .shelf__tabs, .pd-tabs, .use-tiles, .cat-tiles";
   let el = null, startX = 0, lastX = 0, lastT = 0, vel = 0, moved = 0, raf = 0;
   const release = (box) => { box.style.scrollSnapType = ""; box.style.scrollBehavior = ""; box.classList.remove("is-dragging"); };
   const glide = (box) => {

@@ -2658,7 +2658,8 @@ a[data-fi]:hover::before { background: #d9a441; }
 
 /* سحب الصفوف بالماوس (common.js) */
 @media (pointer: fine) {
-  .quick__row, .sb__tabs, .na__chips, .gp__chips, .rd__grid, .quick__chips, .shelf__track, .reels, .tt-land__grid { cursor: grab; }
+  .quick__row, .sb__tabs, .na__chips, .gp__chips, .rd__grid, .quick__chips, .shelf__track, .reels, .tt-land__grid, .cat-bar__track, .needs__chips, .shelf__tabs { cursor: grab; }
+  .cat-bar__track .tab { cursor: pointer; }
   .is-dragging { cursor: grabbing; user-select: none; }
   .is-dragging a, .is-dragging button { pointer-events: none; }
 }
