@@ -112,7 +112,7 @@ const currentTheme = () => (document.documentElement.dataset.theme === "light" ?
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   // لون شريط الموبايل فوق (في التطبيق) يمشي مع الوضع
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f3f6fb" : "#070b14");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f6f7fb" : "#0a0d16");
   try { localStorage.setItem(THEME_KEY, theme); } catch {}
   const b = document.getElementById("themeToggle");
   if (b) {

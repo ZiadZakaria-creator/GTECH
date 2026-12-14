@@ -11,11 +11,11 @@ const LOCAL_PRODUCTS = "gtech-products-local"; // الوضع التجريبي م
 const LOCAL_IMAGES = "gtech-product-images-local";
 
 const CATEGORY_TINTS = {
-  storage: "rgba(251,191,36,.25)", keyboards: "rgba(10,132,255,.35)", mice: "rgba(34,197,94,.28)",
-  audio: "rgba(124,92,255,.35)", earphones: "rgba(236,72,153,.3)", speakers: "rgba(45,212,191,.3)", monitors: "rgba(0,212,255,.35)", gpus: "rgba(255,77,109,.3)", pcparts: "rgba(203,213,225,.28)", controllers: "rgba(255,159,10,.3)", consoles: "rgba(99,102,241,.32)", games: "rgba(217,70,239,.3)",
+  storage: "rgba(224,177,90,.22)", keyboards: "rgba(111,156,242,.3)", mice: "rgba(79,191,143,.24)",
+  audio: "rgba(164,147,232,.3)", earphones: "rgba(217,120,168,.26)", speakers: "rgba(76,195,181,.26)", monitors: "rgba(111,192,224,.3)", gpus: "rgba(232,112,127,.26)", pcparts: "rgba(183,192,208,.24)", controllers: "rgba(229,154,82,.26)", consoles: "rgba(143,151,230,.28)", games: "rgba(207,139,224,.26)",
 };
 // لون كل قسم (أيقونات الأقسام وإضاءة كروت المنتجات)
-const CATEGORY_COLORS = { storage: "#fbbf24", keyboards: "#3b9bff", mice: "#22c55e", audio: "#a78bfa", earphones: "#ec4899", speakers: "#2dd4bf", monitors: "#00d4ff", gpus: "#ff4d6d", pcparts: "#cbd5e1", controllers: "#ff9f0a", consoles: "#818cf8", games: "#e879f9", accessories: "#a3e635" };
+const CATEGORY_COLORS = { storage: "#e0b15a", keyboards: "#6f9cf2", mice: "#4fbf8f", audio: "#a493e8", earphones: "#d978a8", speakers: "#4cc3b5", monitors: "#6fc0e0", gpus: "#e8707f", pcparts: "#b7c0d0", controllers: "#e59a52", consoles: "#8f97e6", games: "#cf8be0", accessories: "#a9c766" };
 const CATEGORY_ICONS = { storage: "💾", keyboards: "⌨️", mice: "🖱️", audio: "🎧", earphones: "🎵", speakers: "🔊", monitors: "🖥️", gpus: "🎮", pcparts: "🧩", controllers: "🕹️", consoles: "🎮", games: "💿", accessories: "✨" };
 
 // المنتجات القديمة (قبل الأقسام الجديدة) بيتعرف قسمها من اسمها لحد ما تتعدّل من اللوحة
@@ -69,7 +69,7 @@ function normalizeProduct(p) {
     id: Number(p.id),
     cat: productCategory(p),
     icon: p.icon || CATEGORY_ICONS[productCategory(p)] || "📦",
-    tint: p.tint || CATEGORY_TINTS[productCategory(p)] || "rgba(10,132,255,.3)",
+    tint: p.tint || CATEGORY_TINTS[productCategory(p)] || "rgba(39,104,216,.3)",
   }));
 }
 
