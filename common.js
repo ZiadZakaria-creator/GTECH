@@ -1146,3 +1146,54 @@ document.addEventListener("click", (e) => {
   if (!id || target) e.preventDefault();
   target?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
+
+// ============ سحب الصفوف الأفقية بالماوس (زي الموبايل) + تزحلق خفيف بعد ما تسيب ============
+// على الكمبيوتر: امسك أي صف منتجات/تابات بالماوس واسحبه يمين وشمال. اللمس والتراك باد شغالين زي ما هما.
+(() => {
+  const SEL = ".quick__row, .sb__tabs, .na__chips, .gp__chips, .rd__grid, .quick__chips, .shelf__track, .reels, .tt-land__grid, .chips, .cat-bar__track";
+  let el = null, startX = 0, lastX = 0, lastT = 0, vel = 0, moved = 0, raf = 0;
+  const release = (box) => { box.style.scrollSnapType = ""; box.style.scrollBehavior = ""; box.classList.remove("is-dragging"); };
+  const glide = (box) => {
+    cancelAnimationFrame(raf);
+    const step = () => {
+      if (Math.abs(vel) < 0.05) return release(box);
+      box.scrollLeft -= vel * 16;
+      vel *= 0.93;
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const box = e.target.closest(SEL);
+    if (!box || box.scrollWidth <= box.clientWidth + 2 || e.target.closest("input, textarea, select")) return;
+    cancelAnimationFrame(raf);
+    el = box; startX = lastX = e.clientX; lastT = performance.now(); vel = 0; moved = 0;
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!el) return;
+    const dx = e.clientX - lastX;
+    moved = Math.max(moved, Math.abs(e.clientX - startX));
+    if (moved < 6) return;
+    if (!el.classList.contains("is-dragging")) { el.classList.add("is-dragging"); el.style.scrollSnapType = "none"; el.style.scrollBehavior = "auto"; }
+    el.scrollLeft -= dx;
+    const now = performance.now();
+    vel = dx / Math.max(1, now - lastT);
+    lastX = e.clientX; lastT = now;
+    e.preventDefault();
+  });
+  const end = () => {
+    if (!el) return;
+    const box = el; el = null;
+    if (moved < 6) return;
+    // الضغطة اللي في آخر السحب ماتفتحش منتج ولا تضيفه للسلة
+    const block = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+    box.addEventListener("click", block, { capture: true, once: true });
+    setTimeout(() => box.removeEventListener("click", block, true), 0);
+    if (performance.now() - lastT > 80) vel = 0;
+    glide(box);
+  };
+  document.addEventListener("pointerup", end);
+  document.addEventListener("pointercancel", end);
+  document.addEventListener("dragstart", (e) => { if (e.target.closest?.(SEL) && e.target.tagName === "IMG") e.preventDefault(); });
+})();

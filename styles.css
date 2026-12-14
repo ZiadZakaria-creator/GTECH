@@ -2655,3 +2655,10 @@ a[data-fi]:hover::before { background: #d9a441; }
 [data-fi="mobile"] { --fi: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%225%22 y=%222%22 width=%2214%22 height=%2220%22 rx=%222%22/%3E%3Cpath d=%22M12 18h.01%22/%3E%3C/svg%3E"); }
 .footer ul a[data-fi], .footer li[data-fi] { display: inline-flex; }
 [data-fi]::before { display: block; }
+
+/* سحب الصفوف بالماوس (common.js) */
+@media (pointer: fine) {
+  .quick__row, .sb__tabs, .na__chips, .gp__chips, .rd__grid, .quick__chips, .shelf__track, .reels, .tt-land__grid { cursor: grab; }
+  .is-dragging { cursor: grabbing; user-select: none; }
+  .is-dragging a, .is-dragging button { pointer-events: none; }
+}
