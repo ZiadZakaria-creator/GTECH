@@ -154,13 +154,51 @@ function gridShelf(key, title, sub, list, count = false) {
       <div class="products hs__grid">${list.slice(0, GRID_MAX).map(productCard).join("")}</div>
     </section>`;
 }
+// وصل جديد: منتج كبير مميز + 4 جنبه، وفلتر بالقسم (زي المحلات الكبيرة) — الأحدث = رقم المنتج الأكبر
+let newCat = "all";
+const NEW_MAX = 12;
+function newShelf(fresh) {
+  const top = fresh.slice(0, NEW_MAX);
+  if (top.length < 3) return "";
+  const cats = [...new Set(top.map((p) => p.cat))].filter((c) => top.filter((p) => p.cat === c).length >= 1);
+  if (newCat !== "all" && !cats.includes(newCat)) newCat = "all";
+  return `
+    <section class="hs na" aria-labelledby="hs-new">
+      <div class="hs__head">
+        <div><h3 id="hs-new">🆕 وصل جديد</h3><small class="muted">آخر المنتجات اللي نزلت عندنا</small></div>
+        <button type="button" class="hs__all" data-shelf-all="new">عرض الكل<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+      <div class="na__chips" role="group" aria-label="فلتر وصل جديد">${[["all", "الكل"], ...cats.map((c) => [c, categoryLabel(c)])].map(([c, l]) =>
+        `<button type="button" class="chip ${c === newCat ? "active" : ""}" data-new-cat="${c}" aria-pressed="${c === newCat}">${c === "all" ? "✨" : CATEGORY_ICONS[c] || ""} ${escapeHtml(l)}</button>`).join("")}</div>
+      <div class="na__wrap" id="naWrap">${newBody(top)}</div>
+    </section>`;
+}
+function newBody(top) {
+  const list = (newCat === "all" ? top : top.filter((p) => p.cat === newCat)).slice(0, 5);
+  const [f, ...rest] = list;
+  if (!f) return "";
+  const hl = (f.highlights || []).slice(0, 2);
+  return `
+    <article class="na__feat" style="--cc:${CATEGORY_COLORS[f.cat] || "#0a84ff"}">
+      <a class="na__img" href="${productUrl(f.id)}">${productVisual(f)}</a>
+      <div class="na__info">
+        <span class="na__badge">وصل جديد</span>
+        <a class="na__name" href="${productUrl(f.id)}">${escapeHtml(f.name)}</a>
+        ${hl.length ? `<ul class="na__hl">${hl.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>` : ""}
+        <div class="na__buy"><b>${fmt(f.price)}</b>${f.old ? `<s>${fmt(f.old)}</s>` : ""}
+          <button type="button" class="btn btn--primary btn--sm" data-add="${f.id}">🛒 أضف للسلة</button></div>
+      </div>
+    </article>
+    <div class="products na__grid">${rest.map(productCard).join("")}</div>`;
+}
+
 function renderShelves() {
   const all = shopProducts();
   const live = all.filter(inStock);
-  const fresh = [...live].sort((a, b) => b.id - a.id);
+  const fresh = live.filter((p) => p.brand !== "GTECH").sort((a, b) => b.id - a.id); // الباقات ليها قسمها
   const deals = live.filter((p) => discount(p) > 0).sort((a, b) => discount(b) - discount(a));
   const needs = SHELVES.filter((sh) => sh.key !== "deals" && sh.pick(all).length >= 2);
-  $("#shelves").innerHTML = gridShelf("new", "وصل جديد", "آخر المنتجات اللي نزلت عندنا", fresh)
+  $("#shelves").innerHTML = newShelf(fresh)
     + (needs.length ? `
     <div class="needs" role="group" aria-label="تسوّق حسب احتياجك">
       <span class="needs__label">تسوّق حسب احتياجك</span>
@@ -176,6 +214,13 @@ document.addEventListener("catalogloaded", () => {
 });
 
 $("#shelves").addEventListener("click", (e) => {
+  const nc = e.target.closest("[data-new-cat]");
+  if (nc) {
+    newCat = nc.dataset.newCat;
+    $$("#shelves [data-new-cat]").forEach((b) => { const on = b.dataset.newCat === newCat; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on); });
+    $("#naWrap").innerHTML = newBody(shopProducts().filter((p) => inStock(p) && p.brand !== "GTECH").sort((a, b) => b.id - a.id).slice(0, NEW_MAX));
+    return;
+  }
   const allBtn = e.target.closest("[data-shelf-all]");
   if (!allBtn) return;
   const key = allBtn.dataset.shelfAll;
@@ -706,6 +751,27 @@ function renderStage() {
   showStage(Math.min(stageIndex, items.length - 1));
 }
 
+// أهم 3 مواصفات للمنتج اللي في البانر (من مواصفات صفحته)، بالترتيب ده حسب القسم
+const HERO_SPECS = {
+  mice: [["الدقة (DPI)", "الدقة"], ["DPI", "الدقة"], ["الوزن", "الوزن"], ["البطارية", "البطارية"], ["التوصيل", "الاتصال"]],
+  keyboards: [["السويتشات", "السويتش"], ["السويتش", "السويتش"], ["الحجم", "الحجم"], ["التوصيل", "الاتصال"], ["الإضاءة", "الإضاءة"]],
+  audio: [["التوصيل", "الاتصال"], ["البطارية", "البطارية"], ["الصوت", "الصوت"], ["المايك", "المايك"]],
+  controllers: [["الستيكات", "الستيكات"], ["التوصيل", "الاتصال"], ["البطارية", "البطارية"], ["Polling Rate", "الاستجابة"]],
+  earphones: [["عزل الضوضاء", "عزل الضوضاء"], ["البطارية", "البطارية"], ["مقاومة المية", "المية"], ["التوصيل", "الاتصال"]],
+  speakers: [["القدرة", "القدرة"], ["البطارية", "البطارية"], ["مقاومة المية", "المية"], ["التوصيل", "الاتصال"]],
+};
+function heroSpecs(p) {
+  const out = [];
+  for (const [key, label] of HERO_SPECS[p.cat] || []) {
+    let raw = String(p.specs?.[key] || "").split(/،|\(/)[0].trim();
+    if (raw.length > 24) raw = raw.split(/\s[–-]\s/)[0].trim(); // "لحد 80 ساعة – ليثيوم…" ← "لحد 80 ساعة"، بس "100 – 25,600 DPI" تفضل كاملة
+    if (!raw || out.some(([l]) => l === label)) continue;
+    out.push([label, raw.length > 24 ? raw.slice(0, 23).trim() + "…" : raw]);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+
 const replay = (el) => { el.classList.remove("is-in"); void el.offsetWidth; el.classList.add("is-in"); };
 function showStage(i) {
   const box = $("#heroStage");
@@ -728,7 +794,9 @@ function showStage(i) {
   const card = $("#hbProduct");
   card.href = productUrl(p.id);
   card.hidden = false;
+  const specs = heroSpecs(p);
   card.innerHTML = `<b>${escapeHtml(p.name)}</b>
+    ${specs.length ? `<span class="hb__specs">${specs.map(([k, v]) => `<span><small>${escapeHtml(k)}</small>${escapeHtml(v)}</span>`).join("")}</span>` : ""}
     <span class="hb__price">${fmt(p.price)}${p.old ? ` <s>${fmt(p.old)}</s>` : ""}${off ? ` <em dir="ltr">-${num(off)}%</em>` : ""}</span>`;
   replay(card);
   $("#hbBuy").href = productUrl(p.id);

@@ -130,8 +130,93 @@ $("#maPad")?.addEventListener("keydown", (e) => {
 });
 
 // ---------- تشغيل ----------
-function renderExtras() { renderDealWeek(); renderMostViewed(); renderGamePicks(); }
+// ---------- 6) نزل سعره: من سجل الأسعار الحقيقي (p/prices.json — tools/build-seo.mjs) ----------
+// بيظهر المنتج بس لو سعره الحالي هو آخر سعر متسجّل، والسعر اللي قبله كان أعلى بـ 2% على الأقل، والنزول حصل في آخر 30 يوم.
+const DROP_DAYS = 30;
+let priceHist = null;
+fetch("p/prices.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  .then((h) => { priceHist = h?.items || {}; renderPriceDrops(); });
+const daysAgo = (d) => Math.max(0, Math.round((Date.now() - Date.parse(d + "T12:00:00Z")) / 864e5));
+function priceDrop(p) {
+  const h = priceHist?.[p.id];
+  if (!h || h.length < 2 || p.brand === "GTECH") return null;
+  const [date, now] = h[h.length - 1], was = h[h.length - 2][1];
+  if (now !== p.price || was < now * 1.02 || daysAgo(date) > DROP_DAYS) return null;
+  return { was, now, days: daysAgo(date) };
+}
+const dropWhen = (n) => (n === 0 ? "النهارده" : n === 1 ? "من امبارح" : `من ${num(n)} ${n <= 10 ? "أيام" : "يوم"}`);
+function renderPriceDrops() {
+  const box = $("#priceDrops");
+  if (!box || !priceHist || !products.length) return;
+  const list = shopProducts().filter(inStock).map((p) => ({ p, d: priceDrop(p) })).filter((x) => x.d)
+    .sort((a, b) => (b.d.was - b.d.now) / b.d.was - (a.d.was - a.d.now) / a.d.was).slice(0, 10);
+  box.hidden = list.length < 2;
+  $("#priceDropsRow").innerHTML = list.map(({ p, d }) => productCard(p).replace('<div class="product__body">',
+    `<div class="product__body"><span class="drop-pill">⬇ كان ${fmt(d.was)} · ${dropWhen(d.days)}</span>`)).join("");
+}
+
+// ---------- 7) تسوّق بالبراند: الأرقام من الكتالوج نفسه (عدد المنتجات والمتوفر) ----------
+// براندات الجيمنج الأول، وبعدها الباقي بعدد المتوفر
+const BRAND_ORDER = ["LOGITECH", "ATTACK SHARK", "REDRAGON", "HYPERX", "AULA", "GAMESIR", "RAZER", "ONIKUMA", "SONY", "ANKER"];
+const BRAND_ALIAS = { "WESTERN DIGITAL": "WD", "COUGAR-EGY": "COUGAR" };
+const brandKey = (p) => { const b = String(p.brand || "").trim().toUpperCase(); return BRAND_ALIAS[b] || b; };
+const brandLabel = (k) => (typeof brandName === "function" ? brandName(k) : k);
+let brandSel = null;
+function renderBrands() {
+  const box = $("#shopBrands");
+  if (!box || !products.length) return;
+  const groups = {};
+  for (const p of shopProducts()) {
+    const k = brandKey(p);
+    if (!k || k === "GTECH") continue;
+    (groups[k] ||= { all: 0, live: [] }).all++;
+    if (inStock(p)) groups[k].live.push(p);
+  }
+  const rank = (k) => { const i = BRAND_ORDER.indexOf(k); return i < 0 ? 99 : i; };
+  const brands = Object.entries(groups).filter(([, g]) => g.live.length >= 2)
+    .sort((a, b) => rank(a[0]) - rank(b[0]) || b[1].live.length - a[1].live.length).slice(0, 8);
+  box.hidden = brands.length < 2;
+  if (box.hidden) return;
+  if (!brands.some(([k]) => k === brandSel)) brandSel = brands[0][0];
+  $("#shopBrandsTabs").innerHTML = brands.map(([k, g]) =>
+    `<button type="button" class="sb__tab" data-brand="${escapeHtml(k)}" aria-pressed="${k === brandSel}"><b dir="ltr">${escapeHtml(brandLabel(k))}</b><small>${num(g.live.length)} متوفر · ${num(g.all)} منتج</small></button>`).join("");
+  const live = groups[brandSel].live.sort((a, b) => viewsOf(b) - viewsOf(a) || b.price - a.price).slice(0, 10);
+  $("#shopBrandsRow").innerHTML = live.map(productCard).join("");
+  $("#shopBrandsRow").scrollLeft = 0;
+  const all = $("#shopBrandsAll");
+  all.href = `./?q=${encodeURIComponent(brandSel.toLowerCase())}#products`;
+  all.textContent = `كل منتجات ${brandLabel(brandSel)} ←`;
+}
+$("#shopBrandsTabs")?.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-brand]");
+  if (!b || b.dataset.brand === brandSel) return;
+  brandSel = b.dataset.brand;
+  renderBrands();
+});
+
+// ---------- 8) اقرا قبل ما تشتري: المقارنات والأدلة (p/reads.json — tools/build-seo.mjs) ----------
+let reads = null;
+fetch("p/reads.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  .then((d) => { reads = Array.isArray(d) ? d : []; renderReads(); });
+function renderReads() {
+  const box = $("#reads");
+  if (!box || !reads || !products.length) return;
+  // المقارنات اللي منتجاتها متوفرة الأول، وبعدها الأدلة — 6 بس
+  const ok = (r) => r.type !== "cmp" || r.ids.every((id) => { const p = findProduct(id); return p && isForSale(p) && inStock(p); });
+  const list = [...reads.filter((r) => r.type === "cmp" && ok(r)).slice(0, 3), ...reads.filter((r) => r.type === "guide").slice(0, 3)];
+  box.hidden = list.length < 2;
+  $("#readsGrid").innerHTML = list.map((r) => {
+    const pics = r.type === "cmp"
+      ? `<span class="rd__pics">${r.ids.map((id) => `<span class="rd__pic">${productVisual(findProduct(id))}</span>`).join('<i>VS</i>')}</span>`
+      : `<span class="rd__pics rd__pics--icon">${CATEGORY_ICONS[r.cat] || "📘"}</span>`;
+    return `<a class="rd__card card-box" href="${escapeHtml(r.href)}">${pics}
+      <span class="rd__tag">${r.type === "cmp" ? "⚖️ مقارنة" : "📘 دليل شراء"}</span>
+      <b>${escapeHtml(r.title)}</b><small>${escapeHtml(r.desc)}</small><span class="rd__go">اقرا ←</span></a>`;
+  }).join("");
+}
+
+function renderExtras() { renderDealWeek(); renderMostViewed(); renderGamePicks(); renderPriceDrops(); renderBrands(); renderReads(); }
 renderExtras();
-viewsReady.then(renderMostViewed);
+viewsReady.then(() => { renderMostViewed(); renderBrands(); });
 document.addEventListener("productschange", renderExtras);
 document.addEventListener("catalogloaded", renderExtras);

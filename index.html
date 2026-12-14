@@ -35,7 +35,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=110" />
+  <link rel="stylesheet" href="styles.css?v=111" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -175,6 +175,14 @@
       </div>
     </section>
 
+    <!-- نزل سعره: من سجل أسعار حقيقي (p/prices.json بيتبني مع كل نشر) — home-extras.js -->
+    <section class="section xs" id="priceDrops" hidden aria-labelledby="priceDropsTitle">
+      <div class="container">
+        <div class="xs__head"><div><h2 id="priceDropsTitle">📉 نزل سعره</h2><small class="muted">تخفيضات حقيقية في آخر 30 يوم، بالسعر اللي كان عليه وتاريخ النزول</small></div></div>
+        <div class="quick__row" id="priceDropsRow"></div>
+      </div>
+    </section>
+
     <!-- اختار على حسب لعبتك (GAME_PICKS في data.js) — home-extras.js -->
     <section class="section xs" id="gamePicks" hidden aria-labelledby="gamePicksTitle">
       <div class="container">
@@ -192,6 +200,15 @@
       </div>
     </section>
 
+    <!-- تسوّق بالبراند: عدد المنتجات والمتوفر من الكتالوج نفسه — home-extras.js -->
+    <section class="section xs" id="shopBrands" hidden aria-labelledby="shopBrandsTitle">
+      <div class="container">
+        <div class="xs__head"><div><h2 id="shopBrandsTitle">🏷️ تسوّق بالبراند</h2><small class="muted">اختار البراند اللي بتثق فيه وشوف المتوفر منه</small></div><a class="link-more" id="shopBrandsAll" href="#products">كل منتجات البراند</a></div>
+        <div class="sb__tabs" id="shopBrandsTabs" role="group" aria-label="البراندات"></div>
+        <div class="quick__row" id="shopBrandsRow" aria-live="polite"></div>
+      </div>
+    </section>
+
     <!-- جرّب إيدك: تحدي الكليك من GTECH Arena جوه الرئيسية — home-extras.js -->
     <section class="section xs marena" id="miniArena" aria-labelledby="miniArenaTitle">
       <div class="container">
@@ -204,6 +221,14 @@
           <button type="button" class="marena__pad" id="maPad"><b id="maBig">دوس هنا عشان تبدأ</b><small id="maSmall">عندك 5 ثواني من أول ضغطة</small></button>
           <div class="marena__res" id="maRes" hidden></div>
         </div>
+      </div>
+    </section>
+
+    <!-- اقرا قبل ما تشتري: المقارنات والأدلة (p/reads.json) + قناة اليوتيوب — home-extras.js -->
+    <section class="section xs" id="reads" hidden aria-labelledby="readsTitle">
+      <div class="container">
+        <div class="xs__head"><div><h2 id="readsTitle">📚 اقرا قبل ما تشتري</h2><small class="muted">مقارنات وأدلة شراء بالعربي، عشان تختار صح</small></div><a class="link-more" href="https://www.youtube.com/@gtechmasr" target="_blank" rel="noopener">▶ شروحات على يوتيوب</a></div>
+        <div class="rd__grid" id="readsGrid"></div>
       </div>
     </section>
 
@@ -364,7 +389,7 @@
     <div class="container footer__bottom">
       <p>© <span id="year"></span> GTECH MASR. جميع الحقوق محفوظة.</p>
       <p class="owner" dir="ltr">Designed, developed &amp; owned by <b>ZiraTech</b> — under the supervision of Eng. Ziad Zakaria Ebrahim &amp; Eng. Ramy Tarek Hafez</p>
-      <div class="payments"><span>كاش عند الاستلام</span><span>InstaPay</span><span>Vodafone Cash</span></div>
+      <div class="payments" aria-label="طرق الدفع"><span>💵 كاش عند الاستلام</span><span>⚡ InstaPay</span><span>📱 Vodafone Cash</span></div>
     </div>
   </footer>
 

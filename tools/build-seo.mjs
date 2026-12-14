@@ -525,6 +525,12 @@ function contentPages(pageTemplate, list, imagesById) {
     entries.push({ url });
     n++;
   }
+  // قايمة «اقرا قبل ما تشتري» للرئيسية (home-extras.js ← p/reads.json)
+  mkdirSync(join(OUT, "p"), { recursive: true });
+  writeFileSync(join(OUT, "p/reads.json"), JSON.stringify([
+    ...COMPARISONS.map((c) => ({ type: "cmp", href: `compare/${c.slug}.html`, title: c.title, desc: c.intro, cat: c.cat, ids: [c.a, c.b] })),
+    ...GUIDES.map((g) => ({ type: "guide", href: `guides/${g.slug}.html`, title: g.title, desc: g.description, cat: g.cat })),
+  ]));
   console.log(`📖 ${n} صفحة مقارنة ودليل`);
 }
 
@@ -585,6 +591,34 @@ try {
   DUP_NAMES = new Set(Object.keys(baseCount).filter((b) => baseCount[b] > 1));
   // نسخة ثابتة من الكتالوج: المتجر بيرجعلها لو Firestore مردّش (الحصة خلصت أو مفيش نت)
   writeFileSync(join(OUT, "catalog.json"), JSON.stringify({ at: new Date().toISOString(), items: all }));
+  // سجل الأسعار (p/prices.json): لكل منتج [[تاريخ, سعر], ...] وبيتضاف سطر مع أي تغيير في السعر.
+  // بنكمّل على النسخة المنشورة، ولو مش موجودة بنبدأ من tools/price-history-seed.json (نسخ يومية حقيقية).
+  // قسم «نزل سعره» في الرئيسية بيقرا منه: تخفيض حقيقي بتاريخه، مش «سعر قبل الخصم» مكتوب بإيد.
+  {
+    let hist = null;
+    for (let i = 0; i < 3 && !hist; i++) {
+      try {
+        const r = await fetch(`${SITE}p/prices.json`, { cache: "no-store" });
+        if (r.status === 404) break;
+        if (r.ok) hist = await r.json();
+      } catch {}
+    }
+    if (!hist?.items) {
+      try { hist = JSON.parse(readFileSync("tools/price-history-seed.json", "utf8")); } catch { hist = { items: {} }; }
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    for (const p of list) {
+      const now = Number(p.price);
+      if (!(now > 0)) continue;
+      const h = (hist.items[p.id] ||= []);
+      if (!h.length || h[h.length - 1][1] !== now) h.push([today, now]);
+      if (h.length > 12) h.splice(0, h.length - 12);
+    }
+    delete hist.note;
+    hist.at = new Date().toISOString();
+    writeFileSync(join(OUT, "p/prices.json"), JSON.stringify(hist));
+    console.log(`📉 سجل أسعار ${Object.keys(hist.items).length} منتج`);
+  }
   let reviews = [];
   try {
     let token = "";
