@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-19",
  "note": "سيجما و2B (عن طريق Qarenly) بيتحدّثوا أوتوماتيك مع كل نشر. الباقي من نتايج البحث. افتح اللينك واتأكد قبل ما تطبّق.",
  "trusted": [
   "Games2Egypt",
@@ -36,7 +36,7 @@
     "store": "Noon",
     "price": 899,
     "note": "السعر من Pricena",
-    "checked": "2026-12-07"
+    "checked": "2026-12-19"
    }
   ],
   "15": [
@@ -206,6 +206,13 @@
     "url": "https://www.jumia.com.eg/logitech-g305-lightspeed-wireless-gaming-mouse-black-38454698.html",
     "checked": "2026-12-07",
     "note": "السعر من Pricena"
+   },
+   {
+    "store": "Noon",
+    "price": 2099,
+    "url": "https://eg.pricena.com/en/product/logitech-g305-price-in-egypt",
+    "note": "السعر من Pricena",
+    "checked": "2026-12-19"
    }
   ],
   "28": [
@@ -267,7 +274,7 @@
     "price": 887,
     "url": "https://www.gamesworldegypt.com/t-dagger-tgk313-bora-gaming-mechanical-keyboard-rainbow-led-lighting-hot-swappable-switches-(blue-switch),-usb",
     "note": "Blue Switch",
-    "checked": "2026-11-19"
+    "checked": "2026-12-19"
    }
   ],
   "34": [
@@ -281,7 +288,7 @@
     "store": "Games2Egypt",
     "price": 1749,
     "url": "https://www.games2egypt.com/Product/27578/redragon-k552-rgb-kumara-mechanical-gaming-keyboard-blue-clicky-switches",
-    "checked": "2026-11-15"
+    "checked": "2026-12-19"
    }
   ],
   "35": [
@@ -511,6 +518,13 @@
     "price": 499,
     "url": "https://sigma-computer.com/en/item?id=kotion-each-g5000-gaming-headset-with-mic-71-surround-sound-rgb-led-oyuu1xpxyuyv",
     "checked": "2026-11-11T00:07:16.622Z"
+   },
+   {
+    "store": "Jumia",
+    "price": 649,
+    "url": "https://www.jumia.com.eg/slp/kotion-each-g9000-headset/",
+    "note": "من صفحة بحث جوميا – اتأكد من البائع والتوفر",
+    "checked": "2026-12-19"
    }
   ],
   "51": [
@@ -818,9 +832,9 @@
    },
    {
     "store": "2B",
-    "price": 8039,
+    "price": 7999,
     "url": "https://2b.com.eg/en/hyperx-cloud-iii-s-wireless-gaming-headset-a59z0aa-black-red.html",
-    "checked": "2026-11-29"
+    "checked": "2026-12-19"
    }
   ],
   "96": [
@@ -926,6 +940,13 @@
     "price": 1449,
     "url": "https://2b.com.eg/en/anker-soundcore-r50i-nc-earphone-tws-a3959h31-blue.html",
     "checked": "2026-11-11"
+   },
+   {
+    "store": "Games2Egypt",
+    "price": 1499,
+    "url": "https://www.games2egypt.com/ar/Product/40358/anker-soundcore-r50i-nc-earbuds",
+    "note": "اللون مش محدد في الصفحة",
+    "checked": "2026-12-19"
    }
   ],
   "58": [
@@ -934,6 +955,13 @@
     "price": 1449,
     "url": "https://2b.com.eg/en/anker-soundcore-r50i-earphone-tws-a3959h11-black.html",
     "checked": "2026-11-11"
+   },
+   {
+    "store": "Games2Egypt",
+    "price": 1499,
+    "url": "https://www.games2egypt.com/ar/Product/40358/anker-soundcore-r50i-nc-earbuds",
+    "note": "اللون مش محدد في الصفحة",
+    "checked": "2026-12-19"
    }
   ],
   "59": [
@@ -1119,8 +1147,8 @@
   "101": "2026-12-13",
   "107": "2026-12-09",
   "56": "2026-11-23",
-  "57": "2026-12-07",
-  "58": "2026-12-07",
+  "57": "2026-12-19",
+  "58": "2026-12-19",
   "59": "2026-12-07",
   "60": "2026-12-09",
   "61": "2026-12-09",
@@ -1136,7 +1164,7 @@
   "96": "2026-12-13",
   "54": "2026-11-27",
   "18": "2026-12-09",
-  "19": "2026-12-11",
+  "19": "2026-12-19",
   "37": "2026-12-11",
   "39": "2026-12-11",
   "42": "2026-11-27",
@@ -1157,7 +1185,7 @@
   "36": "2026-12-09",
   "41": "2026-12-09",
   "43": "2026-12-13",
-  "34": "2026-12-09",
+  "34": "2026-12-19",
   "23": "2026-12-13",
   "24": "2026-12-05",
   "48": "2026-12-13",
@@ -1187,29 +1215,29 @@
   "30": "2026-12-17",
   "40": "2026-12-13",
   "78": "2026-12-17",
-  "33": "2026-12-13",
+  "33": "2026-12-19",
   "55": "2026-11-19",
   "20": "2026-12-17",
   "21": "2026-12-17",
   "80": "2026-12-17",
   "79": "2026-12-17",
   "93": "2026-12-17",
-  "16": "2026-12-05",
-  "17": "2026-12-05",
+  "16": "2026-12-19",
+  "17": "2026-12-19",
   "22": "2026-12-13",
-  "25": "2026-12-05",
-  "26": "2026-12-05",
-  "50": "2026-12-05",
-  "89": "2026-12-05",
-  "14": "2026-12-07",
-  "27": "2026-12-07",
+  "25": "2026-12-19",
+  "26": "2026-12-19",
+  "50": "2026-12-19",
+  "89": "2026-12-19",
+  "14": "2026-12-19",
+  "27": "2026-12-19",
   "35": "2026-11-29",
   "68": "2026-12-07",
-  "95": "2026-12-07",
+  "95": "2026-12-19",
   "102": "2026-12-07",
   "104": "2026-11-23",
   "105": "2026-11-23",
-  "44": "2026-12-07",
+  "44": "2026-12-19",
   "81": "2026-12-07",
   "94": "2026-12-07",
   "98": "2026-12-07",
