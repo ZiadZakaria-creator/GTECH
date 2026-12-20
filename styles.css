@@ -2729,3 +2729,25 @@ a[data-fi]:hover::before { background: #d9a441; }
 @keyframes lfxType { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 /* فيديوهات التجارب الحقيقية: 3 بس، فبتتوسّط بعرض مناسب بدل 5 أعمدة */
 @media (min-width: 901px) { .reels--real { grid-template-columns: repeat(3, minmax(0, 280px)); justify-content: center; } }
+
+/* ============ «معاك كام؟» + «الأكتر مشاهدة» جنب بعض في فريمين (الشاشات الكبيرة بس) ============ */
+@media (min-width: 1000px) {
+  .duo { width: min(var(--container, 1240px), 100% - 40px); margin: 18px auto 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .duo > section, .duo > section.section.xs { margin: 0; padding: 18px 18px 16px; border-radius: 24px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 18px 40px -28px rgba(0,0,0,.55); display: flex; flex-direction: column; }
+  .duo > section[hidden] { display: none; }
+  .duo:has(> section[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .duo:has(> section[hidden]) .quick__row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .duo > section > .container { width: auto; max-width: none; padding: 0; margin: 0; display: flex; flex-direction: column; flex: 1; }
+  .duo .quick__head, .duo .xs__head { margin-bottom: 12px; }
+  .duo .quick__head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .duo .xs__head h2 { font-size: 1.35rem; }
+  .duo .quick__chips { width: 100%; }
+  .duo .quick__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; overflow: visible; scroll-snap-type: none; }
+  .duo .quick__row > .product { flex: none; min-width: 0; }
+  .duo .quick__row > .product:nth-child(n+7) { display: none; }
+  .duo .quick__row .product__media { height: 130px; }
+  .duo .quick__row .product__body { padding: 10px 11px 12px; }
+  .duo .quick__row .product__name { font-size: .84rem; }
+  .duo .quick__row .product__price b { font-size: 1rem; }
+  .duo .quick__foot { margin-top: auto; padding-top: 12px; }
+}
