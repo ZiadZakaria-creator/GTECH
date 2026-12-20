@@ -1,5 +1,5 @@
 // ============ حركة اللوجو في الهيدر: المربع بيتبني، الـ G بتترسم، TECH بتظهر حرف حرف بشعاع نور، وهالة ورا الكلمة، وMASR بتتكتب ============
-// بتشتغل أول ما الصفحة تفتح، وتتعاد كل 25 ثانية لو الهيدر ظاهر، ولما الماوس يعدّي على اللوجو. مع «تقليل الحركة» مفيش أي حركة.
+// بتشتغل مرة واحدة بس مع كل فتح للصفحة أو ريفرش. مع «تقليل الحركة» مفيش أي حركة.
 (function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const logo = document.querySelector(".header .logo");
@@ -23,18 +23,13 @@
   logo.classList.add("logo--fx");
 
   const DUR = 2300;
-  let playing = false;
   function play() {
-    if (playing) return;
-    playing = true;
     logo.style.setProperty("--lfx-w", `${logo.offsetWidth + 30}px`);
     logo.classList.remove("is-intro");
     void logo.offsetWidth; // يعيد الحركة من الأول
     logo.classList.add("is-intro");
-    setTimeout(() => { logo.classList.remove("is-intro"); playing = false; }, DUR);
+    setTimeout(() => logo.classList.remove("is-intro"), DUR);
   }
   const start = () => setTimeout(play, 250);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
-  setInterval(() => { if (!document.hidden && window.scrollY < 300) play(); }, 25000);
-  logo.addEventListener("mouseenter", play);
 })();
