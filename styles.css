@@ -2694,3 +2694,34 @@ a[data-fi]:hover::before { background: #d9a441; }
 .quick__row::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg, #4f86e8, #f2c46d); }
 .quick__row::-webkit-scrollbar-button, .rd__grid::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 @supports (-moz-appearance: none) { .quick__row { scrollbar-width: thin; scrollbar-color: rgba(127,178,255,.45) transparent; } }
+
+/* ============ حركة اللوجو في الهيدر (logo-fx.js) ============ */
+.logo--fx { position: relative; isolation: isolate; }
+.logo--fx::before { content: ""; position: absolute; z-index: -1; left: 34px; right: -14px; top: 50%; height: 64px; border-radius: 50%; pointer-events: none; opacity: 0;
+  transform: translateY(-50%) scale(.3); background: radial-gradient(closest-side, rgba(242,196,109,.8), rgba(39,104,216,.55) 55%, transparent); }
+.logo--fx::after { content: ""; position: absolute; top: -8px; bottom: -8px; left: 0; width: 22px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent); filter: blur(2px); transform: translateX(-30px) skewX(-18deg); }
+.logo--fx .lfx-g { display: inline-block; }
+.logo--fx .lfx-ch { display: inline-block; }
+.logo--fx .logo__text, .logo--fx .logo__sub { white-space: nowrap; flex: none; }
+.logo--fx.is-intro .logo__mark { animation: lfxBox .45s cubic-bezier(.2,.8,.2,1) both; }
+.logo--fx.is-intro .lfx-g { animation: lfxG .6s .3s ease-out both; }
+.logo--fx.is-intro .logo__text .lfx-ch { animation: lfxCh .5s calc(.7s + var(--i) * .11s) cubic-bezier(.2,.8,.2,1) both; }
+.logo--fx.is-intro::after { animation: lfxStreak .85s .65s ease-in-out both; }
+.logo--fx.is-intro::before { animation: lfxGlow 1s 1.2s ease-out both; }
+.logo--fx.is-intro .logo__sub .lfx-ch { animation: lfxType .25s calc(1.45s + var(--i) * .08s) ease-out both; }
+@keyframes lfxBox { from { clip-path: inset(0 100% 0 0 round 12px); transform: scale(.85); } to { clip-path: inset(0 0 0 0 round 12px); transform: none; } }
+@keyframes lfxG {
+  0% { opacity: 0; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  35% { opacity: 1; transform: skewX(-14deg) translateX(-2px); text-shadow: -2px 0 #ff4d6d, 2px 0 #5ad1ff; }
+  55% { transform: skewX(9deg) translateX(1px); text-shadow: 2px 0 #ff4d6d, -2px 0 #5ad1ff; }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: none; text-shadow: none; }
+}
+@keyframes lfxCh {
+  0% { opacity: 0; transform: translateY(-8px) scale(1.5); filter: blur(6px); color: #fff; text-shadow: 0 0 14px #7fb2ff, 0 0 26px #2768d8; }
+  60% { opacity: 1; filter: blur(0); color: #fff; text-shadow: 0 0 10px #7fb2ff; }
+  100% { transform: none; text-shadow: none; }
+}
+@keyframes lfxStreak { 0% { opacity: 0; transform: translateX(0) skewX(-18deg); } 15%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(var(--lfx-w, 200px)) skewX(-18deg); } }
+@keyframes lfxGlow { 0% { opacity: 0; transform: translateY(-50%) scale(.3); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-50%) scale(1.5); } }
+@keyframes lfxType { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
