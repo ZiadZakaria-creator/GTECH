@@ -2760,3 +2760,19 @@ a[data-fi]:hover::before { background: #d9a441; }
   .duo .quick__row .product__price b { font-size: 1rem; }
   .duo .quick__foot { margin-top: auto; padding-top: 12px; }
 }
+
+/* ============ شريط الأقسام تحت أول شاشة: صف واحد مدمج (بيتسحب لو الشاشة ضيقة) ============ */
+.cat-strip { padding: 16px 0 2px; }
+.cat-strip__title { font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; color: var(--text-2, var(--text)); }
+.cat-strip .cat-tiles { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 4px; }
+.cat-strip .cat-tiles::-webkit-scrollbar { display: none; }
+.cat-strip .cat-tile { flex: 1 0 80px; max-width: 120px; scroll-snap-align: start; padding: 10px 4px 9px; gap: 6px; }
+.cat-strip .cat-tile__img { width: 52px; height: 52px; }
+.cat-strip .cat-tile b { font-size: .76rem; line-height: 1.3; }
+.cat-strip .cat-tile small { font-size: .64rem; }
+@media (max-width: 600px) {
+  .cat-strip { padding-top: 12px; }
+  .cat-strip .cat-tiles { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+  .cat-strip .cat-tile { flex: 0 0 78px; }
+  .cat-strip .cat-tile__img { width: 46px; height: 46px; }
+}

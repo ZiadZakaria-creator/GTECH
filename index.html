@@ -35,7 +35,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=127" />
+  <link rel="stylesheet" href="styles.css?v=128" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -125,6 +125,14 @@
           <div class="hb__thumbs" id="hbThumbs" role="group" aria-label="اختار منتج"></div>
           <div class="hb__bar" aria-hidden="true"><i id="hbBarFill"></i></div>
         </div>
+      </div>
+    </section>
+
+    <!-- شريط الأقسام تحت أول شاشة على طول: اللي عارف عايز إيه يوصل في ضغطة (الكروت بيرسمها home.js ← renderCategories) -->
+    <section class="cat-strip" id="catStrip" aria-labelledby="catStripTitle">
+      <div class="container">
+        <h2 class="cat-strip__title" id="catStripTitle">تسوّق حسب القسم</h2>
+        <div class="cat-tiles" id="categoryCards"></div>
       </div>
     </section>
 
@@ -257,8 +265,6 @@
 
         <div class="use-tiles" id="useTiles" role="group" aria-label="تسوّق حسب الاستخدام"></div>
 
-        <h3 class="cat-tiles__title">أو تسوّق حسب القسم</h3>
-        <div class="cat-tiles" id="categoryCards"></div>
       </div>
     </section>
 
