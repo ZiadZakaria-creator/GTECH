@@ -8,7 +8,8 @@
   "Games World",
   "2B",
   "Noon",
-  "Jumia"
+  "Jumia",
+  "Compu Science"
  ],
  "items": {
   "14": [
@@ -37,6 +38,12 @@
     "price": 899,
     "note": "السعر من Pricena",
     "checked": "2026-12-19"
+   },
+   {
+    "store": "Compu Science",
+    "price": 975,
+    "url": "https://compuscience.com.eg/en/mouse/4787-logitech-g102-wired-gaming-mouse-white.html",
+    "checked": "2026-12-20"
    }
   ],
   "15": [
@@ -329,6 +336,13 @@
     "price": 3199,
     "url": "https://www.games2egypt.com/Product/27117/logitech-g435-wireless-gaming-headset-black",
     "checked": "2026-11-25"
+   },
+   {
+    "store": "Compu Science",
+    "price": 2800,
+    "url": "https://compuscience.com.eg/en/headphones/3299-best-headphones-logitech-g435-wireless-gaming-headphone-black.html",
+    "checked": "2026-12-20",
+    "stock": "out"
    }
   ],
   "36": [
@@ -343,6 +357,12 @@
     "price": 4299,
     "url": "https://2b.com.eg/en/crucial-bx500-500gb-ssd-sata-2-5-ct500bx500ssd1.html",
     "checked": "2026-12-09"
+   },
+   {
+    "store": "Compu Science",
+    "price": 5349,
+    "url": "https://compuscience.com.eg/en/ssd-25-inch/2723-ssd-crucial-500gb-25-bx500.html",
+    "checked": "2026-12-20"
    }
   ],
   "37": [
@@ -419,6 +439,12 @@
     "price": 4999,
     "url": "https://2b.com.eg/en/western-digital-hard-disk-drive-my-passport-1tb-usb-3-up-to-5gb-s-black-wdbyvg0010bbk.html",
     "checked": "2026-11-27"
+   },
+   {
+    "store": "Compu Science",
+    "price": 5549,
+    "url": "https://compuscience.com.eg/en/storage/540-best-hdd-hdd-external-wd-1tb-passport-usb3-black.html",
+    "checked": "2026-12-20"
    }
   ],
   "43": [
@@ -449,6 +475,12 @@
     "price": 8999,
     "url": "https://qarenly.com/en/2b/western-digital-my-passport-4tb-black-13833",
     "checked": "2026-11-11"
+   },
+   {
+    "store": "Compu Science",
+    "price": 9399,
+    "url": "https://compuscience.com.eg/en/hard-drive/6-best-hdd-hdd-external-wd-4tb-passport-black.html",
+    "checked": "2026-12-20"
    }
   ],
   "45": [
@@ -647,6 +679,13 @@
     "price": 2399,
     "url": "https://www.jumia.com.eg/logitech-mouse-gaming-logitech-g502-910-005471-131932950.html",
     "checked": "2026-11-29"
+   },
+   {
+    "store": "Compu Science",
+    "price": 2599,
+    "url": "https://compuscience.com.eg/en/mouse/4785-logitech-g502-hero-wired-gaming-mouse-black.html",
+    "checked": "2026-12-20",
+    "stock": "out"
    }
   ],
   "78": [

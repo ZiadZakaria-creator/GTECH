@@ -58,8 +58,9 @@ function mkRender() {
   const box = $("#mkList");
   if (!mkData) return;
   $("#mkUpdated").textContent = (mkData.updated ? dateFmt(mkData.updated, { day: "numeric", month: "long" }) : "—")
-    + (mkData.sigmaUpdated ? ` · سيجما و2B: ${dateFmt(mkData.sigmaUpdated, { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" })}`
-      + (Date.now() - Date.parse(mkData.sigmaUpdated) > 2 * 864e5 ? " ⚠️ التحديث الأوتوماتيك واقف (قافلين القراءة)، وبيتحدّثوا بالبحث مع باقي المحلات" : "") : "");
+    // sigmaUpdated = آخر قراءة أوتوماتيك ناجحة مع النشر (Compu Science حالياً؛ سيجما و2B قافلين القراءة وبيتحدّثوا بالبحث)
+    + (mkData.sigmaUpdated ? ` · القراءة الأوتوماتيك: ${dateFmt(mkData.sigmaUpdated, { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" })}`
+      + (Date.now() - Date.parse(mkData.sigmaUpdated) > 2 * 864e5 ? " ⚠️ واقفة" : "") : "");
   const byId = new Map(adminProducts.map((p) => [p.id, p]));
   const prev = new Map(mkRows.map((r) => [r.p.id, r]));
   mkRows = adminProducts.filter((p) => p.active !== false).map((p) => {
