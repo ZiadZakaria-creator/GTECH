@@ -2736,6 +2736,13 @@ a[data-fi]:hover::before { background: #d9a441; }
   .duo > section, .duo > section.section.xs { margin: 0; padding: 18px 18px 16px; border-radius: 24px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 18px 40px -28px rgba(0,0,0,.55); display: flex; flex-direction: column; }
   .duo > section[hidden] { display: none; }
   .duo:has(> section[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .duo:not(:has(> section:not([hidden]))) { display: none; }
+  .duo .gp__chips { margin-bottom: 12px; }
+  /* لو القسم فيه 3 منتجات أو أقل (زي «نزل سعره» ساعات): الكروت بتكبر وتملا الفريم بدل ما يفضل فاضي */
+  .duo .quick__row:not(:has(> .product:nth-child(4))) { flex: 1; grid-auto-rows: 1fr; }
+  .duo .quick__row:not(:has(> .product:nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .duo .quick__row:not(:has(> .product:nth-child(4))) .product__media { flex: 1 1 auto; height: auto; min-height: 170px; }
+  .duo .quick__row:not(:has(> .product:nth-child(4))) .product__body { flex: 0 0 auto; }
   .duo:has(> section[hidden]) .quick__row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .duo > section > .container { width: auto; max-width: none; padding: 0; margin: 0; display: flex; flex-direction: column; flex: 1; }
   .duo .quick__head, .duo .xs__head { margin-bottom: 12px; }
