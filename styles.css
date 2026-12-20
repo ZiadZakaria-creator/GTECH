@@ -2471,6 +2471,29 @@ main:focus { outline: none; }
   .xs__head h2 { font-size: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .marena__pad.hit { animation: none; } }
+/* امسكني لو تقدر: زرار بيهرب جوه مساحة محددة */
+.cm__box { --cm: #ff7ab6; display: grid; grid-template-columns: 1fr minmax(260px, 460px); grid-template-areas: "txt field" "res res"; gap: 18px 24px; align-items: center; padding: 22px; border-radius: 24px;
+  background: radial-gradient(60% 80% at 85% 50%, color-mix(in srgb, var(--cm) 16%, transparent), transparent 70%), var(--surface); border: 1px solid color-mix(in srgb, var(--cm) 40%, transparent); }
+.cm__txt { grid-area: txt; display: grid; gap: 8px; }
+.cm__kick { justify-self: start; font-weight: 800; font-size: .85rem; color: var(--cm); }
+.cm__txt h2 { font-size: 1.5rem; font-weight: 900; line-height: 1.45; }
+.cm__field { grid-area: field; position: relative; height: 190px; border-radius: 22px; overflow: hidden;
+  border: 2px dashed color-mix(in srgb, var(--cm) 50%, transparent); background: radial-gradient(circle, color-mix(in srgb, var(--cm) 14%, transparent), transparent 70%); }
+.cm__btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font: inherit; font-weight: 800; font-size: 1rem; white-space: nowrap; cursor: pointer;
+  padding: 12px 20px; border-radius: 999px; border: 0; color: #1a0b14; background: linear-gradient(135deg, #ffd1e6, var(--cm)); box-shadow: 0 10px 24px -10px var(--cm);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: top .18s ease-out, left .18s ease-out, transform .18s ease-out; }
+.cm__btn.is-free { top: var(--y); left: var(--x); transform: rotate(-4deg); }
+.cm__btn.is-tired { transform: rotate(6deg) scale(.96); }
+.cm__btn.is-caught { transform: scale(1.06); background: linear-gradient(135deg, #fff2c7, #f5c76b); color: #2a1a00; }
+.cm__res { grid-area: res; display: grid; gap: 12px; }
+.cm__joke { display: grid; gap: 4px; }
+.cm__joke b { font-size: 1.35rem; font-weight: 900; }
+.cm__joke span { color: var(--muted); }
+@media (max-width: 700px) {
+  .cm__box { grid-template-columns: 1fr; grid-template-areas: "txt" "field" "res"; padding: 16px; }
+  .cm__field { height: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { .cm__btn { transition: none; } }
 
 /* ============ لمسة مميزة: خط بلون البراند تحت العناوين + نويز خفيف + نيون للأقسام المميزة بس ============ */
 .section__head h2, .xs__head h2, .quick__head h2 { position: relative; padding-bottom: 12px; }

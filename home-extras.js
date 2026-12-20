@@ -1,5 +1,5 @@
 // ============ الرئيسية: أقسام بتشد العين (ديسمبر 2026) ============
-// 1) عرض الأسبوع  2) الأكتر مشاهدة  3) اختار على حسب لعبتك  4) تحدي الكليك (من GTECH Arena)
+// 1) عرض الأسبوع  2) الأكتر مشاهدة  3) اختار على حسب لعبتك  4) تحدي الكليك (من GTECH Arena)  5) امسكني لو تقدر
 // (الباكدجات في home.js ← renderBundles). مفيش قراءة إضافية من Firestore: المشاهدات من p/views.json (ملف ثابت بيتبني مع كل نشر).
 
 // ---------- 1) عرض الأسبوع: أول منتج عليه عرض بعداد حقيقي (PRODUCT_DEALS في data.js) ----------
@@ -127,6 +127,86 @@ $("#maPad")?.addEventListener("keydown", (e) => {
   if (e.key !== "Enter" && e.key !== " ") return;
   e.preventDefault();
   e.currentTarget.dispatchEvent(new PointerEvent("pointerdown", { button: 0, bubbles: true }));
+});
+
+// ---------- 5) امسكني لو تقدر: الزرار بيهرب من الماوس كام مرة وبعدين بيتعب ----------
+// على الموبايل بيهرب من أول 3 لمسات بس. بالكيبورد (Enter) أو مع «تقليل الحركة» بيتمسك على طول.
+// المفاجأة هزار صريح: مفيش حاجة ببلاش، بس فيه الدفع عند الاستلام + أرخص منتجات متوفرة.
+const CM_MOUSE_ESC = 7, CM_TOUCH_ESC = 3;
+const CM_TEASE = ["قرّبت 😏", "تؤ تؤ 😜", "إيدك تقيلة النهارده؟", "ماوسك محتاج ترقية 🖱️😂", "شوية كمان…", "هانت… يمكن 😅", "خلاص خلاص تعبت 😮‍💨"];
+let cmEsc = 0, cmStart = 0, cmLastJump = 0, cmDone = false;
+const cmReduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function cmLimit(type) { return type === "mouse" ? CM_MOUSE_ESC : CM_TOUCH_ESC; }
+function cmJump(px, py) {
+  const field = $("#cmField"), btn = $("#cmBtn");
+  const fw = field.clientWidth, fh = field.clientHeight, bw = btn.offsetWidth, bh = btn.offsetHeight;
+  // مكان عشوائي جوه المساحة، بعيد عن الماوس/الصباع
+  let x = 0, y = 0;
+  for (let i = 0; i < 12; i++) {
+    x = Math.random() * (fw - bw); y = Math.random() * (fh - bh);
+    if (Math.hypot(x + bw / 2 - px, y + bh / 2 - py) > Math.min(fw, 260) * 0.55) break;
+  }
+  btn.style.setProperty("--x", `${Math.round(x)}px`);
+  btn.style.setProperty("--y", `${Math.round(y)}px`);
+  btn.classList.add("is-free");
+  if (!cmStart) cmStart = performance.now();
+  cmLastJump = Date.now();
+  $("#cmHint").textContent = CM_TEASE[Math.min(cmEsc, CM_TEASE.length - 1)];
+  cmEsc++;
+}
+function cmTired(type) {
+  if (cmEsc < cmLimit(type)) return false;
+  const btn = $("#cmBtn");
+  if (!btn.classList.contains("is-tired")) { btn.classList.add("is-tired"); btn.textContent = "طيب طيب… مسكتني 😮‍💨"; cmClamp(); }
+  return true;
+}
+// النص بيطول لما الزرار يتعب أو يتمسك، فنرجّعه جوه المساحة
+function cmClamp() {
+  const field = $("#cmField"), btn = $("#cmBtn");
+  if (!btn.classList.contains("is-free")) return;
+  const x = Math.min(parseFloat(btn.style.getPropertyValue("--x")) || 0, field.clientWidth - btn.offsetWidth - 8);
+  const y = Math.min(parseFloat(btn.style.getPropertyValue("--y")) || 0, field.clientHeight - btn.offsetHeight - 8);
+  btn.style.setProperty("--x", `${Math.max(8, Math.round(x))}px`);
+  btn.style.setProperty("--y", `${Math.max(8, Math.round(y))}px`);
+}
+const cmTimes = (n) => (n === 1 ? "مرة" : n === 2 ? "مرتين" : `${num(n)} ${n <= 10 ? "مرات" : "مرة"}`);
+$("#cmField")?.addEventListener("pointermove", (e) => {
+  if (cmDone || e.pointerType !== "mouse" || cmReduced() || cmTired("mouse")) return;
+  const btn = $("#cmBtn"), f = e.currentTarget.getBoundingClientRect(), b = btn.getBoundingClientRect();
+  const d = Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2));
+  if (d < Math.max(b.width, b.height) / 2 + 34) cmJump(e.clientX - f.left, e.clientY - f.top);
+});
+$("#cmBtn")?.addEventListener("pointerdown", (e) => {
+  if (cmDone || e.pointerType === "mouse" || cmReduced() || cmTired(e.pointerType)) return;
+  const f = $("#cmField").getBoundingClientRect();
+  cmJump(e.clientX - f.left, e.clientY - f.top);
+});
+$("#cmBtn")?.addEventListener("click", () => {
+  if (cmDone || Date.now() - cmLastJump < 450) return; // اللمسة اللي خلّته يهرب ماتتحسبش
+  cmDone = true;
+  const secs = cmStart ? (performance.now() - cmStart) / 1000 : 0;
+  const cheap = shopProducts().filter(inStock).sort((a, b) => a.price - b.price).slice(0, 6);
+  const btn = $("#cmBtn");
+  btn.classList.add("is-caught");
+  btn.textContent = "🎉 مسكتني!";
+  cmClamp();
+  $("#cmHint").textContent = cmEsc ? `هرب منك ${cmTimes(cmEsc)}${secs ? ` في ${oneDec(secs)} ثانية` : ""}… بس في الآخر مسكته 💪` : "إيدك سريعة… مسكته من أول مرة ⚡";
+  const res = $("#cmRes");
+  res.hidden = false;
+  res.innerHTML = `
+    <div class="cm__joke"><b>مفيش حاجة ببلاش يا صاحبي 😂</b><span>بس عندنا الدفع عند الاستلام، وده أرخص ${num(cheap.length)} حاجات متوفرة دلوقتي 👇</span></div>
+    ${cheap.length ? `<div class="quick__row">${cheap.map(productCard).join("")}</div>` : ""}
+    <div><button type="button" class="btn btn--ghost btn--sm" id="cmAgain">🔁 العب تاني</button></div>`;
+  try { if (typeof gtag === "function") gtag("event", "catch_me", { escapes: cmEsc, seconds: Math.round(secs * 10) / 10 }); } catch {}
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#cmAgain")) return;
+  cmEsc = 0; cmStart = 0; cmDone = false;
+  const btn = $("#cmBtn");
+  btn.className = "cm__btn"; btn.style.removeProperty("--x"); btn.style.removeProperty("--y");
+  btn.textContent = "🎁 جوايا مفاجأة";
+  $("#cmHint").textContent = "الزرار ده بيهرب… حاول تدوس عليه";
+  $("#cmRes").hidden = true;
 });
 
 // ---------- تشغيل ----------
