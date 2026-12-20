@@ -371,6 +371,13 @@
     "price": 11500,
     "url": "https://sigma-computer.com/en/item?id=samsung-870-qvo-sata-iii-25-1tb-qlc-dram-up-to-530560-mbs-te0jtan1nfvo",
     "checked": "2026-11-11T00:06:57.118Z"
+   },
+   {
+    "store": "Compu Science",
+    "price": 4149,
+    "url": "https://compuscience.com.eg/en/hard-drive/961-best-ssd-ssd-samsung-qvo-870-1tb-25.html",
+    "checked": "2026-12-20",
+    "stock": "out"
    }
   ],
   "38": [
@@ -380,6 +387,13 @@
     "url": "https://sigma-computer.com/en/item?id=gigabayt-gstfs31-1tb-up-to-550500mbs-fyjjwylux3br",
     "stock": "out",
     "checked": "2026-11-11T00:06:58.492Z"
+   },
+   {
+    "store": "Compu Science",
+    "price": 2599,
+    "url": "https://compuscience.com.eg/en/ssd-25-inch/1929-best-ssd-ssd-gigabytetm-1tb-nand-flash-sata-iii-25.html",
+    "checked": "2026-12-20",
+    "stock": "out"
    }
   ],
   "39": [
@@ -489,6 +503,12 @@
     "price": 9749,
     "url": "https://sigma-computer.com/en/item?id=western-digital-5tb-my-passport-portable-hard-drive-usb-32-model-wdbpkj0050bbk-wesn-cqtboj3caulg",
     "checked": "2026-11-11T00:07:08.477Z"
+   },
+   {
+    "store": "Compu Science",
+    "price": 9999,
+    "url": "https://compuscience.com.eg/en/storage/1784-hdd-external-wd-5tb-passport-black.html",
+    "checked": "2026-12-20"
    }
   ],
   "46": [
@@ -732,6 +752,13 @@
     "store": "Games World",
     "price": 4299,
     "url": "https://www.gamesworldegypt.com/devices-accessories/ps/playstation-controllers"
+   },
+   {
+    "store": "Compu Science",
+    "price": 4999,
+    "url": "https://compuscience.com.eg/en/gaming-accessories/3452-best-gaming-accessories-sony-dualsensetm-wireless-controller-for-ps5-white.html",
+    "checked": "2026-12-20",
+    "stock": "out"
    }
   ],
   "82": [
@@ -842,6 +869,13 @@
     "price": 4374,
     "note": "السعر من Pricena",
     "checked": "2026-12-07"
+   },
+   {
+    "store": "Compu Science",
+    "price": 4838,
+    "url": "https://compuscience.com.eg/en/gaming-accessories/2828-sony-dualsense-wireless-controller-for-ps5-black-official-2y-warranty.html",
+    "checked": "2026-12-20",
+    "stock": "out"
    }
   ],
   "95": [
