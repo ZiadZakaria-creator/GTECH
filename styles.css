@@ -2481,7 +2481,7 @@ main:focus { outline: none; }
   border: 2px dashed color-mix(in srgb, var(--cm) 50%, transparent); background: radial-gradient(circle, color-mix(in srgb, var(--cm) 14%, transparent), transparent 70%); }
 .cm__btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font: inherit; font-weight: 800; font-size: 1rem; white-space: nowrap; cursor: pointer;
   padding: 12px 20px; border-radius: 999px; border: 0; color: #1a0b14; background: linear-gradient(135deg, #ffd1e6, var(--cm)); box-shadow: 0 10px 24px -10px var(--cm);
-  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: top .18s ease-out, left .18s ease-out, transform .18s ease-out; }
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: top .12s ease-out, left .12s ease-out, transform .12s ease-out; }
 .cm__btn.is-free { top: var(--y); left: var(--x); transform: rotate(-4deg); }
 .cm__btn.is-tired { transform: rotate(6deg) scale(.96); }
 .cm__btn.is-caught { transform: scale(1.06); background: linear-gradient(135deg, #fff2c7, #f5c76b); color: #2a1a00; }

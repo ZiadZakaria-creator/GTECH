@@ -130,13 +130,23 @@ $("#maPad")?.addEventListener("keydown", (e) => {
 });
 
 // ---------- 5) امسكني لو تقدر: الزرار بيهرب من الماوس كام مرة وبعدين بيتعب ----------
-// على الموبايل بيهرب من أول 3 لمسات بس. بالكيبورد (Enter) أو مع «تقليل الحركة» بيتمسك على طول.
+// على الكمبيوتر بيهرب 12 مرة (كل 4 مرات بيعمل نطة تمويه)، وعلى الموبايل 5 لمسات. بالكيبورد (Enter) أو مع «تقليل الحركة» بيتمسك على طول.
+// أسرع وقت مسكته فيه بيتحفظ على الجهاز، عشان يبقى فيه رقم تكسره.
 // المفاجأة هزار صريح: مفيش حاجة ببلاش، بس فيه الدفع عند الاستلام + أرخص منتجات متوفرة.
-const CM_MOUSE_ESC = 7, CM_TOUCH_ESC = 3;
-const CM_TEASE = ["قرّبت 😏", "تؤ تؤ 😜", "إيدك تقيلة النهارده؟", "ماوسك محتاج ترقية 🖱️😂", "شوية كمان…", "هانت… يمكن 😅", "خلاص خلاص تعبت 😮‍💨"];
+const CM_MOUSE_ESC = 12, CM_TOUCH_ESC = 5, CM_KEY = "gtech-catchme-best";
+const CM_TEASE = ["قرّبت 😏", "تؤ تؤ 😜", "إيدك تقيلة النهارده؟", "ماوسك محتاج ترقية 🖱️😂", "كنت فاكر إنها سهلة؟ 😎", "يا عم ركّز شوية", "شمال… لا يمين 🤸",
+  "هو انت بتلعب بالكيبورد؟ 😂", "شوية كمان…", "قرّبت تزهق؟ أنا لأ 😏", "هانت… يمكن 😅", "خلاص خلاص تعبت 😮‍💨"];
+const cmBest = () => Number(store.get(CM_KEY, 0)) || 0;
+const cmIdleHint = () => (cmBest() ? `أسرع مرة مسكته فيها: ${oneDec(cmBest())} ثانية… تقدر تكسرها؟ 🏆` : "الزرار ده بيهرب… حاول تدوس عليه");
+if ($("#cmHint")) $("#cmHint").textContent = cmIdleHint();
 let cmEsc = 0, cmStart = 0, cmLastJump = 0, cmDone = false;
 const cmReduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 function cmLimit(type) { return type === "mouse" ? CM_MOUSE_ESC : CM_TOUCH_ESC; }
+function cmMove(x, y) {
+  const btn = $("#cmBtn");
+  btn.style.setProperty("--x", `${Math.round(x)}px`);
+  btn.style.setProperty("--y", `${Math.round(y)}px`);
+}
 function cmJump(px, py) {
   const field = $("#cmField"), btn = $("#cmBtn");
   const fw = field.clientWidth, fh = field.clientHeight, bw = btn.offsetWidth, bh = btn.offsetHeight;
@@ -146,8 +156,12 @@ function cmJump(px, py) {
     x = Math.random() * (fw - bw); y = Math.random() * (fh - bh);
     if (Math.hypot(x + bw / 2 - px, y + bh / 2 - py) > Math.min(fw, 260) * 0.55) break;
   }
-  btn.style.setProperty("--x", `${Math.round(x)}px`);
-  btn.style.setProperty("--y", `${Math.round(y)}px`);
+  // نطة تمويه كل 4 مرات: يتحرك حتة صغيرة كأنه وقف… وبعدين يطير بعيد
+  if (cmEsc % 4 === 3 && btn.classList.contains("is-free")) {
+    const cx = parseFloat(btn.style.getPropertyValue("--x")) || 0, cy = parseFloat(btn.style.getPropertyValue("--y")) || 0;
+    cmMove(Math.min(Math.max(0, cx + (cx > fw / 2 ? -50 : 50)), fw - bw), Math.min(Math.max(0, cy + (cy > fh / 2 ? -30 : 30)), fh - bh));
+    setTimeout(() => { if (!cmDone) cmMove(x, y); }, 230);
+  } else cmMove(x, y);
   btn.classList.add("is-free");
   if (!cmStart) cmStart = performance.now();
   cmLastJump = Date.now();
@@ -174,7 +188,7 @@ $("#cmField")?.addEventListener("pointermove", (e) => {
   if (cmDone || e.pointerType !== "mouse" || cmReduced() || cmTired("mouse")) return;
   const btn = $("#cmBtn"), f = e.currentTarget.getBoundingClientRect(), b = btn.getBoundingClientRect();
   const d = Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2));
-  if (d < Math.max(b.width, b.height) / 2 + 34) cmJump(e.clientX - f.left, e.clientY - f.top);
+  if (d < Math.max(b.width, b.height) / 2 + 64) cmJump(e.clientX - f.left, e.clientY - f.top);
 });
 $("#cmBtn")?.addEventListener("pointerdown", (e) => {
   if (cmDone || e.pointerType === "mouse" || cmReduced() || cmTired(e.pointerType)) return;
@@ -190,7 +204,11 @@ $("#cmBtn")?.addEventListener("click", () => {
   btn.classList.add("is-caught");
   btn.textContent = "🎉 مسكتني!";
   cmClamp();
-  $("#cmHint").textContent = cmEsc ? `هرب منك ${cmTimes(cmEsc)}${secs ? ` في ${oneDec(secs)} ثانية` : ""}… بس في الآخر مسكته 💪` : "إيدك سريعة… مسكته من أول مرة ⚡";
+  // الرقم القياسي: أقل وقت (بس لو الزرار لحق يهرب مرة على الأقل)
+  const prev = cmBest(), record = secs > 0 && (!prev || secs < prev);
+  if (record) store.set(CM_KEY, Number(secs.toFixed(1)));
+  const tail = record ? (prev ? ` · 🏆 كسرت رقمك (${oneDec(prev)} ث)!` : " · 🏆 ده رقمك القياسي… اكسره") : prev && secs ? ` · رقمك القياسي ${oneDec(prev)} ثانية` : "";
+  $("#cmHint").textContent = (cmEsc ? `هرب منك ${cmTimes(cmEsc)}${secs ? ` في ${oneDec(secs)} ثانية` : ""}… بس مسكته 💪` : "إيدك سريعة… مسكته من أول مرة ⚡") + tail;
   const res = $("#cmRes");
   res.hidden = false;
   res.innerHTML = `
@@ -205,7 +223,7 @@ document.addEventListener("click", (e) => {
   const btn = $("#cmBtn");
   btn.className = "cm__btn"; btn.style.removeProperty("--x"); btn.style.removeProperty("--y");
   btn.textContent = "🎁 جوايا مفاجأة";
-  $("#cmHint").textContent = "الزرار ده بيهرب… حاول تدوس عليه";
+  $("#cmHint").textContent = cmIdleHint();
   $("#cmRes").hidden = true;
 });
 
