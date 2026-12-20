@@ -172,7 +172,8 @@ const CATEGORY_GUESS = [
   ["earphones", /إيربودز|ايربودز|إيربدز|earbud|earphone|airpods|buds|tws|in-ear|سماعة (?:سلك|أذن|اذن|بلوتوث)/i],
   ["audio", /سماع|headset|headphone/i],
 ];
-const productCategory = (p) => (CATEGORIES[p.cat] ? p.cat
+// الباقات والباندلات ليها قسم «باندل» (نفس قاعدة catalog.js)
+const productCategory = (p) => (/^(?:باقة|باندل)\s/.test(String(p.name || "").trim()) && CATEGORIES.bundles ? "bundles" : CATEGORIES[p.cat] ? p.cat
   : CATEGORY_GUESS.find(([, re]) => re.test(`${p.name || ""} ${p.specs?.["النوع"] || ""}`))?.[0] || p.cat || "");
 
 const TITLE_MAX = 65;

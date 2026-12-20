@@ -12,11 +12,11 @@ const LOCAL_IMAGES = "gtech-product-images-local";
 
 const CATEGORY_TINTS = {
   storage: "rgba(224,177,90,.22)", keyboards: "rgba(111,156,242,.3)", mice: "rgba(79,191,143,.24)",
-  audio: "rgba(164,147,232,.3)", earphones: "rgba(217,120,168,.26)", speakers: "rgba(76,195,181,.26)", monitors: "rgba(111,192,224,.3)", gpus: "rgba(232,112,127,.26)", pcparts: "rgba(183,192,208,.24)", controllers: "rgba(229,154,82,.26)", consoles: "rgba(143,151,230,.28)", games: "rgba(207,139,224,.26)",
+  audio: "rgba(164,147,232,.3)", earphones: "rgba(217,120,168,.26)", speakers: "rgba(76,195,181,.26)", monitors: "rgba(111,192,224,.3)", gpus: "rgba(232,112,127,.26)", pcparts: "rgba(183,192,208,.24)", controllers: "rgba(229,154,82,.26)", consoles: "rgba(143,151,230,.28)", games: "rgba(207,139,224,.26)", bundles: "rgba(240,138,93,.26)",
 };
 // لون كل قسم (أيقونات الأقسام وإضاءة كروت المنتجات)
-const CATEGORY_COLORS = { storage: "#e0b15a", keyboards: "#6f9cf2", mice: "#4fbf8f", audio: "#a493e8", earphones: "#d978a8", speakers: "#4cc3b5", monitors: "#6fc0e0", gpus: "#e8707f", pcparts: "#b7c0d0", controllers: "#e59a52", consoles: "#8f97e6", games: "#cf8be0", accessories: "#a9c766" };
-const CATEGORY_ICONS = { storage: "💾", keyboards: "⌨️", mice: "🖱️", audio: "🎧", earphones: "🎵", speakers: "🔊", monitors: "🖥️", gpus: "🎮", pcparts: "🧩", controllers: "🕹️", consoles: "🎮", games: "💿", accessories: "✨" };
+const CATEGORY_COLORS = { storage: "#e0b15a", keyboards: "#6f9cf2", mice: "#4fbf8f", audio: "#a493e8", earphones: "#d978a8", speakers: "#4cc3b5", monitors: "#6fc0e0", gpus: "#e8707f", pcparts: "#b7c0d0", controllers: "#e59a52", consoles: "#8f97e6", games: "#cf8be0", accessories: "#a9c766", bundles: "#f08a5d" };
+const CATEGORY_ICONS = { storage: "💾", keyboards: "⌨️", mice: "🖱️", audio: "🎧", earphones: "🎵", speakers: "🔊", monitors: "🖥️", gpus: "🎮", pcparts: "🧩", controllers: "🕹️", consoles: "🎮", games: "💿", accessories: "✨", bundles: "🎁" };
 
 // المنتجات القديمة (قبل الأقسام الجديدة) بيتعرف قسمها من اسمها لحد ما تتعدّل من اللوحة
 const CATEGORY_GUESS = [
@@ -27,7 +27,10 @@ const CATEGORY_GUESS = [
   ["earphones", /إيربودز|ايربودز|إيربدز|earbud|earphone|airpods|buds|tws|in-ear|سماعة (?:سلك|أذن|اذن|بلوتوث)/i],
   ["audio", /سماع|headset|headphone/i],
 ];
+// الباقات والباندلات (الاسم بيبدأ بـ «باقة» أو «باندل») ليها قسم لوحدها «باندل»، مهما كان قسمها في اللوحة
+const BUNDLE_NAME = /^(?:باقة|باندل)\s/;
 function productCategory(p) {
+  if (BUNDLE_NAME.test(String(p.name || "").trim()) && categories.bundles) return "bundles";
   if (categories[p.cat]) return p.cat;
   const text = `${p.name || ""} ${p.specs?.["النوع"] || ""}`;
   return CATEGORY_GUESS.find(([, re]) => re.test(text))?.[0] || p.cat || "";
