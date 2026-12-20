@@ -21,7 +21,9 @@ function productIssues(p) {
   const cost = typeof costOf === "function" ? costOf(p.id) : 0;
   const src = (hlMarket?.items || {})[p.id] || [];
   const usable = src.filter((s) => s.price > 0 && s.stock !== "out");
-  const minM = usable.length ? Math.min(...usable.map((s) => s.price)) : 0;
+  // «أغلى من أرخص منافس» بيتحسب على الأسعار الحديثة بس (مش اللي متعلّم عليها «قديم» في أسعار السوق)
+  const fresh = typeof mkFresh === "function" ? usable.filter(mkFresh) : usable;
+  const minM = fresh.length ? Math.min(...fresh.map((s) => s.price)) : 0;
   const maxM = usable.length ? Math.max(...usable.map((s) => s.price)) : 0;
   const all = hlText(p);
 

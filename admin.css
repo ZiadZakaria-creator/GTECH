@@ -1020,6 +1020,7 @@ label.mk-old { display: block; margin-top: 8px; font-size: .85rem; }
 .mk-chip.is-on { border-color: var(--primary); color: inherit; background: rgba(10,132,255,.1); }
 .mk-src--out { opacity: .55; text-decoration: line-through; text-decoration-thickness: 1px; }
 .mk-src--out small { text-decoration: none; }
+.mk-src--stale { border-style: dashed; opacity: .7; }
 .mk-filter { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .mk-filter .sendnew__search { flex: 1 1 240px; max-width: 360px; }
 .mk-filter .mk-cat { flex: 0 1 230px; cursor: pointer; }

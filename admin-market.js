@@ -23,11 +23,19 @@ function mkTrusted() {
 }
 // المنافس اللي المنتج خلص عنده مابيتحسبش في الاقتراح (سعر قديم غالباً)
 const mkUsable = (s) => s.price > 0 && s.stock !== "out";
+// السعر اللي عدّى عليه أكتر من 14 يوم من غير تأكيد (أو مالوش تاريخ) بيتعلّم «قديم» ومابيدخلش في «أرخص منافس»
+// طول ما فيه سعر أحدث. سيجما و2B (Qarenly) قافلين القراءة الأوتوماتيك من 11 نوفمبر 2026، فأسعارهم بتقدم لوحدها.
+const MK_STALE_DAYS = 14;
+const mkAge = (s) => { const t = Date.parse(s.checked || ""); return Number.isNaN(t) ? Infinity : (Date.now() - t) / 864e5; };
+const mkFresh = (s) => mkAge(s) <= MK_STALE_DAYS;
 
 function mkSuggest(p, sources) {
   const trusted = mkTrusted();
-  const tr = sources.filter((s) => trusted.includes(s.store) && mkUsable(s));
-  const pool = tr.length ? tr : sources.filter(mkUsable);
+  const usable = sources.filter(mkUsable);
+  const fresh = usable.filter(mkFresh);
+  const base = fresh.length ? fresh : usable; // لو كل الأسعار قديمة، الاقتراح منها بس بتحذير
+  const tr = base.filter((s) => trusted.includes(s.store));
+  const pool = tr.length ? tr : base;
   if (!pool.length) return null;
   const ref = Math.min(...pool.map((s) => s.price));
   let sugg = mkRound(ref - Math.max(20, ref * 0.01)); // أرخص من أرخص منافس بحاجة بسيطة
@@ -35,7 +43,7 @@ function mkSuggest(p, sources) {
   const floored = floor && sugg < floor;
   if (floored) sugg = floor;
   const keep = Math.abs(sugg - p.price) / p.price < MK_KEEP_PCT;
-  return { ref, refTrusted: tr.length > 0, sugg: keep ? p.price : sugg, keep, floor, floored };
+  return { ref, refTrusted: tr.length > 0, stale: !fresh.length, sugg: keep ? p.price : sugg, keep, floor, floored };
 }
 
 async function mkLoad() {
@@ -50,7 +58,8 @@ function mkRender() {
   const box = $("#mkList");
   if (!mkData) return;
   $("#mkUpdated").textContent = (mkData.updated ? dateFmt(mkData.updated, { day: "numeric", month: "long" }) : "—")
-    + (mkData.sigmaUpdated ? ` · سيجما و2B: ${dateFmt(mkData.sigmaUpdated, { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" })}` : "");
+    + (mkData.sigmaUpdated ? ` · سيجما و2B: ${dateFmt(mkData.sigmaUpdated, { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" })}`
+      + (Date.now() - Date.parse(mkData.sigmaUpdated) > 2 * 864e5 ? " ⚠️ التحديث الأوتوماتيك واقف (قافلين القراءة)، وبيتحدّثوا بالبحث مع باقي المحلات" : "") : "");
   const byId = new Map(adminProducts.map((p) => [p.id, p]));
   const prev = new Map(mkRows.map((r) => [r.p.id, r]));
   mkRows = adminProducts.filter((p) => p.active !== false).map((p) => {
@@ -120,8 +129,10 @@ function mkRender() {
       : d < 0 ? `<span class="mk-tag mk-tag--down">⬇ ${num(d)} (${pct}%)</span>` : `<span class="mk-tag">⚪ زي ما هو</span>`;
     const src = r.sources.map((s) => {
       const out = s.stock === "out";
-      const t = `${escapeHtml(s.store)} <b>${num(s.price)}</b>${out ? ` <small>مش متوفر عندهم</small>` : ""}${s.note ? ` <small>${escapeHtml(s.note)}</small>` : ""}`;
-      const cls = "mk-src" + (mkTrusted().includes(s.store) ? " mk-src--trusted" : "") + (out ? " mk-src--out" : "");
+      const stale = !out && !mkFresh(s), age = mkAge(s);
+      const t = `${escapeHtml(s.store)} <b>${num(s.price)}</b>${out ? ` <small>مش متوفر عندهم</small>` : ""}`
+        + `${stale ? ` <small>قديم${Number.isFinite(age) ? ` (${num(Math.floor(age))} يوم)` : ""}</small>` : ""}${s.note ? ` <small>${escapeHtml(s.note)}</small>` : ""}`;
+      const cls = "mk-src" + (mkTrusted().includes(s.store) ? " mk-src--trusted" : "") + (out ? " mk-src--out" : "") + (stale ? " mk-src--stale" : "");
       return s.url ? `<a class="${cls}" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${t} ↗</a>` : `<span class="${cls}">${t}</span>`;
     }).join("");
     return `
@@ -132,6 +143,7 @@ function mkRender() {
           <div class="mk-srcs">${src}</div>
           ${r.big ? `<small class="mk-warn">⚠️ فرق كبير (أكتر من 10%): افتح لينك المنافس واتأكد إنه نفس المنتج ومش عرض مؤقت قبل ما تعلّم عليه</small>` : ""}
           ${r.floored ? `<small class="mk-warn">السعر المقترح كان أقل من «أقل سعر» بتاعك، فوقفناه عنده</small>` : ""}
+          ${r.stale ? `<small class="mk-warn">كل أسعار المنافسين هنا قديمة (أكتر من ${MK_STALE_DAYS} يوم)، فالاقتراح ممكن يكون غلط: اتأكد من اللينك الأول</small>` : ""}
           ${!r.refTrusted ? `<small class="mk-warn">مفيش سعر متوفر من المنافسين اللي اخترتهم، فالاقتراح من باقي المحلات</small>` : ""}
           ${r.p.old ? `<label class="mk-old"><input type="checkbox" data-mk-clear ${r.clearOld ? "checked" : ""} /> امسح «السعر قبل الخصم» (${num(r.p.old)})${r.p.old > r.maxMarket * 1.15 ? ` <small class="mk-warn">أعلى من السوق كله</small>` : ""}</label>` : ""}
         </div>
