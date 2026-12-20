@@ -117,14 +117,14 @@ function reviewVideoHtml(p) {
       <section class="pd-review" aria-labelledby="pdReviewTitle">
         <div class="pd-review__video">
           <video playsinline preload="none" poster="${v.poster}" src="${v.src}"></video>
-          <button type="button" class="pd-review__play" id="pdReviewPlay" aria-label="شغّل فيديو رأيي بصراحة"></button>
+          <button type="button" class="pd-review__play${v.icon ? " pd-review__play--icon" : ""}" id="pdReviewPlay" aria-label="شغّل فيديو رأيي بصراحة"></button>
           <span class="pd-review__badge">جربناه بنفسنا 🎥</span>
         </div>
         <div class="pd-review__txt">
           <span class="eyebrow">رأيي بصراحة · ${escapeHtml(v.by)}</span>
           <h2 id="pdReviewTitle">شوف المنتج ده في إيدينا قبل ما تطلبه</h2>
           <p class="muted">فيديو قصير صوّرناه بنفسنا: المميزات والعيوب من غير تجميل.</p>
-          ${v.tiktok ? `<a class="btn btn--ghost btn--sm" href="${v.tiktok}" target="_blank" rel="noopener">فيديوهات أكتر على تيك توك ←</a>` : ""}
+          ${v.tiktok ? `<a class="btn btn--ghost btn--sm" href="${v.tiktok}" target="_blank" rel="noopener">شوف الفيديو كامل على تيك توك ←</a>` : ""}
         </div>
       </section>
     </div>`;

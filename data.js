@@ -155,7 +155,9 @@ const DEFAULT_PRODUCTS = [
 let products = DEFAULT_PRODUCTS;
 
 // فيديوهات «رأيي بصراحة»: تجربة حقيقية للمنتج بنفسنا — بتظهر في صفحة المنتج فوق المواصفات
-// ضيف هنا بس فيديو اتصوّر فعلاً للمنتج ده (id من الكتالوج)
+// ضيف هنا بس فيديو اتصوّر فعلاً للمنتج ده (id من الكتالوج). icon: true لو الغلاف مفيهوش علامة تشغيل
 const REVIEW_VIDEOS = {
   27: { src: "videos/g305-review.mp4", poster: "videos/g305-review-cover.jpg", by: "زياد", tiktok: "https://www.tiktok.com/@gtech_masr/video/7700935018549366068" },
+  95: { src: "videos/cloud3s-review.mp4", poster: "videos/cloud3s-review-cover.jpg", icon: true, by: "زياد", tiktok: "https://www.tiktok.com/@gtech_masr/video/7707021164748557575" },
+  99: { src: "videos/hero75he-review.mp4", poster: "videos/hero75he-review-cover.jpg", icon: true, by: "زياد", tiktok: "https://www.tiktok.com/@gtech_masr/video/7705535904777112839" },
 };
