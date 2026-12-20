@@ -2741,8 +2741,10 @@ a[data-fi]:hover::before { background: #d9a441; }
   /* لو القسم فيه 3 منتجات أو أقل (زي «نزل سعره» ساعات): الكروت بتكبر وتملا الفريم بدل ما يفضل فاضي */
   .duo .quick__row:not(:has(> .product:nth-child(4))) { flex: 1; grid-auto-rows: 1fr; }
   .duo .quick__row:not(:has(> .product:nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .duo .quick__row:not(:has(> .product:nth-child(2))) { grid-template-columns: minmax(0, 1fr); }
   .duo .quick__row:not(:has(> .product:nth-child(4))) .product__media { flex: 1 1 auto; height: auto; min-height: 170px; }
   .duo .quick__row:not(:has(> .product:nth-child(4))) .product__body { flex: 0 0 auto; }
+  .duo .quick__row:not(:has(> .product:nth-child(4))) .product__media img { object-fit: contain; padding: 18px; }
   .duo:has(> section[hidden]) .quick__row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .duo > section > .container { width: auto; max-width: none; padding: 0; margin: 0; display: flex; flex-direction: column; flex: 1; }
   .duo .quick__head, .duo .xs__head { margin-bottom: 12px; }
