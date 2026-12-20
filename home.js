@@ -192,12 +192,14 @@ function newBody(top) {
     <div class="products na__grid">${rest.map(productCard).join("")}</div>`;
 }
 
+// «تسوّق حسب احتياجك»: مخفي بطلب زياد (ديسمبر 2026) لحد ما يقول يرجع — خليها true عشان يظهر تاني
+const SHOW_NEEDS = false;
 function renderShelves() {
   const all = shopProducts();
   const live = all.filter(inStock);
   const fresh = live.filter((p) => p.brand !== "GTECH").sort((a, b) => b.id - a.id); // الباقات ليها قسمها
   const deals = live.filter((p) => discount(p) > 0).sort((a, b) => discount(b) - discount(a));
-  const needs = SHELVES.filter((sh) => sh.key !== "deals" && sh.pick(all).length >= 2);
+  const needs = SHOW_NEEDS ? SHELVES.filter((sh) => sh.key !== "deals" && sh.pick(all).length >= 2) : [];
   $("#shelves").innerHTML = newShelf(fresh)
     + (needs.length ? `
     <div class="needs" role="group" aria-label="تسوّق حسب احتياجك">

@@ -2725,3 +2725,5 @@ a[data-fi]:hover::before { background: #d9a441; }
 @keyframes lfxStreak { 0% { opacity: 0; transform: translateX(0) skewX(-18deg); } 15%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(var(--lfx-w, 200px)) skewX(-18deg); } }
 @keyframes lfxGlow { 0% { opacity: 0; transform: translateY(-50%) scale(.3); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-50%) scale(1.5); } }
 @keyframes lfxType { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+/* فيديوهات التجارب الحقيقية: 3 بس، فبتتوسّط بعرض مناسب بدل 5 أعمدة */
+@media (min-width: 901px) { .reels--real { grid-template-columns: repeat(3, minmax(0, 280px)); justify-content: center; } }
