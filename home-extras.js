@@ -229,7 +229,7 @@ document.addEventListener("click", (e) => {
 
 // ---------- تشغيل ----------
 // ---------- 6) نزل سعره: من سجل الأسعار الحقيقي (p/prices.json — tools/build-seo.mjs) ----------
-// بيظهر المنتج بس لو سعره الحالي هو آخر سعر متسجّل، والسعر اللي قبله كان أعلى بـ 2% على الأقل، والنزول حصل في آخر 30 يوم.
+// بيظهر المنتج بس لو سعره الحالي هو آخر سعر متسجّل، وأقل سعر في الـ 30 يوم اللي قبل النزول كان أعلى بـ 2% على الأقل، والنزول حصل في آخر 30 يوم.
 const DROP_DAYS = 30;
 let priceHist = null;
 fetch("p/prices.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
@@ -238,7 +238,16 @@ const daysAgo = (d) => Math.max(0, Math.round((Date.now() - Date.parse(d + "T12:
 function priceDrop(p) {
   const h = priceHist?.[p.id];
   if (!h || h.length < 2 || p.brand === "GTECH") return null;
-  const [date, now] = h[h.length - 1], was = h[h.length - 2][1];
+  const [date, now] = h[h.length - 1];
+  // «كان» = أقل سعر اتباع بيه في الـ 30 يوم اللي قبل النزول (مش آخر سعر بس)، عشان لو السعر طلع ونزل
+  // مايبانش تخفيض مش حقيقي. السعر اللي كان شغال أول الفترة بيتحسب هو كمان.
+  const start = Date.parse(date + "T12:00:00Z") - DROP_DAYS * 864e5;
+  const before = h.slice(0, -1);
+  const inWin = before.filter(([d]) => Date.parse(d + "T12:00:00Z") > start).map(([, v]) => v);
+  const atStart = before.filter(([d]) => Date.parse(d + "T12:00:00Z") <= start).pop();
+  const prices = atStart ? [atStart[1], ...inWin] : inWin;
+  if (!prices.length) return null;
+  const was = Math.min(...prices);
   if (now !== p.price || was < now * 1.02 || daysAgo(date) > DROP_DAYS) return null;
   return { was, now, days: daysAgo(date) };
 }
