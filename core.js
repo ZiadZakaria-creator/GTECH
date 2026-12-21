@@ -264,3 +264,48 @@ addEventListener("appinstalled", () => {
     if (e.key === "Escape") { search.classList.remove("search--open"); input.blur(); }
   });
 })();
+
+// ============ بوب أب عروض رأس السنة (موبايل بس) ============
+// بيظهر مرة واحدة في اليوم لكل زائر على الموبايل، بعد ما الصفحة تفتح بثانية ونص، وبيودّي على قسم "عليها خصم دلوقتي" (./#offers).
+// العرض = المنتجات اللي عليها "السعر قبل الخصم" دلوقتي (طلب صاحب المتجر)، والبوب أب بيقفل لوحده بعد 7 يناير 2027.
+// لإيقافه قبل كده: خلي NY_POPUP_ON = false
+const NY_POPUP_ON = true;
+const NY_POPUP_END = Date.parse("2027-01-08T00:00:00+02:00");
+(() => {
+  if (!NY_POPUP_ON || Date.now() >= NY_POPUP_END) return;
+  if (!document.getElementById("nav")) return;                  // صفحات المتجر بس (مش لوحة التحكم)
+  if (/checkout|myorders|policies/.test(location.pathname)) return; // ماتقاطعش الطلب ولا الصفحات دي
+  if (!matchMedia("(max-width: 760px)").matches) return;
+  const KEY = "gtech-ny-popup";
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
+  if (store.get(KEY, "") === today || location.hash === "#offers") return;
+  const en = typeof IS_EN !== "undefined" && IS_EN;
+  const t = en
+    ? { title: "🎉 New Year offers", body: "Lots of products are discounted right now. The offers run until January 7.", note: "Cash on delivery · Cairo & Giza", go: "See the offers", later: "Later", close: "Close" }
+    : { title: "🎉 عروض رأس السنة", body: `منتجات كتير عليها خصم دلوقتي، والعروض شغالة لحد ${num(7)} يناير.`, note: "💵 الدفع عند الاستلام · 🚚 القاهرة والجيزة", go: "شوف العروض", later: "بعدين", close: "إغلاق" };
+  setTimeout(() => {
+    if (document.querySelector(".modal:not([hidden])")) return; // فيه نافذة تانية مفتوحة
+    document.body.insertAdjacentHTML("beforeend", `
+      <div class="modal ny-pop" id="nyPop" role="dialog" aria-modal="true" aria-labelledby="nyPopTitle">
+        <div class="modal__box card-box">
+          <button type="button" class="icon-btn modal__close" data-ny-close aria-label="${t.close}">✕</button>
+          <span class="modal__icon ny-pop__icon" aria-hidden="true">🎁</span>
+          <h3 id="nyPopTitle">${t.title}</h3>
+          <p class="ny-pop__body">${t.body}</p>
+          <a class="btn btn--primary btn--block" href="./#offers" data-ny-go>${t.go}</a>
+          <button type="button" class="ny-pop__later" data-ny-close>${t.later}</button>
+          <small class="ny-pop__note">${t.note}</small>
+        </div>
+      </div>`);
+    store.set(KEY, today);
+    const m = document.getElementById("nyPop");
+    const close = () => m.remove();
+    m.addEventListener("click", (e) => {
+      if (e.target === m || e.target.closest("[data-ny-close]")) close();
+      const offers = e.target.closest("[data-ny-go]") && document.getElementById("offers");
+      if (offers) { e.preventDefault(); close(); offers.scrollIntoView({ behavior: "smooth" }); }
+    });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") close(); }, { once: true });
+    m.querySelector("[data-ny-go]").focus();
+  }, 1500);
+})();

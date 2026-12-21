@@ -883,6 +883,13 @@ html body .toast.toast--top.show { transform: translate(-50%, 0); }
 .modal__box h3 { font-size: 1.4rem; }
 .modal__box small { font-size: .8rem; }
 body.no-scroll { overflow: hidden; }
+/* بوب أب عروض رأس السنة (core.js) */
+.ny-pop .modal__box { gap: 12px; padding-top: 28px; overflow: hidden; }
+.ny-pop .modal__box::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, #f08a5d, #e0b15a, #4fbf8f, #6f9cf2, #a493e8); }
+.ny-pop__icon { font-size: 30px; }
+.ny-pop__body { color: var(--muted); line-height: 1.7; }
+.ny-pop__later { justify-self: center; padding: 6px 14px; color: var(--muted); font-weight: 600; font-size: .9rem; }
+.ny-pop__note { color: var(--muted); }
 
 .social { display: grid; gap: 10px; }
 .social[hidden] { display: none; }
