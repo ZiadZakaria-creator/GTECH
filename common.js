@@ -800,11 +800,91 @@ function reveal(selector) {
 // ============ الهيدر والقائمة ============
 const header = $("#header");
 const nav = $("#nav");
-window.addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 10), { passive: true });
+// الهيدر سطرين: اللوجو والبحث، وتحتهم الأقسام (على الموبايل: البحث). السطر التاني بيستخبى والعميل نازل وبيرجع وهو طالع
+const headerSpace = () => header.offsetHeight + (header.classList.contains("header--slim") ? 0 : parseFloat(getComputedStyle(header).marginBottom) || 0);
+{
+  let last = scrollY;
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", scrollY > 10);
+    if (Math.abs(scrollY - last) < 8) return;
+    const slim = scrollY > last && scrollY > 260 && !header.contains(document.activeElement?.closest?.(".search"));
+    last = scrollY;
+    if (slim === header.classList.contains("header--slim")) return;
+    header.classList.toggle("header--slim", slim);
+    document.documentElement.style.setProperty("--hdr", `${headerSpace()}px`);
+  }, { passive: true });
+}
 $("#menuToggle").addEventListener("click", () => nav.classList.toggle("open"));
 nav.addEventListener("click", (e) => {
   if (e.target.tagName === "A") nav.classList.remove("open");
 });
+
+// ============ شريط الأقسام والبحث السريع في الهيدر ============
+(() => {
+  const search = $(".header .search");
+  if (!search) return;
+  const en = typeof IS_EN !== "undefined" && IS_EN;
+  const t = (ar, eng) => (en ? eng : ar);
+  const QUICK = [["keyboards", "كيبوردات", "Keyboards"], ["mice", "ماوسات", "Mice"], ["audio", "سماعات", "Headsets"], ["earphones", "إيربودز", "Earbuds"], ["controllers", "دراعات", "Controllers"], ["speakers", "سبيكرات", "Speakers"], ["storage", "هاردات", "Storage"]];
+  const icon = (k) => (CATEGORY_SVG[k] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${CATEGORY_SVG[k][1]}</svg>` : `<em>${CATEGORY_ICONS[k] || "📦"}</em>`);
+  // اللينك صفحة القسم الحقيقية، وعلى الرئيسية data-jump بيفلتر من غير تحميل (home.js)
+  const link = (k, label, cls, extra = "") => `<a class="${cls}" href="c/${k}.html#products" data-jump="${k}" style="--cc:${CATEGORY_COLORS[k]}" data-no-i18n><span>${icon(k)}</span>${label}${extra}</a>`;
+  const counts = () => shopProducts().reduce((o, p) => ((o[p.cat] = (o[p.cat] || 0) + 1), o), {});
+
+  nav.insertAdjacentHTML("afterbegin", `<div class="hcats" id="hcats">${QUICK.map(([k, ar, eng]) => link(k, t(ar, eng), "hcat")).join("")}</div>`);
+  const current = document.documentElement.dataset.cat;
+  if (current) $(`#hcats [data-jump="${current}"]`)?.classList.add("is-on");
+
+  search.insertAdjacentHTML("afterbegin", `<button type="button" class="search__cats" aria-expanded="false" aria-controls="searchPanel" data-no-i18n><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>${t("كل الأقسام", "All categories")}</span></button>`);
+  search.insertAdjacentHTML("beforeend", '<div class="search__panel" id="searchPanel" hidden data-no-i18n></div>');
+  const input = $("#searchInput"), panel = $("#searchPanel"), catsBtn = $(".search__cats");
+  input.setAttribute("autocomplete", "off");
+  input.setAttribute("aria-controls", "searchPanel");
+  let mode = "", picked = -1;
+
+  const close = () => { panel.hidden = true; mode = ""; picked = -1; catsBtn.setAttribute("aria-expanded", "false"); };
+  const show = (m, html) => { mode = m; picked = -1; panel.className = `search__panel search__panel--${m}`; panel.innerHTML = html; panel.hidden = false; catsBtn.setAttribute("aria-expanded", String(m === "cats")); };
+
+  function showCats() {
+    const c = counts();
+    show("cats", Object.keys(categories).filter((k) => c[k]).sort((a, b) => c[b] - c[a]).map((k) => link(k, `<b>${t(categories[k], typeof tr === "function" ? tr(categories[k]) : categories[k])}</b>`, "scat", `<small>${num(c[k])}</small>`)).join(""));
+  }
+  function suggest() {
+    const q = input.value.trim();
+    if (q.length < 2) return close();
+    const first = searchNorm(q).split(/\s+/)[0];
+    // المتاح الأول، وبعده اللي اسمه بيبدأ بالكلمة
+    const list = shopProducts().filter(productMatcher(q)).sort((a, b) => inStock(b) - inStock(a) || searchNorm(b.name).startsWith(first) - searchNorm(a.name).startsWith(first));
+    if (!list.length) return show("list", `<p class="search__none">${t("مالقيناش", "No results for")} «${escapeHtml(q)}»</p><a class="search__all" href="${waLink(t(`السلام عليكم، بدوّر على: ${q}`, `Hi, I am looking for: ${q}`))}" target="_blank" rel="noopener">${t("اسألنا عليه على واتساب", "Ask us on WhatsApp")}</a>`);
+    show("list", list.slice(0, 6).map((p) => `<a class="sres${inStock(p) ? "" : " sres--out"}" href="product.html?id=${p.id}"><img ${imageAttrs(p.images?.[0] || "")} alt="" width="52" height="52" /><span><b>${escapeHtml(p.name)}</b><small>${escapeHtml(p.brand || "")}</small></span><strong>${inStock(p) ? fmt(p.price) : t("خلص", "Sold out")}</strong></a>`).join("")
+      + `<button type="submit" class="search__all">${t("شوف كل النتايج", "See all results")} (${num(list.length)})</button>`);
+  }
+  catsBtn.addEventListener("click", () => (mode === "cats" ? close() : showCats()));
+  input.addEventListener("input", suggest);
+  input.addEventListener("focus", () => { if (!mode) suggest(); });
+  document.addEventListener("productschange", () => { if (mode === "list") suggest(); const c = counts(); $$("#hcats .hcat").forEach((a) => (a.hidden = products.length > 0 && !c[a.dataset.jump])); });
+  document.addEventListener("click", (e) => { if (!search.contains(e.target) || e.target.closest(".scat")) close(); });
+  search.addEventListener("submit", () => { close(); input.blur(); });
+  search.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { if (!panel.hidden) e.preventDefault(); return close(); } // المتصفح بيمسح الكلام لوحده مع Escape
+    const items = [...panel.querySelectorAll("a, .search__all")];
+    if (panel.hidden || !items.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      picked = (picked + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+      items.forEach((x, n) => x.classList.toggle("is-picked", n === picked));
+      items[picked].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter" && picked >= 0) { e.preventDefault(); items[picked].click(); }
+  });
+
+  // اللغة والوضع الفاتح: على الكمبيوتر فوق في الشريط الصغير، وعلى الموبايل في مكانهم
+  const wide = matchMedia("(min-width: 901px)"), actions = $(".header__actions"), top = $(".topbar__links");
+  const place = () => ["#themeToggle", "#langToggle"].forEach((id) => { const b = $(id); if (b && top) wide.matches ? top.append(b) : actions.prepend(b); });
+  document.addEventListener("DOMContentLoaded", place);
+  place();
+  wide.addEventListener("change", place);
+  [['a.icon-btn[href="wishlist.html"]', t("المفضلة", "Wishlist")], ["#cartBtn", t("السلة", "Cart")]].forEach(([sel, label]) => { const b = actions.querySelector(sel); if (b) b.dataset.label = label; });
+})();
 
 // ============ النشرة البريدية ============
 $("#newsletterForm")?.addEventListener("submit", (e) => {

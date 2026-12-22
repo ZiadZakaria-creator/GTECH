@@ -16,6 +16,22 @@ const CATEGORY_TINTS = {
 };
 // لون كل قسم (أيقونات الأقسام وإضاءة كروت المنتجات)
 const CATEGORY_COLORS = { storage: "#e0b15a", keyboards: "#6f9cf2", mice: "#4fbf8f", audio: "#a493e8", earphones: "#d978a8", speakers: "#4cc3b5", monitors: "#6fc0e0", gpus: "#e8707f", pcparts: "#b7c0d0", controllers: "#e59a52", consoles: "#8f97e6", games: "#cf8be0", accessories: "#a9c766", bundles: "#f08a5d" };
+// أيقونات SVG بنفس الستايل ولون لكل قسم (بدل الإيموجي اللي شكله بيختلف من جهاز للتاني)
+const CATEGORY_SVG = {
+  storage: ["#fbbf24", '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 9h10M7 15h5"/><circle cx="16.5" cy="15" r="1.2"/>'],
+  keyboards: ["#3b9bff", '<rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9.5 14h5"/>'],
+  mice: ["#22c55e", '<rect x="6" y="2.5" width="12" height="19" rx="6"/><path d="M12 2.5v6.5M6 9h12"/>'],
+  audio: ["#a78bfa", '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2"/><rect x="16.5" y="14" width="5" height="7" rx="2"/>'],
+  earphones: ["#ec4899", '<circle cx="7" cy="8" r="3.5"/><path d="M9.2 10.8 10.5 20"/><circle cx="17" cy="8" r="3.5"/><path d="M14.8 10.8 13.5 20"/>'],
+  monitors: ["#00d4ff", '<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'],
+  gpus: ["#ff4d6d", '<rect x="2" y="6" width="20" height="11" rx="2"/><circle cx="8.5" cy="11.5" r="2.8"/><circle cx="15.5" cy="11.5" r="2.8"/><path d="M5 17v2.5M9 17v2.5M13 17v2.5"/>'],
+  pcparts: ["#cbd5e1", '<rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>'],
+  speakers: ["#2dd4bf", '<rect x="6" y="2.5" width="12" height="19" rx="3"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.3"/>'],
+  controllers: ["#ff9f0a", '<path d="M6.5 7.5h11a4 4 0 0 1 3.9 3.1l1 4.6a2.6 2.6 0 0 1-4.5 2.2L16 15.5H8l-1.9 1.9a2.6 2.6 0 0 1-4.5-2.2l1-4.6a4 4 0 0 1 3.9-3.1z"/><path d="M7.5 10.5v3M6 12h3"/><path d="M15.5 11h.01M17.5 13h.01"/>'],
+  consoles: ["#818cf8", '<path d="M9 2.5h6l1.5 1.5v15.5L15 21H9l-1.5-1.5V4z"/><path d="M9.5 7.5l5-2"/><path d="M7 21.5h10"/>'],
+  games: ["#e879f9", '<rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>'],
+  accessories: ["#a3e635", '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'],
+};
 const CATEGORY_ICONS = { storage: "💾", keyboards: "⌨️", mice: "🖱️", audio: "🎧", earphones: "🎵", speakers: "🔊", monitors: "🖥️", gpus: "🎮", pcparts: "🧩", controllers: "🕹️", consoles: "🎮", games: "💿", accessories: "✨", bundles: "🎁" };
 
 // المنتجات القديمة (قبل الأقسام الجديدة) بيتعرف قسمها من اسمها لحد ما تتعدّل من اللوحة
@@ -41,6 +57,16 @@ const discount = (p) => (p.old ? Math.round((1 - p.price / p.old) * 100) : 0);
 const isForSale = (p) => p.active !== false;
 const inStock = (p) => (p.stock ?? 1) > 0;
 const shopProducts = () => products.filter(isForSale);
+
+// ============ البحث: نفس المنطق في اقتراحات الهيدر وفي قايمة المنتجات ============
+// كل كلمة بيكتبها العميل لازم تكون موجودة (بأي ترتيب) في الاسم أو الماركة أو القسم، ومن غير حساسية للهمزات والتاء المربوطة
+const searchNorm = (s) => String(s || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[\u064B-\u0652ـ]/g, "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const SEARCH_ALIASES = [[/^(هيدفون|هدفون|هيد فون|headset|headphones?)$/, "سماع"], [/^(سماعه|سماعات)$/, "سماع"], [/^(كونترولر|controller|دراعات)$/, "دراع"], [/^(ايربودز|اير|earbuds?|airpods?)$/, "ايربودز"], [/^(كيبوردات|keyboards?|لوحه)$/, "كيبورد"], [/^(ماوسات|mouse|mice|موس)$/, "ماوس"], [/^(هاردات|hard|hdd)$/, "هارد"], [/^(speakers?|سبيكرات)$/, "سبيكر"], [/^(مايكات|microphone|mic|ميكروفون)$/, "مايك"]];
+const searchHay = (p) => searchNorm(`${p.name} ${p.brand || ""} ${categories[p.cat] || ""}`);
+function productMatcher(query) {
+  const words = searchNorm(query).split(/\s+/).filter(Boolean).map((w) => SEARCH_ALIASES.find(([re]) => re.test(w))?.[1] || w);
+  return (p) => { if (!words.length) return true; const hay = searchHay(p); return words.every((w) => hay.includes(w)); };
+}
 // الخصم بيتكتب بالجنيه ("وفّر 350 ج.م") مش بالنسبة: أوضح للعميل وأصدق من نسبة كبيرة
 const productTag = (p) => p.tag || (discount(p) ? (typeof IS_EN !== "undefined" && IS_EN ? `Save ${num(p.old - p.price)} EGP` : `وفّر ${num(p.old - p.price)} ج.م`) : "");
 

@@ -245,26 +245,6 @@ addEventListener("appinstalled", () => {
   renderInstallUI();
 })();
 
-// بحث الهيدر: في العرض المتوسط (901–1280) يتجمّع كأيقونة، والضغط عليها بيوسّع الحقل
-(() => {
-  const search = document.querySelector(".header .search");
-  if (!search) return;
-  const input = search.querySelector("input");
-  const btn = search.querySelector("button");
-  const collapsed = () => matchMedia("(min-width:901px) and (max-width:1280px)").matches;
-  btn?.addEventListener("click", (e) => {
-    if (!collapsed()) return; // في العرض الواسع البحث متوسّع أصلاً
-    e.preventDefault();
-    if (search.classList.toggle("search--open")) input?.focus();
-  });
-  document.addEventListener("click", (e) => {
-    if (!search.contains(e.target)) search.classList.remove("search--open");
-  });
-  input?.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { search.classList.remove("search--open"); input.blur(); }
-  });
-})();
-
 // ============ بوب أب عروض رأس السنة (موبايل بس) ============
 // بيظهر مرة واحدة في اليوم لكل زائر على الموبايل، بعد ما الصفحة تفتح بثانية ونص، وبيودّي على قسم "عليها خصم دلوقتي" (./#offers).
 // العرض = المنتجات اللي عليها "السعر قبل الخصم" دلوقتي (طلب صاحب المتجر)، والبوب أب بيقفل لوحده بعد 7 يناير 2027.

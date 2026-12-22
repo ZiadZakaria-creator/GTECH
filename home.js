@@ -47,11 +47,8 @@ const useOf = (f) => String(f).startsWith("use:") ? USES.find((u) => `use:${u.ke
 const inFilter = (p) => filter === "all" || p.cat === filter || (CAT_GROUPS[filter] || []).includes(p.cat) || !!useOf(filter)?.test(p);
 
 function baseList() {
-  const q = query.trim().toLowerCase();
-  return shopProducts().filter((p) =>
-    inFilter(p) &&
-    (!q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q))
-  );
+  const hit = productMatcher(query);
+  return shopProducts().filter((p) => inFilter(p) && hit(p));
 }
 
 function applyFilters(list) {
@@ -306,28 +303,12 @@ $("#tabs").addEventListener("click", (e) => {
   const target = grid.hidden || !grid.children.length ? $("#emptyState") : grid;
   const top = target.getBoundingClientRect().top;
   if (top > innerHeight * 0.6 || top < 0) {
-    const header = $(".header")?.offsetHeight || 70;
+    const header = headerSpace();
     scrollTo({ top: scrollY + $("#products .section__head").getBoundingClientRect().bottom - header - 10, behavior: "smooth" });
   }
 });
 
 // ============ الأقسام: عدد المنتجات الحقيقي في كل قسم ============
-// أيقونات SVG بنفس الستايل ولون لكل قسم (بدل الإيموجي اللي شكله بيختلف من جهاز للتاني)
-const CATEGORY_SVG = {
-  storage: ["#fbbf24", '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 9h10M7 15h5"/><circle cx="16.5" cy="15" r="1.2"/>'],
-  keyboards: ["#3b9bff", '<rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9.5 14h5"/>'],
-  mice: ["#22c55e", '<rect x="6" y="2.5" width="12" height="19" rx="6"/><path d="M12 2.5v6.5M6 9h12"/>'],
-  audio: ["#a78bfa", '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2"/><rect x="16.5" y="14" width="5" height="7" rx="2"/>'],
-  earphones: ["#ec4899", '<circle cx="7" cy="8" r="3.5"/><path d="M9.2 10.8 10.5 20"/><circle cx="17" cy="8" r="3.5"/><path d="M14.8 10.8 13.5 20"/>'],
-  monitors: ["#00d4ff", '<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'],
-  gpus: ["#ff4d6d", '<rect x="2" y="6" width="20" height="11" rx="2"/><circle cx="8.5" cy="11.5" r="2.8"/><circle cx="15.5" cy="11.5" r="2.8"/><path d="M5 17v2.5M9 17v2.5M13 17v2.5"/>'],
-  pcparts: ["#cbd5e1", '<rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>'],
-  speakers: ["#2dd4bf", '<rect x="6" y="2.5" width="12" height="19" rx="3"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.3"/>'],
-  controllers: ["#ff9f0a", '<path d="M6.5 7.5h11a4 4 0 0 1 3.9 3.1l1 4.6a2.6 2.6 0 0 1-4.5 2.2L16 15.5H8l-1.9 1.9a2.6 2.6 0 0 1-4.5-2.2l1-4.6a4 4 0 0 1 3.9-3.1z"/><path d="M7.5 10.5v3M6 12h3"/><path d="M15.5 11h.01M17.5 13h.01"/>'],
-  consoles: ["#818cf8", '<path d="M9 2.5h6l1.5 1.5v15.5L15 21H9l-1.5-1.5V4z"/><path d="M9.5 7.5l5-2"/><path d="M7 21.5h10"/>'],
-  games: ["#e879f9", '<rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>'],
-  accessories: ["#a3e635", '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'],
-};
 const categoryIconHtml = (k) => CATEGORY_SVG[k]
   ? `<span class="category__icon"><svg viewBox="0 0 24 24" aria-hidden="true">${CATEGORY_SVG[k][1]}</svg></span>`
   : `<span class="category__icon">${CATEGORY_ICONS[k] || "📦"}</span>`;
@@ -396,6 +377,7 @@ function updateCatArrows() {
 }
 function syncTabs(animate = true) {
   $$(".tab").forEach((t) => { t.classList.toggle("active", t.dataset.filter === filter); t.setAttribute("aria-selected", String(t.dataset.filter === filter)); });
+  $$("#hcats .hcat").forEach((c) => c.classList.toggle("is-on", c.dataset.jump === filter));
   moveInk(animate);
   scrollActiveTab();
   updateCatArrows();
@@ -408,7 +390,7 @@ catBar.addEventListener("click", (e) => {
   tabsTrack.scrollBy({ left: dir * tabsTrack.clientWidth * 0.7, behavior: "smooth" });
 });
 // ارتفاع الهيدر الحقيقي (بيختلف بين الموبايل والكمبيوتر) عشان الشريط يثبت تحته بالظبط
-function syncHeaderHeight() { document.documentElement.style.setProperty("--hdr", `${$(".header")?.offsetHeight || 76}px`); }
+function syncHeaderHeight() { document.documentElement.style.setProperty("--hdr", `${headerSpace()}px`); }
 syncHeaderHeight();
 addEventListener("resize", () => { syncHeaderHeight(); moveInk(false); updateCatArrows(); }, { passive: true });
 document.fonts?.ready.then(() => moveInk(false));
@@ -433,6 +415,7 @@ document.addEventListener("click", (e) => {
   if (!el) return;
   e.preventDefault();
   showAll = true;
+  query = $("#searchInput").value = ""; // اختار قسم: البحث القديم مايفضلش شغال فوقه ويطلّع "لا توجد منتجات"
   setFilter(el.dataset.filter || el.dataset.jump);
   $("#products").scrollIntoView({ behavior: "smooth" });
 });
@@ -445,7 +428,7 @@ $("#searchInput").addEventListener("input", (e) => {
 $(".search").addEventListener("submit", () => $("#products").scrollIntoView({ behavior: "smooth" }));
 
 nav.addEventListener("click", (e) => {
-  if (e.target.tagName !== "A") return;
+  if (e.target.tagName !== "A" || e.target.closest(".hcats")) return;
   $$(".nav a").forEach((a) => a.classList.remove("active"));
   e.target.classList.add("active");
 });
