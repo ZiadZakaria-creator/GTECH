@@ -467,6 +467,7 @@ const I18N_EN = {
 "خدمة العملاء:": "Customer service:",
 "الأقسام": "Categories",
 "المنتجات": "Products",
+"كل المنتجات": "All products",
 "العروض": "Offers",
 "تواصل معنا": "Contact us",
 "⚡ وصل حديثاً — إصدار 2026": "⚡ Just arrived — 2026 edition",

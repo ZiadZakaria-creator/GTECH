@@ -25,7 +25,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "GTECH MASR", "url": "https://gtechmasr.com/", "inLanguage": "ar", "potentialAction": {"@type": "SearchAction", "target": "https://gtechmasr.com/?q={search_term_string}#products", "query-input": "required name=search_term_string"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800;900&family=Big+Shoulders+Display:wght@900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("gtech-theme")||"dark"}catch(e){}</script>
   <script src="i18n.js"></script>
   <link rel="manifest" href="manifest.webmanifest" />
@@ -35,7 +35,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=130" />
+  <link rel="stylesheet" href="styles.css?v=131" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -102,28 +102,26 @@
     <section class="tt-land" id="ttLand" hidden aria-labelledby="ttLandTitle"></section>
 
     <!-- الهيرو -->
-    <!-- البانر الرئيسي: منتج من كل قسم بيتعرض كبير بدخلة وتأثير خاص بقسمه (home.js ← renderStage / heroFx) -->
-    <section class="hb" id="home" aria-labelledby="hbTitle">
+    <!-- البانر الرئيسي: بوستر بلون القسم، والمنتج طالع بره الإطار (home.js ← HERO_POSTERS). أول بوستر مكتوب هنا عشان يبان من غير ما يستنى الـ JS -->
+    <section class="hp" id="home" aria-labelledby="hpTitle">
       <div class="container">
-        <div class="hb__card" id="heroStage" style="--cc:#a78bfa">
-          <canvas class="hb__fx" id="hbFx" aria-hidden="true"></canvas>
-          <span class="hb__word" id="hbWord" aria-hidden="true" style="--wlen:6">HYPERX</span>
-          <span class="hb__floor" aria-hidden="true"></span>
-          <div class="hb__stage" id="hbItems">
-            <img class="hb__img is-active" data-cat="audio" src="images/float/49.webp" alt="" width="520" height="499" fetchpriority="high" />
+        <div class="hp__card" id="heroPoster" style="--pa:#a284ff;--pb:#5b35d6">
+          <div class="hp__clip" aria-hidden="true">
+            <div id="hpBgs"><i class="hp__bg is-active"></i></div>
+            <b class="hp__word" id="hpWord">سماعات</b>
           </div>
-          <div class="hb__copy">
-            <h1 class="hb__h1" id="hbTitle">جيمنج أصلي… والدفع لما يوصلك</h1>
-            <p class="hb__kicker" id="hbKicker">اكتشف عالم <b id="hbBrand">HyperX</b></p>
-            <a class="hb__product" id="hbProduct" href="#products" hidden></a>
-            <div class="hb__cta">
-              <a class="btn btn--primary" id="hbBuy" href="#products">اطلبه دلوقتي</a>
+          <div class="hp__stage" id="hpImgs"><img class="hp__img is-active" src="images/hero/51.webp" alt="" width="659" height="900" fetchpriority="high" /></div>
+          <div class="hp__copy" id="hpCopy">
+            <span class="hp__name" id="hpName" dir="ltr">Razer Kraken Kitty V2</span>
+            <p class="hp__title" id="hpTitleLines"><span>البسها</span><span>ونوّر الأوضة</span></p>
+            <div class="hp__price" id="hpPrice"></div>
+            <div class="hp__cta">
+              <a class="btn btn--primary" id="hpBuy" href="#products">اطلبه دلوقتي</a>
               <a class="btn btn--ghost" href="#products">كل المنتجات</a>
             </div>
-            <span class="hb__trust">💵 الدفع عند الاستلام · 🚚 توصيل القاهرة والجيزة</span>
+            <h1 class="hp__h1" id="hpTitle">جيمنج أصلي… والدفع لما يوصلك</h1>
           </div>
-          <div class="hb__thumbs" id="hbThumbs" role="group" aria-label="اختار منتج"></div>
-          <div class="hb__bar" aria-hidden="true"><i id="hbBarFill"></i></div>
+          <div class="hp__dots" id="hpDots" role="group" aria-label="اختار منتج"></div>
         </div>
       </div>
     </section>
