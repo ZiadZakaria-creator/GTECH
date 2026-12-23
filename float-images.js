@@ -65,5 +65,11 @@ const CUT_IMAGES = {
 "90": "images/aula-f75/aula-f75-1.jpg",
 "92": "images/redragon-p018/redragon-p018-1.jpg",
 "93": "images/havit-mp845/havit-mp845-1.jpg",
-"97": "images/redragon-m607/redragon-m607-1.jpg"
+"97": "images/redragon-m607/redragon-m607-1.jpg",
+"98": "images/dualsense-camo/dualsense-camo-1.jpg",
+"94": "images/dualsense-black/dualsense-black-4.jpg",
+"47": "fs:cfit-ffffff-ROQLtjHQlAtafkIPw8OX",
+"119": "images/gamesir/g7-pro-dragons-dogma-1.jpg",
+"95": "images/hyperx-cloud3s/hyperx-cloud3s-1.jpg",
+"54": "fs:cfit-ffffff-rMcieeOqBrx0xHEaAhZ3"
 };

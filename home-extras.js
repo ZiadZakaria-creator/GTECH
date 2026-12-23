@@ -46,28 +46,74 @@ function renderMostViewed() {
     </a>`).join("");
 }
 
-// ---------- 3) اختار على حسب لعبتك (GAME_PICKS في data.js) ----------
+// ---------- 3) عوالم الألعاب (GAME_PICKS في data.js): اللعبة المختارة بتتفرد وتعرض عدّتها ----------
+// الرسومات من عندنا (من غير لوجوهات أو صور ألعاب)
+const GAME_SCENES = {
+  fps: `<g fill="none" stroke="#fff" stroke-width="3"><circle cx="200" cy="130" r="58" opacity=".3"/><circle cx="200" cy="130" r="104" opacity=".16"/><path d="M200 0v96M200 164v136M0 130h166M234 130h166" opacity=".28"/></g><circle cx="200" cy="130" r="5" fill="#fff"/>`,
+  fc: `<path d="M0 0h50v300H0zM100 0h50v300h-50zM200 0h50v300h-50zM300 0h50v300h-50z" fill="#fff" opacity=".06"/><g fill="none" stroke="#fff" stroke-width="3" opacity=".38"><path d="M0 150h400M130 300v-62h140v62"/><circle cx="200" cy="150" r="56"/></g>`,
+  fortnite: `<g fill="#fff">${[[20, 210, 1], [92, 170, .8], [300, 150, 1.1], [340, 220, .8], [60, 250, .9], [250, 238, .8]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})" opacity=".2"><path d="M0 14l30-14 30 14-30 14z"/><path d="M0 14v34l30 14V28z" opacity=".7"/><path d="M60 14v34L30 62V28z" opacity=".45"/></g>`).join("")}<ellipse cx="90" cy="70" rx="60" ry="16" opacity=".16"/><ellipse cx="318" cy="94" rx="72" ry="18" opacity=".12"/></g>`,
+  gta: `<circle cx="200" cy="165" r="70" fill="#ffd98a" opacity=".8"/><g fill="#3f0c4a" opacity=".6"><path d="M0 215h30v-60h34v40h26v-76h36v90h30v-40h30v50h28v-70h40v70h30v-44h36v56h30v-80h30v60h50v110H0z"/></g><g fill="#2a0733"><path d="M52 300c4-60 2-110-4-150l8-1c8 44 10 96 6 151z"/><path d="M52 150c-20-18-40-14-52 2 18-6 34-6 48 2-20 2-30 14-32 32 8-16 20-24 36-26 0 14 6 24 20 32-6-14-8-22-6-32 14 4 24 14 28 30 4-22-6-36-26-40 14-8 28-6 40 4-8-20-32-24-56-4z"/></g>`,
+};
 let gameKey = null;
+const gamePic = (p) => (cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : `<span class="gw__photo">${productVisual(p)}</span>`);
 function renderGamePicks() {
   const box = $("#gamePicks");
   if (!box || typeof GAME_PICKS === "undefined") return;
-  const games = GAME_PICKS.map((g) => ({ ...g, list: g.items.map(findProduct).filter((p) => p && isForSale(p) && inStock(p)) }))
-    .filter((g) => g.list.length >= 2);
+  const live = (ids) => ids.map(findProduct).filter((p) => p && isForSale(p) && inStock(p));
+  const games = GAME_PICKS.map((g) => {
+    const kit = g.kit.map((slot) => live(slot)[0]).filter(Boolean);
+    return { ...g, kit, rest: live(g.items).filter((p) => !kit.includes(p)) };
+  }).filter((g) => g.kit.length >= 2);
   box.hidden = !games.length;
   if (!games.length) return;
   if (!games.some((g) => g.key === gameKey)) gameKey = games[0].key;
-  const cur = games.find((g) => g.key === gameKey);
-  $("#gamePicksChips").innerHTML = games.map((g) =>
-    `<button type="button" class="chip ${g.key === gameKey ? "active" : ""}" data-game="${g.key}" aria-pressed="${g.key === gameKey}">${g.icon} ${escapeHtml(g.name)}</button>`).join("");
-  $("#gamePicksSub").textContent = cur.sub;
-  $("#gamePicksRow").innerHTML = cur.list.map(productCard).join("");
-  $("#gamePicksRow").scrollLeft = 0;
+  $("#gamePicksRow").innerHTML = games.map((g) => {
+    const on = g.key === gameKey;
+    return `
+    <article class="gw ${on ? "is-on" : ""}" data-gw="${g.key}" style="--ga:${g.a};--gb:${g.b}">
+      <svg class="gw__scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${GAME_SCENES[g.key] || ""}</svg>
+      <button type="button" class="gw__head" data-game="${g.key}" aria-expanded="${on}" aria-controls="gw-${g.key}"><b dir="auto">${escapeHtml(g.name)}</b><small>${escapeHtml(g.sub)}</small><span class="gw__peek">${gamePic(g.kit[0])}</span></button>
+      <div class="gw__body" id="gw-${g.key}">
+        <div class="gw__kit">${g.kit.map((p) => `
+          <a href="${productUrl(p.id)}"><span>${gamePic(p)}</span><b dir="rtl">${escapeHtml(p.name)}</b><i>${fmt(p.price)}</i></a>`).join("")}
+        </div>
+        ${g.note && g.kit.some((p) => p.cat === "games") ? `<p class="gw__note">${escapeHtml(g.note)}</p>` : ""}
+        <div class="gw__buy">
+          <button type="button" class="gw__add" data-kit="${g.kit.map((p) => p.id).join(",")}">${g.kit.length === 3 ? "ضيف الـ 3 للسلة" : "ضيف الاتنين للسلة"}</button>
+          <span class="gw__sum"><small>العدّة كلها</small><b>${fmt(g.kit.reduce((s, p) => s + p.price, 0))}</b></span>
+          ${g.rest.length ? `<span class="gw__rest"><small>وكمان</small>${g.rest.slice(0, 4).map((p) => `<a href="${productUrl(p.id)}" title="${escapeHtml(p.name)}" aria-label="${escapeHtml(p.name)}">${gamePic(p)}</a>`).join("")}</span>` : ""}
+        </div>
+      </div>
+    </article>`;
+  }).join("");
 }
-$("#gamePicksChips")?.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-game]");
-  if (!b || b.dataset.game === gameKey) return;
-  gameKey = b.dataset.game;
-  renderGamePicks();
+$("#gamePicksRow")?.addEventListener("click", (e) => {
+  const head = e.target.closest("[data-game]");
+  if (head) {
+    gameKey = head.dataset.game;
+    const top = head.getBoundingClientRect().top;
+    $$("#gamePicksRow [data-gw]").forEach((g) => {
+      const on = g.dataset.gw === gameKey;
+      g.classList.toggle("is-on", on);
+      g.querySelector("[data-game]").setAttribute("aria-expanded", String(on));
+    });
+    // على الموبايل اللوحة اللي فوق بتتقفل، فبنثبّت مكان اللوحة اللي العميل داس عليها
+    const shift = head.getBoundingClientRect().top - top;
+    if (Math.abs(shift) > 1) scrollBy({ top: shift, behavior: "instant" });
+    return;
+  }
+  const add = e.target.closest("[data-kit]");
+  if (!add) return;
+  // اللي موجود في السلة قبل كده مابيتكررش
+  const ids = add.dataset.kit.split(",").map(Number).filter((id) => { const p = findProduct(id); return p && isForSale(p) && inStock(p); });
+  const fresh = ids.filter((id) => !cart.some((i) => i.id === id));
+  fresh.forEach((id) => cart.push({ id, qty: 1, opts: "" }));
+  if (fresh.length) {
+    renderCart();
+    if (typeof track === "function") track("add_to_cart", { items: fresh.map((id) => { const p = findProduct(id); return { id: p.id, name: p.name, price: p.price, qty: 1 }; }) });
+  }
+  toast(fresh.length ? `✅ العدّة نزلت في السلة (${num(ids.length)} قطع)` : "العدّة دي موجودة في سلتك بالفعل");
+  openCart(true);
 });
 
 // ---------- 4) تحدي الكليك: 5 ثواني (نفس مستويات وأرقام GTECH Arena) ----------

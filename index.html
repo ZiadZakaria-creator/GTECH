@@ -35,7 +35,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=133" />
+  <link rel="stylesheet" href="styles.css?v=134" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -183,25 +183,23 @@
     <!-- عرض الأسبوع: منتج عليه عداد حقيقي (PRODUCT_DEALS في data.js) — مستخبي لو مفيش عرض (home-extras.js) -->
     <section class="section xs" id="dealWeek" hidden aria-labelledby="dealWeekTitle"></section>
 
-    <!-- «نزل سعره» و«اختار على حسب لعبتك» جنب بعض على الشاشات الكبيرة، كل واحد في فريم (نفس شكل «معاك كام؟») -->
+    <!-- نزل سعره: من سجل أسعار حقيقي (p/prices.json بيتبني مع كل نشر)، ومستخبي لو مفيش نزول — home-extras.js -->
     <div class="duo">
-      <!-- نزل سعره: من سجل أسعار حقيقي (p/prices.json بيتبني مع كل نشر) — home-extras.js -->
       <section class="section xs" id="priceDrops" hidden aria-labelledby="priceDropsTitle">
         <div class="container">
           <div class="xs__head"><div><h2 id="priceDropsTitle">📉 نزل سعره</h2><small class="muted">تخفيضات حقيقية في آخر 30 يوم، بالسعر اللي كان عليه وتاريخ النزول</small></div></div>
           <div class="quick__row" id="priceDropsRow"></div>
         </div>
       </section>
-
-      <!-- اختار على حسب لعبتك (GAME_PICKS في data.js) — home-extras.js -->
-      <section class="section xs" id="gamePicks" hidden aria-labelledby="gamePicksTitle">
-        <div class="container">
-          <div class="xs__head"><div><h2 id="gamePicksTitle">🎮 اختار على حسب لعبتك</h2><small class="muted" id="gamePicksSub"></small></div></div>
-          <div class="gp__chips" id="gamePicksChips" role="group" aria-label="اختار لعبتك"></div>
-          <div class="quick__row" id="gamePicksRow" aria-live="polite"></div>
-        </div>
-      </section>
     </div>
+
+    <!-- عوالم الألعاب: كل لعبة لوحة مرسومة بتتفرد لما تختارها (GAME_PICKS في data.js) — home-extras.js -->
+    <section class="gws" id="gamePicks" hidden aria-labelledby="gamePicksTitle">
+      <div class="container">
+        <h2 id="gamePicksTitle">اختار على حسب لعبتك</h2>
+        <div class="gws__row" id="gamePicksRow"></div>
+      </div>
+    </section>
 
     <!-- تسوّق بالبراند: عدد المنتجات والمتوفر من الكتالوج نفسه — home-extras.js -->
     <section class="section xs" id="shopBrands" hidden aria-labelledby="shopBrandsTitle">
