@@ -34,19 +34,16 @@ let viewsMap = null;
 const viewsReady = fetch("p/views.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
   .then((v) => { viewsMap = v || {}; return viewsMap; });
 const viewsOf = (p) => Number(viewsMap?.[p.id]) || 0;
-const eyeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
-const withViews = (p) => {
-  const v = viewsOf(p);
-  const html = productCard(p);
-  return v >= VIEWS_SHOW_MIN ? html.replace('<div class="product__body">', `<div class="product__body"><span class="views-pill">${eyeIcon}${num(v)} مشاهدة</span>`) : html;
-};
-
 function renderMostViewed() {
   const box = $("#mostViewed");
   if (!box || !viewsMap) return;
-  const list = shopProducts().filter((p) => inStock(p) && viewsOf(p) >= VIEWS_SHOW_MIN).sort((a, b) => viewsOf(b) - viewsOf(a)).slice(0, 10);
+  const list = shopProducts().filter((p) => inStock(p) && viewsOf(p) >= VIEWS_SHOW_MIN).sort((a, b) => viewsOf(b) - viewsOf(a)).slice(0, 6);
   box.hidden = list.length < 4;
-  $("#mostViewedRow").innerHTML = list.map(withViews).join("");
+  $("#mostViewedRow").innerHTML = list.map((p, i) => `
+    <a class="mvc" href="${productUrl(p.id)}"><i>${num(i + 1)}</i>
+      <span class="mvc__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : productVisual(p)}</span>
+      <b dir="rtl">${escapeHtml(p.name)}</b><span class="mvc__price">${fmt(p.price)}</span>
+    </a>`).join("");
 }
 
 // ---------- 3) اختار على حسب لعبتك (GAME_PICKS في data.js) ----------

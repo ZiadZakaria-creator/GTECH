@@ -695,6 +695,19 @@ const I18N_EN = {
 "معاك كام؟": "What's your budget?",
 "🔥 عروض": "🔥 Deals",
 "🧮 سيت أب كامل": "🧮 Full setup",
+"محفظتك": "Your wallet",
+"لحد 2,500 ج.م": "Up to 2,500 EGP",
+"لحد 1,000 ج.م": "Up to 1,000 EGP",
+"لحد 500 ج.م": "Up to 500 EGP",
+"ادفع لما الطلب يوصلك": "Pay when it arrives",
+"القاهرة والجيزة": "Cairo & Giza",
+"توصيل خلال 2–4 أيام": "Delivery in 2–4 days",
+"استرجاع خلال 14 يوم": "14-day returns",
+"لو المنتج مش مناسبك": "If it's not right for you",
+"منتجات أصلية": "Genuine products",
+"والضمان مكتوب في كل منتج": "Warranty listed on every product",
+"عليها عروض": "On sale",
+"الأكتر مشاهدة على الموقع": "Most viewed on the site",
 "اطلب على واتساب": "Order on WhatsApp",
 "مفيش منتجات متوفرة في الميزانية دي دلوقتي": "No products in stock for this budget right now",
 "إنت بتدوّر على إيه؟": "What are you looking for?",
@@ -833,6 +846,10 @@ const I18N_PATTERNS = [
 ],
 [
 "^(.+?) منتج$",
+"{1} products"
+],
+[
+"^(.+?) منتجات$",
 "{1} products"
 ],
 [

@@ -322,7 +322,12 @@ const CATEGORY_POSTERS = {
 // منتجات ليها صورة مقصوصة في images/hero، وغيرها بياخد images/float لو موجودة
 const POSTER_PHOTOS = new Set([113, 118]); // صور مربعة كاملة (مش مقصوصة) فبتتعرض أصغر جوه البوستر
 const POSTER_CUTS = new Set([51, 68, 82, 29, 75, 109, 111, 113, 118, 121, 125]);
-const cutout = (p) => (POSTER_CUTS.has(p.id) ? `images/hero/${p.id}.webp` : floatsFor(p) ? `images/float/${p.id}.webp` : "");
+const cutout = (p) => {
+  if (POSTER_CUTS.has(p.id)) return `images/hero/${p.id}.webp`;
+  if (floatsFor(p)) return `images/float/${p.id}.webp`;
+  // images/cut: صورة مقصوصة من أول صورة للمنتج. لو الصورة اتغيرت من الأدمن بنرجع للصورة العادية لوحدنا
+  return CUT_IMAGES[p.id] && CUT_IMAGES[p.id] === p.images?.[0] ? `images/cut/${p.id}.webp` : "";
+};
 function renderCategories() {
   const counts = {};
   shopProducts().forEach((p) => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
@@ -467,42 +472,58 @@ renderOffer();
 document.addEventListener("productschange", renderOffer);
 document.addEventListener("catalogloaded", renderOffer);
 
-// ============ أول شاشة: «معاك كام؟» + صف منتجات بيتسحب ============
-// الافتراضي: أكبر خصم حقيقي (ولو مفيش خصومات كفاية: الأحدث). الميزانية: أغلى حاجة تحت الرقم الأول
-let quickMax = "";
-const QUICK_MAX = 10;
-// في صفحة قسم (c/mice.html) الصف بيعرض منتجات القسم ده بس
+// ============ «معاك كام؟»: محفظة فيها كروت الميزانيات، ومنتجات الكارت المختار بتتفرش جنبها ============
+// العروض: أكبر خصم الأول. الميزانية: أغلى حاجة تحت الرقم الأول، ومن كل قسم حاجة عشان الاختيار يبان متنوع
+let quickMax = "2500";
+let quickTouched = false; // العميل اختار كارت بنفسه؟
+const FAN_MAX = 8; // الكمبيوتر بيعرض 4 (CSS) والموبايل بيسحب الباقي
+// في صفحة قسم (c/mice.html) المحفظة بتعرض منتجات القسم ده بس
 const QUICK_CAT = document.documentElement.dataset.cat || params.get("cat") || "";
-function quickList() {
+function quickList(max = quickMax) {
   const live = shopProducts().filter((p) => inStock(p) && (!QUICK_CAT || p.cat === QUICK_CAT));
-  if (quickMax) return live.filter((p) => p.price <= Number(quickMax)).sort((a, b) => b.price - a.price);
-  const deals = live.filter((p) => discount(p) > 0).sort((a, b) => discount(b) - discount(a));
-  return deals.length >= 4 ? deals : [...deals, ...live.filter((p) => !discount(p)).sort((a, b) => b.id - a.id)];
+  if (max) return live.filter((p) => p.price <= Number(max)).sort((a, b) => b.price - a.price);
+  return live.filter((p) => discount(p) > 0).sort((a, b) => discount(b) - discount(a));
+}
+function varied(list) {
+  const cats = new Set();
+  const first = list.filter((p) => !cats.has(p.cat) && cats.add(p.cat));
+  return [...first, ...list.filter((p) => !first.includes(p))];
 }
 function renderQuick() {
   const row = $("#quickRow");
   if (!row) return;
-  const list = quickList();
   if (!products.length) { row.innerHTML = ""; $("#quick").hidden = catalogFailed; return; }
-  $("#quick").hidden = false;
-  row.innerHTML = list.length
-    ? list.slice(0, QUICK_MAX).map(productCard).join("")
-    : `<p class="muted quick__empty">مفيش منتجات متوفرة في الميزانية دي دلوقتي</p>`;
+  const cards = [...$$("#quickChips [data-quick]")];
+  // كارت مفيهوش منتجات (زي «لحد 500» في صفحة الأجهزة) مابيظهرش
+  cards.forEach((c) => {
+    const n = quickList(c.dataset.quick).length;
+    c.hidden = !n;
+    c.querySelector("small").textContent = `${num(n)} ${n >= 3 && n <= 10 ? "منتجات" : "منتج"}`;
+  });
+  const usable = cards.filter((c) => !c.hidden);
+  $("#quick").hidden = !usable.length;
+  if (!usable.length) return;
+  if (!usable.some((c) => c.dataset.quick === quickMax) || (!quickTouched && quickList().length < 4))
+    quickMax = usable.reduce((a, b) => (quickList(b.dataset.quick).length > quickList(a.dataset.quick).length ? b : a)).dataset.quick;
+  const on = cards.find((c) => c.dataset.quick === quickMax);
+  cards.forEach((c) => c.setAttribute("aria-pressed", String(c === on)));
+  const list = quickList();
+  row.style.cssText = on.style.cssText;
+  row.innerHTML = varied(list).slice(0, FAN_MAX).map((p, i) => `
+    <a class="fcard" href="${productUrl(p.id)}" style="--i:${i}">
+      <span class="fcard__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : `<span class="fcard__photo">${productVisual(p)}</span>`}</span>
+      <b dir="rtl">${escapeHtml(p.name)}</b>
+      <span class="fcard__price">${fmt(p.price)}</span>
+    </a>`).join("");
   row.scrollLeft = 0;
-  $("#quickCount").textContent = list.length ? `(${num(list.length)})` : "";
-  $("#quickAll").hidden = !list.length;
-  const wa = quickMax ? `أهلاً GTECH MASR، معايا لحد ${fmt(Number(quickMax))} وعايز ترشيح` : "أهلاً GTECH MASR، عايز أطلب";
-  $("#quickWa").href = waLink(wa);
+  $("#quickCount").textContent = `(${num(list.length)})`;
+  $("#quickWa").href = waLink(quickMax ? `أهلاً GTECH MASR، معايا لحد ${fmt(Number(quickMax))} وعايز ترشيح` : "أهلاً GTECH MASR، عايز أطلب");
 }
 $("#quickChips")?.addEventListener("click", (e) => {
-  const chip = e.target.closest("[data-quick]");
-  if (!chip) return;
-  quickMax = chip.dataset.quick;
-  $$("#quickChips [data-quick]").forEach((c) => {
-    const on = c === chip;
-    c.classList.toggle("active", on);
-    c.setAttribute("aria-pressed", String(on));
-  });
+  const card = e.target.closest("[data-quick]");
+  if (!card) return;
+  quickMax = card.dataset.quick;
+  quickTouched = true;
   renderQuick();
 });
 $("#quickAll")?.addEventListener("click", () => {

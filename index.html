@@ -35,7 +35,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=132" />
+  <link rel="stylesheet" href="styles.css?v=133" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -134,22 +134,21 @@
       </div>
     </section>
 
-    <!-- «معاك كام؟» و«الأكتر مشاهدة» جنب بعض على الشاشات الكبيرة، كل واحد في فريم لوحده (على الموبايل تحت بعض زي الأول) -->
-    <div class="duo" id="duo">
-    <!-- أول شاشة على الموبايل: «معاك كام؟» + صف منتجات بأسعارها + اطلب على واتساب (home.js ← renderQuick) -->
-      <section class="quick" id="quick" aria-labelledby="quickTitle">
-        <div class="container">
-          <div class="quick__head">
-            <h2 id="quickTitle">معاك كام؟</h2>
-            <div class="quick__chips" id="quickChips" role="group" aria-label="اختار ميزانيتك">
-              <button type="button" class="chip active" data-quick="" aria-pressed="true">🔥 عروض</button>
-              <button type="button" class="chip" data-quick="500" aria-pressed="false">لحد 500 ج.م</button>
-              <button type="button" class="chip" data-quick="1000" aria-pressed="false">لحد 1,000 ج.م</button>
-              <button type="button" class="chip" data-quick="2500" aria-pressed="false">لحد 2,500 ج.م</button>
-              <a class="chip chip--setup" href="setup.html">🧮 سيت أب كامل</a>
-            </div>
+    <!-- «معاك كام؟» كمحفظة: كل ميزانية كارت، وتحت كل اختيار منتجاته بتتفرش جنبها (home.js ← renderQuick) -->
+    <section class="quick wz" id="quick" aria-labelledby="quickTitle">
+      <div class="container wz__grid">
+        <div class="wallet">
+          <h2 id="quickTitle">معاك كام؟</h2>
+          <div class="wallet__cards" id="quickChips" role="group" aria-label="اختار ميزانيتك">
+            <button type="button" class="wcard" data-quick="" aria-pressed="false" style="--pa:#ff8a65;--pb:#bd370f"><b>عليها عروض</b><small></small></button>
+            <button type="button" class="wcard" data-quick="2500" aria-pressed="true" style="--pa:#a284ff;--pb:#5b35d6"><b>لحد 2,500 ج.م</b><small></small></button>
+            <button type="button" class="wcard" data-quick="1000" aria-pressed="false" style="--pa:#5f9bff;--pb:#1f4fc4"><b>لحد 1,000 ج.م</b><small></small></button>
+            <button type="button" class="wcard" data-quick="500" aria-pressed="false" style="--pa:#2cc98a;--pb:#0b7a4f"><b>لحد 500 ج.م</b><small></small></button>
           </div>
-          <div class="quick__row" id="quickRow" aria-live="polite"></div>
+          <div class="wallet__pocket"><b>محفظتك</b><a href="setup.html">🧮 سيت أب كامل</a></div>
+        </div>
+        <div class="fan">
+          <div class="fan__row" id="quickRow" aria-live="polite"></div>
           <div class="quick__foot">
             <button type="button" class="btn btn--ghost btn--sm" id="quickAll">عرض الكل <span id="quickCount"></span></button>
             <a class="btn btn--wa btn--sm" id="quickWa" href="https://wa.me/201555541018" target="_blank" rel="noopener">
@@ -158,17 +157,16 @@
             </a>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-    <!-- الأكتر مشاهدة: بعدد المشاهدات الحقيقي (p/views.json) — home-extras.js -->
-      <section class="section xs" id="mostViewed" hidden aria-labelledby="mostViewedTitle">
-        <div class="container">
-          <div class="xs__head"><div><h2 id="mostViewedTitle">👀 الأكتر مشاهدة على الموقع</h2><small class="muted">المنتجات اللي الناس بتفتحها أكتر، بعدد المشاهدات الحقيقي</small></div></div>
-          <div class="quick__row" id="mostViewedRow"></div>
-        </div>
-      </section>
-
-    </div>
+    <!-- الأكتر مشاهدة: ترتيب بعدد المشاهدات الحقيقي (p/views.json) — home-extras.js -->
+    <section class="mv" id="mostViewed" hidden aria-labelledby="mostViewedTitle">
+      <div class="container">
+        <h2 id="mostViewedTitle">الأكتر مشاهدة على الموقع</h2>
+        <div class="mv__row" id="mostViewedRow"></div>
+      </div>
+    </section>
 
     <!-- ليه تطلب مننا: 4 حاجات بتطمّن قبل الشراء (مكان "اطلب في 3 خطوات") -->
     <section class="trust-row" aria-label="ليه تطلب من GTECH MASR">
