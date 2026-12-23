@@ -2726,7 +2726,7 @@ html[dir="ltr"] .hp__bg { background: linear-gradient(260deg, var(--pa), var(--p
 @media (prefers-reduced-motion: reduce) { .hp__img.is-active, .hp__copy.is-in > * { animation: none; } .hp__bg, .hp__img { transition: none; } }
 
 /* ============ تسوّق حسب القسم: بوسترات صغيرة بلون كل قسم والمنتج طالع بره الكارت (home.js ← CATEGORY_POSTERS) ============ */
-.cat-strip { padding: 10px 0 6px; }
+.cat-strip { padding: 10px 0 6px; scroll-margin-top: 136px; }
 .cat-strip__title { margin: 0; font: 800 1.1rem/1.5 "Alexandria", "Cairo", system-ui, sans-serif; color: var(--text); }
 /* الـ padding من فوق عشان المنتج الطالع بره مايتقصش جوه السكرول */
 .cat-posters { display: flex; gap: 10px; overflow-x: auto; padding: 36px 6px 14px; margin-inline: -6px; scroll-snap-type: x proximity; scroll-padding-inline: 6px; scrollbar-width: none; }

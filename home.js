@@ -539,9 +539,12 @@ document.addEventListener("productschange", renderQuick);
 document.addEventListener("catalogloaded", renderQuick);
 
 // ============ تسوّق حسب الاستخدام ============
+// «إنت بتدوّر على إيه؟»: مخفي بطلب زياد (ديسمبر 2026) — خليها true عشان يرجع
+const SHOW_USES = false;
 function renderUses() {
   const box = $("#useTiles");
-  if (!box) return;
+  if (!SHOW_USES || !box) return;
+  $("#uses").hidden = false;
   const all = shopProducts();
   box.innerHTML = USES.map((u) => {
     const list = all.filter(u.test);
