@@ -4,14 +4,7 @@
 // كل قطعة ليها زرارين يبدّلوها بغيرها من نفس القسم من غير ما الإجمالي يعدّي الميزانية.
 // الحالة في اللينك (setup.html?b=1500&p=mkh) عشان الإعلانات والمشاركة.
 
-// gaming: في الماوسات والسماعات بناخد موديلات الجيمنج بس (مش ماوس مكتب ولا سماعة بلوتوث عادية)
-const GAMING = /جيمنج|gaming/i;
-const SLOTS = [
-  { key: "m", cat: "mice", label: "ماوس", icon: "🖱️", gaming: true },
-  { key: "k", cat: "keyboards", label: "كيبورد", icon: "⌨️" },
-  { key: "h", cat: "audio", label: "سماعة", icon: "🎧", gaming: true },
-  { key: "c", cat: "controllers", label: "دراع", icon: "🎮" },
-];
+const SLOTS = SETUP_SLOTS; // الحسبة نفسها في common.js (bestSetup) عشان الرئيسية بتستعملها كمان
 const BUDGETS = [1000, 1500, 2000, 3000, 5000];
 const sp = new URLSearchParams(location.search);
 let budget = Math.max(0, Math.round(Number(toLatinDigits(sp.get("b") || "")) || 1500));
@@ -21,34 +14,11 @@ let combo = {}; // key ← رقم المنتج
 // s=14-34-55: القطع اللي العميل اختارها بالظبط (لينك المشاركة بيفتح نفس السيت عند صاحبه)
 let sharedIds = (sp.get("s") || "").split("-").map(Number).filter(Boolean);
 
-const pool = (s) => shopProducts()
-  .filter((p) => inStock(p) && p.price > 0 && productCategory(p) === s.cat && (!s.gaming || GAMING.test(p.name)))
-  .sort((a, b) => a.price - b.price);
+const pool = setupPool;
 const activeSlots = () => SLOTS.filter((s) => picked.has(s.key));
 const total = () => activeSlots().reduce((s, x) => s + (findProduct(combo[x.key])?.price || 0), 0);
 
-// أحسن تشكيلة في الميزانية (القوائم صغيرة، فبنجرب كل الاحتمالات)
-function bestCombo() {
-  const lists = activeSlots().map((s) => pool(s));
-  if (lists.some((l) => !l.length)) return null;
-  let best = null;
-  let bestScore = -Infinity;
-  const walk = (i, sum, score, chosen) => {
-    if (sum > budget) return;
-    if (i === lists.length) {
-      if (score > bestScore) { bestScore = score; best = [...chosen]; }
-      return;
-    }
-    for (const p of lists[i]) {
-      if (sum + p.price > budget) break; // مترتبين بالسعر
-      chosen.push(p.id);
-      walk(i + 1, sum + p.price, score + Math.log(p.price), chosen);
-      chosen.pop();
-    }
-  };
-  walk(0, 0, 0, []);
-  return best && Object.fromEntries(activeSlots().map((s, i) => [s.key, best[i]]));
-}
+const bestCombo = () => bestSetup(activeSlots(), budget);
 const minNeeded = () => activeSlots().reduce((s, x) => s + (pool(x)[0]?.price || 0), 0);
 
 function syncUrl() {

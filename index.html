@@ -35,7 +35,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=138" />
+  <link rel="stylesheet" href="styles.css?v=139" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -302,58 +302,22 @@
       </div>
     </section>
 
-    <!-- جهّز سيتك بميزانيتك (setup.html) -->
-    <section class="setup-promo" aria-labelledby="setupPromoTitle">
+    <!-- المعادلة: ماوس + كيبورد + سماعة = سعر واحد على قد الميزانية (home-extras.js ← renderEq، والصفحة الكاملة setup.html) -->
+    <section class="eq" id="setupEq" hidden aria-labelledby="setupEqTitle">
       <div class="container">
-        <div class="setup-promo__card">
-          <div class="setup-promo__text">
-            <span class="setup-promo__icon" aria-hidden="true">🧮</span>
-            <div>
-              <h2 id="setupPromoTitle">جهّز سيتك بميزانيتك</h2>
-              <p>قولنا معاك كام، وإحنا نختارلك ماوس وكيبورد وسماعة (ودراع لو عايز) من المتاح بأسعار الموقع<span id="setupPromoFrom"></span>.</p>
-            </div>
-          </div>
-          <div class="setup-promo__actions">
-            <div class="setup-promo__chips" role="group" aria-label="اختار ميزانيتك">
-              <a class="chip" href="setup.html?b=1000">1,000 ج.م</a>
-              <a class="chip" href="setup.html?b=1500">1,500 ج.م</a>
-              <a class="chip" href="setup.html?b=2000">2,000 ج.م</a>
-              <a class="chip" href="setup.html?b=3000">3,000 ج.م</a>
-            </div>
-            <a class="btn btn--primary" href="setup.html">ابدأ جهّز سيتك ←</a>
-          </div>
-        </div>
+        <div class="eq__head"><h2 id="setupEqTitle">سيت كامل من غير وجع دماغ</h2>
+          <div class="eq__chips" role="group" aria-label="اختار ميزانيتك"><span>معاك كام؟</span><div id="setupEqChips"></div></div></div>
+        <div class="eq__row" id="setupEqRow" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- فيديوهات المنتجات -->
-    <section class="section" id="videos">
+    <!-- شاشة العرض: فيديو شغال وجنبه المنتج بسعره (home-extras.js ← renderVideo) -->
+    <section class="vid" id="videos" hidden aria-labelledby="vidTitle">
       <div class="container">
-        <div class="section__head section__head--center">
-          <div>
-            <span class="eyebrow">🎬 من تيك توك بتاعنا</span>
-            <h2>شوف المنتجات بتتحرك</h2>
-          </div>
-        </div>
-        <div class="reels reels--real" id="reels">
-          <a class="reel reel--real" href="https://www.tiktok.com/@gtech_masr/video/7700935018549366068" target="_blank" rel="noopener">
-            <video muted loop playsinline preload="none" poster="videos/g305-review-cover.jpg" data-src="videos/g305-review.mp4"></video>
-            <span class="reel__badge">🎥 تجربة حقيقية</span>
-            <span class="reel__cap"><small>رأيي بصراحة · زياد</small><b>Logitech G305 بعد التجربة</b></span>
-            <span class="reel__cta">شوف الفيديو على تيك توك ←</span>
-          </a>
-          <a class="reel reel--real" href="https://www.tiktok.com/@gtech_masr/video/7705535904777112839" target="_blank" rel="noopener">
-            <video muted loop playsinline preload="none" poster="videos/hero75he-review-cover.jpg" data-src="videos/hero75he-review.mp4"></video>
-            <span class="reel__badge">🎥 تجربة حقيقية</span>
-            <span class="reel__cap"><small>أغلى كيبورد عندنا · زياد</small><b>AULA HERO 75 HE يستاهل؟</b></span>
-            <span class="reel__cta">شوف الفيديو على تيك توك ←</span>
-          </a>
-          <a class="reel reel--real" href="https://www.tiktok.com/@gtech_masr/video/7707021164748557575" target="_blank" rel="noopener">
-            <video muted loop playsinline preload="none" poster="videos/cloud3s-review-cover.jpg" data-src="videos/cloud3s-review.mp4"></video>
-            <span class="reel__badge">🎥 تجربة حقيقية</span>
-            <span class="reel__cap"><small>أنا و Cloud III S · زياد</small><b>HyperX Cloud III S بعد التجربة</b></span>
-            <span class="reel__cta">شوف الفيديو على تيك توك ←</span>
-          </a>
+        <div class="vid__stage" id="vidStage">
+          <div class="vid__info" id="vidInfo" aria-live="polite"></div>
+          <div class="vid__screen"><video id="vidPlayer" muted loop playsinline preload="none" aria-label="فيديو تجربة المنتج"></video><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></i></div>
+          <div class="vid__side"><h2 id="vidTitle">شوف المنتجات بتتحرك</h2><div class="vid__list" id="vidList" role="group" aria-label="الفيديوهات"></div></div>
         </div>
       </div>
     </section>

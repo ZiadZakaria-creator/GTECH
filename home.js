@@ -599,7 +599,7 @@ if (query) {
 
 document.addEventListener("productschange", renderProducts);
 
-reveal(".section__head, .offer, .mini-offer, .reel, .newsletter, .feature");
+reveal(".section__head, .offer, .mini-offer, .newsletter, .feature");
 setFilter(filter);
 
 // ============ شريط تتبع الطلب ============
@@ -822,31 +822,3 @@ $("#brandsTrack")?.addEventListener("click", (e) => {
   setFilter("all");
   $("#products").scrollIntoView({ behavior: "smooth" });
 });
-
-// ============ فيديوهات المنتجات ============
-// الفيديو مش بيتحمّل غير لما يقرب من الشاشة، وبيشتغل وهو ظاهر بس (توفير نت وبطارية)
-const reelVideos = $$("#reels video");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-if ("IntersectionObserver" in window && !reduceMotion) {
-  const reelObserver = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
-    if (isIntersecting) {
-      if (!v.src) v.src = v.dataset.src;
-      v.play().catch(() => {});
-    } else v.pause();
-  }), { threshold: 0.35 });
-  reelVideos.forEach((v) => reelObserver.observe(v));
-}
-
-// ============ كارت "جهّز سيتك": أقل سعر لسيت جيمنج كامل (ماوس + كيبورد + سماعة) من المتاح ============
-function renderSetupPromo() {
-  const el = $("#setupPromoFrom");
-  if (!el) return;
-  const gaming = /جيمنج|gaming/i;
-  const cheapest = (cat, needGaming) => shopProducts()
-    .filter((p) => inStock(p) && p.price > 0 && productCategory(p) === cat && (!needGaming || gaming.test(p.name)))
-    .reduce((m, p) => Math.min(m, p.price), Infinity);
-  const from = cheapest("mice", true) + cheapest("keyboards") + cheapest("audio", true);
-  el.textContent = Number.isFinite(from) ? ` — سيت كامل يبدأ من ${fmt(from)}` : "";
-}
-document.addEventListener("productschange", renderSetupPromo);
-renderSetupPromo();

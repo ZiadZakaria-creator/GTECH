@@ -1234,7 +1234,7 @@ document.addEventListener("click", (e) => {
 // ============ سحب الصفوف الأفقية بالماوس (زي الموبايل) + تزحلق خفيف بعد ما تسيب ============
 // على الكمبيوتر: امسك أي صف منتجات/تابات بالماوس واسحبه يمين وشمال. اللمس والتراك باد شغالين زي ما هما.
 (() => {
-  const SEL = ".quick__row, .na__chips, .gp__chips, .quick__chips, .shelf__track, .reels, .tt-land__grid, .chips, .cat-bar__track, .tabs, .needs__chips, .shelf__tabs, .pd-tabs, .use-tiles, .cat-posters, .fan__row, .mv__row, .bx__tabs, .bx__row, .rd__row";
+  const SEL = ".quick__row, .na__chips, .gp__chips, .quick__chips, .shelf__track, .tt-land__grid, .chips, .cat-bar__track, .tabs, .needs__chips, .shelf__tabs, .pd-tabs, .use-tiles, .cat-posters, .fan__row, .mv__row, .bx__tabs, .bx__row, .rd__row";
   let el = null, startX = 0, lastX = 0, lastT = 0, vel = 0, moved = 0, raf = 0;
   const release = (box) => { box.style.scrollSnapType = ""; box.style.scrollBehavior = ""; box.classList.remove("is-dragging"); };
   const glide = (box) => {
@@ -1281,3 +1281,51 @@ document.addEventListener("click", (e) => {
   document.addEventListener("pointercancel", end);
   document.addEventListener("dragstart", (e) => { if (e.target.closest?.(SEL) && e.target.tagName === "IMG") e.preventDefault(); });
 })();
+
+// ============ جهّز سيتك: نفس الحسبة في setup.html وفي «المعادلة» على الرئيسية ============
+// gaming: في الماوسات والسماعات بناخد موديلات الجيمنج بس (مش ماوس مكتب ولا سماعة بلوتوث عادية)
+const SETUP_GAMING = /جيمنج|gaming/i;
+const SETUP_SLOTS = [
+  { key: "m", cat: "mice", label: "ماوس", icon: "🖱️", gaming: true },
+  { key: "k", cat: "keyboards", label: "كيبورد", icon: "⌨️" },
+  { key: "h", cat: "audio", label: "سماعة", icon: "🎧", gaming: true },
+  { key: "c", cat: "controllers", label: "دراع", icon: "🎮" },
+];
+const setupPool = (s) => shopProducts()
+  .filter((p) => inStock(p) && p.price > 0 && productCategory(p) === s.cat && (!s.gaming || SETUP_GAMING.test(p.name)))
+  .sort((a, b) => a.price - b.price);
+// أحسن تشكيلة في الميزانية = أعلى مجموع لـ log(السعر)، عشان الميزانية تتوزع بالعدل (القوائم صغيرة فبنجرب كل الاحتمالات)
+function bestSetup(slots, budget) {
+  const lists = slots.map(setupPool);
+  if (lists.some((l) => !l.length)) return null;
+  let best = null;
+  let bestScore = -Infinity;
+  const walk = (i, sum, score, chosen) => {
+    if (sum > budget) return;
+    if (i === lists.length) {
+      if (score > bestScore) { bestScore = score; best = [...chosen]; }
+      return;
+    }
+    for (const p of lists[i]) {
+      if (sum + p.price > budget) break; // مترتبين بالسعر
+      chosen.push(p.id);
+      walk(i + 1, sum + p.price, score + Math.log(p.price), chosen);
+      chosen.pop();
+    }
+  };
+  walk(0, 0, 0, []);
+  return best && Object.fromEntries(slots.map((s, i) => [s.key, best[i]]));
+}
+
+// كذا منتج في السلة بضغطة واحدة. اللي موجود في السلة قبل كده مابيتكررش
+function addKit(ids, name = "العدّة نزلت") {
+  const ok = ids.filter((id) => { const p = findProduct(id); return p && isForSale(p) && inStock(p); });
+  const fresh = ok.filter((id) => !cart.some((i) => i.id === id));
+  fresh.forEach((id) => cart.push({ id, qty: 1, opts: "" }));
+  if (fresh.length) {
+    renderCart();
+    if (typeof track === "function") track("add_to_cart", { items: fresh.map((id) => { const p = findProduct(id); return { id: p.id, name: p.name, price: p.price, qty: 1 }; }) });
+  }
+  toast(fresh.length ? `✅ ${name} في السلة (${num(ok.length)} قطع)` : "القطع دي موجودة في سلتك بالفعل");
+  openCart(true);
+}

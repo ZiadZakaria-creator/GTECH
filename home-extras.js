@@ -104,16 +104,7 @@ $("#gamePicksRow")?.addEventListener("click", (e) => {
   }
   const add = e.target.closest("[data-kit]");
   if (!add) return;
-  // اللي موجود في السلة قبل كده مابيتكررش
-  const ids = add.dataset.kit.split(",").map(Number).filter((id) => { const p = findProduct(id); return p && isForSale(p) && inStock(p); });
-  const fresh = ids.filter((id) => !cart.some((i) => i.id === id));
-  fresh.forEach((id) => cart.push({ id, qty: 1, opts: "" }));
-  if (fresh.length) {
-    renderCart();
-    if (typeof track === "function") track("add_to_cart", { items: fresh.map((id) => { const p = findProduct(id); return { id: p.id, name: p.name, price: p.price, qty: 1 }; }) });
-  }
-  toast(fresh.length ? `✅ العدّة نزلت في السلة (${num(ids.length)} قطع)` : "العدّة دي موجودة في سلتك بالفعل");
-  openCart(true);
+  addKit(add.dataset.kit.split(",").map(Number), "العدّة نزلت");
 });
 
 // ---------- 4) تحدي الكليك: 5 ثواني (نفس مستويات وأرقام GTECH Arena) ----------
@@ -361,6 +352,91 @@ $("#shopBrandsTabs")?.addEventListener("click", (e) => {
   $("#shopBrandsTabs [aria-pressed=\"true\"]")?.focus({ preventScroll: true }); // الأزرار بتترسم من جديد
 });
 
+// ---------- 9) المعادلة: ماوس + كيبورد + سماعة = سعر واحد، على قد الميزانية ----------
+const EQ_BUDGETS = [1500, 2000, 3000, 5000];
+const EQ_SLOTS = SETUP_SLOTS.slice(0, 3);
+let eqBudget = EQ_BUDGETS[0], eqCombo = null;
+const eqTotal = () => EQ_SLOTS.reduce((s, x) => s + findProduct(eqCombo[x.key]).price, 0);
+// البدايل اللي تنفع مكان قطعة من غير ما الإجمالي يعدّي الميزانية
+const eqFits = (s) => { const rest = eqTotal() - findProduct(eqCombo[s.key]).price; return setupPool(s).filter((p) => p.price + rest <= eqBudget); };
+function renderEq(keep = false) {
+  const box = $("#setupEq");
+  if (!box || !products.length) return;
+  // لو قطعة خلصت أو سعرها اتغيّر بنحسب السيت من جديد
+  const still = keep && eqCombo && EQ_SLOTS.every((s) => setupPool(s).some((p) => p.id === eqCombo[s.key])) && eqTotal() <= eqBudget;
+  const usable = EQ_BUDGETS.filter((b) => bestSetup(EQ_SLOTS, b));
+  box.hidden = !usable.length;
+  if (!usable.length) return;
+  if (!usable.includes(eqBudget)) eqBudget = usable[0];
+  if (!still) eqCombo = bestSetup(EQ_SLOTS, eqBudget);
+  const ids = EQ_SLOTS.map((s) => eqCombo[s.key]);
+  $("#setupEqRow").innerHTML = EQ_SLOTS.map((s, i) => {
+    const p = findProduct(eqCombo[s.key]);
+    return `
+      <div class="eq__item" style="${posterColors(p)}">
+        <a href="${productUrl(p.id)}"><span class="eq__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : `<span class="gw__photo">${productVisual(p)}</span>`}</span><b dir="rtl">${escapeHtml(p.name)}</b><em>${fmt(p.price)}</em></a>
+        ${eqFits(s).length > 1 ? `<button type="button" data-eq-swap="${s.key}" aria-label="بدّل ${s.label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/></svg>بدّل</button>` : ""}
+      </div><i class="eq__op" aria-hidden="true">${i < 2 ? "+" : "="}</i>`;
+  }).join("") + `
+      <div class="eq__sum"><small>السيت كامل</small><b>${fmt(eqTotal())}</b>
+        <button type="button" class="eq__add" data-eq-add="${ids.join(",")}">ضيف السيت للسلة</button>
+        <a href="setup.html?b=${eqBudget}&p=mkh&s=${ids.join("-")}">عدّله بنفسك</a></div>`;
+  $("#setupEqChips").innerHTML = usable.map((b) => `<button type="button" data-eq-budget="${b}" aria-pressed="${b === eqBudget}">${fmt(b)}</button>`).join("");
+}
+$("#setupEq")?.addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-eq-budget]"), sw = e.target.closest("[data-eq-swap]"), add = e.target.closest("[data-eq-add]");
+  if (add) return addKit(add.dataset.eqAdd.split(",").map(Number), "السيت نزل");
+  if (chip) { eqBudget = +chip.dataset.eqBudget; renderEq(); $(`#setupEqChips [data-eq-budget="${eqBudget}"]`)?.focus({ preventScroll: true }); }
+  if (sw) {
+    const s = EQ_SLOTS.find((x) => x.key === sw.dataset.eqSwap), fits = eqFits(s);
+    eqCombo[s.key] = fits[(fits.findIndex((p) => p.id === eqCombo[s.key]) + 1) % fits.length].id;
+    renderEq(true);
+    $(`#setupEqRow [data-eq-swap="${s.key}"]`)?.focus({ preventScroll: true });
+  }
+});
+
+// ---------- 10) شاشة العرض: فيديو شغال وجنبه المنتج بسعره (PRODUCT_VIDEOS في data.js) ----------
+let vidAt = 0;
+function renderVideo() {
+  const box = $("#videos");
+  if (!box || !products.length || typeof PRODUCT_VIDEOS === "undefined") return;
+  const list = PRODUCT_VIDEOS.map((v) => ({ ...v, p: findProduct(v.id) })).filter((v) => v.p);
+  box.hidden = !list.length;
+  if (!list.length) return;
+  vidAt = Math.min(vidAt, list.length - 1);
+  const v = list[vidAt], p = v.p, live = inStock(p) && isForSale(p);
+  $("#vidStage").style.cssText = posterColors(p);
+  $("#vidInfo").innerHTML = `
+    <small>تجربة حقيقية · زياد</small><h3 dir="auto">${escapeHtml(v.title)}</h3><p>${escapeHtml(v.line)}</p>
+    <a class="vid__img" href="${productUrl(p.id)}" aria-label="${escapeHtml(p.name)}">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : `<span class="gw__photo">${productVisual(p)}</span>`}</a>
+    <div class="vid__buy"><b>${live ? fmt(p.price) : "نفد"}</b>${live ? `<button type="button" data-add="${p.id}">أضف للسلة</button>` : `<a href="${productUrl(p.id)}#notify">نبّهني لما يرجع</a>`}</div>
+    <a class="vid__tt" href="${v.url}" target="_blank" rel="noopener">شوفه بالصوت على تيك توك ←</a>`;
+  $("#vidList").innerHTML = list.map((x, i) => `
+    <button type="button" data-vid="${i}" aria-pressed="${i === vidAt}"><img src="${x.cover}" alt="" loading="lazy"><span><b dir="auto">${escapeHtml(x.title)}</b><small>${escapeHtml(x.line)}</small></span></button>`).join("");
+  const el = $("#vidPlayer");
+  if (el.dataset.src !== v.src) {
+    el.dataset.src = v.src; el.poster = v.cover; el.removeAttribute("src"); el.load();
+    if (vidSeen) playVideo();
+  }
+}
+// الفيديو مابيتحمّلش غير لما يقرب من الشاشة، وبيقف لما يختفي (توفير نت وبطارية)
+let vidSeen = false;
+function playVideo() { const el = $("#vidPlayer"); if (!el.src) el.src = el.dataset.src; el.play().catch(() => {}); }
+{
+  const el = $("#vidPlayer"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (el && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { vidSeen = e.isIntersecting && !calm; vidSeen ? playVideo() : el.pause(); }, { threshold: 0.3 }).observe(el);
+  el?.addEventListener("click", () => (el.paused ? playVideo() : el.pause()));
+  for (const ev of ["play", "pause"]) el?.addEventListener(ev, () => $("#vidStage").classList.toggle("is-playing", !el.paused));
+  $("#vidList")?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-vid]");
+    if (!b || +b.dataset.vid === vidAt) return;
+    vidAt = +b.dataset.vid;
+    renderVideo();
+    playVideo();
+    $(`#vidList [data-vid="${vidAt}"]`)?.focus({ preventScroll: true });
+  });
+}
+
 // ---------- 8) اقرا قبل ما تشتري: المقارنات والأدلة (p/reads.json — tools/build-seo.mjs) ----------
 let reads = null;
 fetch("p/reads.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
@@ -398,7 +474,7 @@ function renderReads() {
   }).join("");
 }
 
-function renderExtras() { renderDealWeek(); renderMostViewed(); renderGamePicks(); renderPriceDrops(); renderBrands(); renderReads(); }
+function renderExtras() { renderDealWeek(); renderMostViewed(); renderGamePicks(); renderPriceDrops(); renderBrands(); renderReads(); renderEq(true); renderVideo(); }
 renderExtras();
 viewsReady.then(() => { renderMostViewed(); renderBrands(); });
 document.addEventListener("productschange", renderExtras);

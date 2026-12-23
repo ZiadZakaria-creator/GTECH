@@ -49,6 +49,13 @@ const GAME_PICKS = [
   { key: "gta", name: "GTA", sub: "عالم مفتوح على الـ PS5", a: "#ff9350", b: "#5a1466", items: [113, 111, 81, 95], kit: [[111], [113], [95, 81]], note: "كود اللعبة بيتفعّل على حساب بلايستيشن إماراتي أو سعودي" },
 ];
 
+// فيديوهات «شاشة العرض» في الرئيسية: id = رقم المنتج. الفيديو من غير صوت، والنسخة بالصوت على تيك توك (url)
+const PRODUCT_VIDEOS = [
+  { id: 95, title: "HyperX Cloud III S", line: "أنا و Cloud III S بعد التجربة", src: "videos/cloud3s-review.mp4", cover: "videos/cloud3s-review-cover.jpg", url: "https://www.tiktok.com/@gtech_masr/video/7707021164748557575" },
+  { id: 27, title: "Logitech G305", line: "رأيي بصراحة بعد التجربة", src: "videos/g305-review.mp4", cover: "videos/g305-review-cover.jpg", url: "https://www.tiktok.com/@gtech_masr/video/7700935018549366068" },
+  { id: 99, title: "AULA HERO 75 HE", line: "أغلى كيبورد عندنا، يستاهل؟", src: "videos/hero75he-review.mp4", cover: "videos/hero75he-review-cover.jpg", url: "https://www.tiktok.com/@gtech_masr/video/7705535904777112839" },
+];
+
 // images: مسارات صور المنتج بالترتيب (أول صورة هي اللي بتظهر في الكارت)
 // مثال: images: ["images/1-1.jpg", "images/1-2.jpg", "images/1-3.jpg"]
 // لو فاضية أو الصورة مش موجودة، بيظهر الإيموجي بدالها
