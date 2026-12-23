@@ -35,7 +35,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=134" />
+  <link rel="stylesheet" href="styles.css?v=135" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -201,12 +201,18 @@
       </div>
     </section>
 
-    <!-- تسوّق بالبراند: عدد المنتجات والمتوفر من الكتالوج نفسه — home-extras.js -->
-    <section class="section xs" id="shopBrands" hidden aria-labelledby="shopBrandsTitle">
+    <!-- معرض البراندات: اسم البراند ضخم ورا منتجاته على المسرح، والبراندات قايمة على الجنب. العدد من الكتالوج نفسه — home-extras.js -->
+    <section class="bx" id="shopBrands" hidden aria-labelledby="shopBrandsTitle">
       <div class="container">
-        <div class="xs__head"><div><h2 id="shopBrandsTitle">🏷️ تسوّق بالبراند</h2><small class="muted">اختار البراند اللي بتثق فيه وشوف المتوفر منه</small></div><a class="link-more" id="shopBrandsAll" href="#products">كل منتجات البراند</a></div>
-        <div class="sb__tabs" id="shopBrandsTabs" role="group" aria-label="البراندات"></div>
-        <div class="quick__row" id="shopBrandsRow" aria-live="polite"></div>
+        <h2 id="shopBrandsTitle">تسوّق بالبراند</h2>
+        <div class="bx__grid">
+          <div class="bx__tabs" id="shopBrandsTabs" role="group" aria-label="البراندات"></div>
+          <div class="bx__stage" id="shopBrandsStage">
+            <span class="bx__name" id="shopBrandsName" dir="ltr" aria-hidden="true"></span>
+            <a class="bx__all" id="shopBrandsAll" href="#products">كل منتجات البراند</a>
+            <div class="bx__row" id="shopBrandsRow" aria-live="polite"></div>
+          </div>
+        </div>
       </div>
     </section>
 

@@ -696,6 +696,7 @@ const I18N_EN = {
 "🔥 عروض": "🔥 Deals",
 "🧮 سيت أب كامل": "🧮 Full setup",
 "محفظتك": "Your wallet",
+"تسوّق بالبراند": "Shop by brand",
 "اختار على حسب لعبتك": "Shop by your game",
 "شوتر على الكمبيوتر": "PC shooters",
 "كورة على البلايستيشن": "Football on PlayStation",
@@ -863,6 +864,8 @@ const I18N_PATTERNS = [
 "^(.+?) منتجات$",
 "{1} products"
 ],
+["^([\\d,]+) متوفر$", "{1} in stock"],
+["^كل منتجات ([A-Za-z ]+) ←$", "All {1} products →"],
 [
 "^تفاصيل الطلب(.+?)$",
 "Order details{1}"

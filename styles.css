@@ -2377,12 +2377,6 @@ body::before {
   .na__buy .btn { margin-inline-start: 0; width: 100%; justify-content: center; }
 }
 
-.sb__tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; margin-bottom: 14px; }
-.sb__tab { flex: none; display: grid; gap: 2px; text-align: start; padding: 9px 14px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
-.sb__tab b { font-family: "Outfit", "Alexandria", sans-serif; font-weight: 900; font-size: 1rem; }
-.sb__tab small { color: var(--muted); font-size: .76rem; font-weight: 600; white-space: nowrap; }
-.sb__tab[aria-pressed="true"] { border-color: var(--primary); background: rgba(39, 104, 216,.14); }
-.sb__tab[aria-pressed="true"] b { color: var(--primary-2); }
 .xs__head .link-more { white-space: nowrap; font-size: .9rem; }
 
 .drop-pill { align-self: flex-start; display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .74rem; line-height: 1.5; font-weight: 800; background: rgba(34,197,94,.14); border: 1px solid rgba(34,197,94,.45); color: #4ade80; }
@@ -2403,7 +2397,7 @@ body::before {
 @media (max-width: 860px) { .rd__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .rd__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; } .rd__card { scroll-snap-align: start; } .rd__pics { height: 90px; } .rd__pic { width: 74px; height: 74px; } }
 .shelves { grid-template-columns: minmax(0, 1fr); }
-.na, .na__chips, .sb__tabs { min-width: 0; max-width: 100%; }
+.na, .na__chips { min-width: 0; max-width: 100%; }
 
 /* ============ لمسة بريميوم: شريط علوي هادي، شارات بألوان أعمق (تباين 4.5:1 مع الأبيض) ============ */
 .topbar { background: linear-gradient(90deg, var(--surface), var(--surface-2)); color: var(--text-2); border-bottom: 1px solid var(--border); }
@@ -2486,7 +2480,7 @@ a[data-fi]:hover::before { background: #d9a441; }
 
 /* سحب الصفوف بالماوس (common.js) */
 @media (pointer: fine) {
-  .quick__row, .sb__tabs, .na__chips, .gp__chips, .rd__grid, .quick__chips, .shelf__track, .reels, .tt-land__grid, .cat-bar__track, .needs__chips, .shelf__tabs { cursor: grab; }
+  .quick__row, .na__chips, .gp__chips, .rd__grid, .quick__chips, .shelf__track, .reels, .tt-land__grid, .cat-bar__track, .needs__chips, .shelf__tabs { cursor: grab; }
   .cat-bar__track .tab { cursor: pointer; }
   .is-dragging { cursor: grabbing; user-select: none; }
   .is-dragging a, .is-dragging button { pointer-events: none; }
@@ -2892,3 +2886,42 @@ html:not([dir="ltr"]) .gw__head b { text-align: right; }
   .gw__buy { gap: 12px; flex-direction: row-reverse; justify-content: space-between; } .gw__add { padding: 0 18px; font-size: .92rem; } .gw__sum { padding-inline-start: 8px; } .gw__sum b { font-size: 1.08rem; } .gw__rest { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .gw, .gw::after, .gw__peek, .gw__kit a > span { transition: none; } .is-on .gw__body { animation: none; } }
+
+/* ============ معرض البراندات (home-extras.js ← renderBrands) ============ */
+.bx { padding: 30px 0 12px; }
+.bx h2 { margin: 0 0 14px; font: 800 1.35rem/1.5 "Alexandria", "Cairo", system-ui, sans-serif; color: var(--text); }
+.bx__grid { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 14px; }
+.bx__tabs { order: 2; display: grid; gap: 8px; }
+.bx__tab { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; padding: 0 16px; border: 0; border-inline-start: 6px solid var(--ba); border-radius: 14px; background: var(--surface); color: var(--text); text-align: start; cursor: pointer; font: inherit; transition: background .2s, transform .2s; }
+.bx__tab b { font: 800 .98rem/1.4 "Alexandria", "Cairo", system-ui, sans-serif; } .bx__tab small { font-size: .8rem; color: var(--text-2); white-space: nowrap; }
+.bx__tab[aria-pressed="true"] { background: linear-gradient(260deg, var(--bb), var(--ba)) border-box; border-color: transparent; color: #fff; } .bx__tab[aria-pressed="true"] small { color: #fff; }
+@media (hover: hover) { .bx__tab[aria-pressed="false"]:hover { background: var(--surface-2); transform: translateX(3px); } }
+.bx__tab:focus-visible, .bx__all:focus-visible, .bxp:focus-visible { outline: 3px solid #ffc64a; outline-offset: 2px; }
+.bx__stage { position: relative; min-height: 500px; overflow: hidden; border-radius: 26px; color: #fff; container-type: inline-size; background: radial-gradient(circle at 50% 34%, var(--ba), var(--bb) 80%); }
+.bx__stage::after { content: ""; position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, rgba(4,6,14,.62)); pointer-events: none; }
+.bx__name { position: absolute; inset-inline: 0; top: 56px; text-align: center; white-space: nowrap; font: 900 min(178px, calc(118cqi / var(--len)))/1.1 "Alexandria", "Cairo", system-ui, sans-serif; letter-spacing: -.03em; color: rgba(255,255,255,.2); user-select: none; }
+.bx__all { position: absolute; z-index: 3; top: 18px; inset-inline-end: 20px; padding: 9px 18px; border-radius: 99px; background: #fff; color: #11172a; font-size: .88rem; font-weight: 700; text-decoration: none; }
+.bx__all:hover { background: #ffe2a6; }
+.bx__row { position: absolute; z-index: 2; inset: auto 18px 22px; display: flex; justify-content: center; gap: 10px; }
+.bxp { flex: 0 1 25%; min-width: 0; text-align: center; color: #fff; text-decoration: none; animation: bx-up .5s cubic-bezier(.2,.8,.25,1.05) backwards; animation-delay: calc(var(--i) * 60ms); }
+@keyframes bx-up { from { opacity: 0; transform: translateY(46px); } }
+.bxp__img { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 250px; margin-bottom: 14px; }
+.bxp:nth-child(even) .bxp__img { transform: translateY(-14px); }
+.bxp__img::before { content: ""; position: absolute; inset-inline: 12%; bottom: -12px; height: 34px; border-radius: 50%; background: rgba(0,0,0,.34); filter: blur(5px); }
+.bxp__img > img { position: relative; max-width: 100%; max-height: 236px; object-fit: contain; filter: drop-shadow(0 16px 14px rgba(0,0,0,.4)); transition: transform .28s cubic-bezier(.2,.9,.25,1.3); }
+.bxp__photo { position: relative; width: 170px; height: 170px; border-radius: 18px; overflow: hidden; background: #fff; } .bxp__photo img { width: 100%; height: 100%; object-fit: contain; }
+@media (hover: hover) { .bxp:hover .bxp__img > img { transform: translateY(-9px) scale(1.04); } }
+.bxp > b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; position: relative; padding: 0 6px; font-size: .92rem; font-weight: 700; line-height: 1.5; }
+.bxp > i { position: relative; font: 800 1.15rem/1.6 "Alexandria", "Cairo", system-ui, sans-serif; }
+@media (min-width: 901px) { .bxp:nth-child(n+5) { display: none; } }
+@media (max-width: 900px) {
+  .bx { padding: 22px 0 8px; } .bx h2 { font-size: 1.15rem; margin-bottom: 10px; }
+  .bx__grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .bx__tabs { order: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; } .bx__tabs::-webkit-scrollbar { display: none; }
+  .bx__tab { flex: none; min-height: 44px; padding: 0 13px; gap: 8px; border-inline-start-width: 5px; } .bx__tab b { font-size: .86rem; } .bx__tab small { font-size: .74rem; }
+  .bx__stage { min-height: 0; border-radius: 20px; padding: 96px 0 14px; } .bx__name { top: 52px; } .bx__all { top: 10px; inset-inline-end: 12px; padding: 8px 15px; font-size: .82rem; }
+  .bx__row { position: relative; inset: auto; justify-content: flex-start; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 0 12px; scroll-padding-inline: 12px; } .bx__row::-webkit-scrollbar { display: none; }
+  .bxp { flex: 0 0 min(44%, 190px); scroll-snap-align: start; } .bxp__img { height: 168px; } .bxp:nth-child(even) .bxp__img { transform: none; } .bxp__img > img { max-height: 152px; } .bxp__photo { width: 128px; height: 128px; }
+  .bxp > b { font-size: .82rem; } .bxp > i { font-size: 1.02rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bxp { animation: none; } .bxp__img > img, .bx__tab { transition: none; } }

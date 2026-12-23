@@ -311,6 +311,12 @@ const BRAND_ORDER = ["LOGITECH", "ATTACK SHARK", "REDRAGON", "HYPERX", "AULA", "
 const BRAND_ALIAS = { "WESTERN DIGITAL": "WD", "COUGAR-EGY": "COUGAR" };
 const brandKey = (p) => { const b = String(p.brand || "").trim().toUpperCase(); return BRAND_ALIAS[b] || b; };
 const brandLabel = (k) => (typeof brandName === "function" ? brandName(k) : k);
+// لون كل براند على المسرح: [فاتح، غامق]
+const BRAND_COLORS = {
+  LOGITECH: ["#1fa9b8", "#064650"], "ATTACK SHARK": ["#4f86e8", "#17357f"], REDRAGON: ["#ee4f4a", "#6e0f1b"], HYPERX: ["#f0683c", "#7a1f12"], AULA: ["#9272fb", "#38208f"],
+  GAMESIR: ["#cf9839", "#5f3a0a"], RAZER: ["#35b75c", "#0b4a22"], ONIKUMA: ["#ec66a5", "#801a52"], SONY: ["#6d82f5", "#1f2a82"], ANKER: ["#3aa0e0", "#0d416b"],
+};
+const BRAND_SHOWN = 8; // الكمبيوتر بيعرض 4 (CSS) والموبايل بيسحب الباقي
 let brandSel = null;
 function renderBrands() {
   const box = $("#shopBrands");
@@ -328,10 +334,19 @@ function renderBrands() {
   box.hidden = brands.length < 2;
   if (box.hidden) return;
   if (!brands.some(([k]) => k === brandSel)) brandSel = brands[0][0];
+  const colors = (k) => { const [a, b] = BRAND_COLORS[k] || ["#4f86e8", "#17357f"]; return `--ba:${a};--bb:${b}`; };
   $("#shopBrandsTabs").innerHTML = brands.map(([k, g]) =>
-    `<button type="button" class="sb__tab" data-brand="${escapeHtml(k)}" aria-pressed="${k === brandSel}"><b dir="ltr">${escapeHtml(brandLabel(k))}</b><small>${num(g.live.length)} متوفر · ${num(g.all)} منتج</small></button>`).join("");
-  const live = groups[brandSel].live.sort((a, b) => viewsOf(b) - viewsOf(a) || b.price - a.price).slice(0, 10);
-  $("#shopBrandsRow").innerHTML = live.map(productCard).join("");
+    `<button type="button" class="bx__tab" data-brand="${escapeHtml(k)}" aria-pressed="${k === brandSel}" style="${colors(k)}"><b dir="ltr">${escapeHtml(brandLabel(k))}</b><small>${num(g.live.length)} متوفر</small></button>`).join("");
+  // اللي ليه صورة مقصوصة الأول، وبعدها الأكتر مشاهدة، ومن كل نوع حاجة
+  const live = varied(groups[brandSel].live.sort((a, b) => !!cutout(b) - !!cutout(a) || viewsOf(b) - viewsOf(a) || b.price - a.price)).slice(0, BRAND_SHOWN);
+  const stage = $("#shopBrandsStage"), name = brandLabel(brandSel);
+  stage.style.cssText = `${colors(brandSel)};--len:${Math.max(6, name.length)}`;
+  $("#shopBrandsName").textContent = name;
+  $("#shopBrandsRow").innerHTML = live.map((p, i) => `
+    <a class="bxp" href="${productUrl(p.id)}" style="--i:${i}">
+      <span class="bxp__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : `<span class="bxp__photo">${productVisual(p)}</span>`}</span>
+      <b dir="rtl">${escapeHtml(p.name)}</b><i>${fmt(p.price)}</i>
+    </a>`).join("");
   $("#shopBrandsRow").scrollLeft = 0;
   const all = $("#shopBrandsAll");
   all.href = `./?q=${encodeURIComponent(brandSel.toLowerCase())}#products`;
@@ -342,6 +357,7 @@ $("#shopBrandsTabs")?.addEventListener("click", (e) => {
   if (!b || b.dataset.brand === brandSel) return;
   brandSel = b.dataset.brand;
   renderBrands();
+  $("#shopBrandsTabs [aria-pressed=\"true\"]")?.focus({ preventScroll: true }); // الأزرار بتترسم من جديد
 });
 
 // ---------- 8) اقرا قبل ما تشتري: المقارنات والأدلة (p/reads.json — tools/build-seo.mjs) ----------
