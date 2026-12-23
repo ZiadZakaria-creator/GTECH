@@ -120,13 +120,13 @@ $("#gamePicksRow")?.addEventListener("click", (e) => {
 const MA_KEY = "gtech-arena-best";
 const MA_TIERS = [[11, "👑 أسطورة الكليك"], [9, "⚡ ماكينة كليك"], [7, "🔥 إيد سريعة"], [5, "🙂 إيد كويسة"], [0, "🐢 لسه بتسخّن"]];
 const MA_MS = 5000;
-let maState = "idle", maClicks = 0, maStart = 0, maTimer = null;
+let maState = "idle", maClicks = 0, maStart = 0, maTimer = null, maUp = null;
 const oneDec = (v) => Number(v).toLocaleString(LOCALE === "ar-EG" ? "ar-EG" : "en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 
 function maSet(big, small) { $("#maBig").textContent = big; $("#maSmall").textContent = small; }
 function maTick() {
   const left = Math.max(0, MA_MS - (performance.now() - maStart));
-  maSet(num(maClicks), `كليك · فاضل ${oneDec(left / 1000)} ثانية`);
+  maSet(num(maClicks), `فاضل ${oneDec(left / 1000)} ثانية`);
   if (left <= 0) return maEnd();
   maTimer = requestAnimationFrame(maTick);
 }
@@ -142,7 +142,7 @@ function maEnd() {
   pad.classList.remove("is-on");
   pad.disabled = true;
   setTimeout(() => { pad.disabled = false; }, 900); // عشان آخر ضغطة ماتبدأش جولة جديدة بالغلط
-  maSet(`${oneDec(cps)} كليك/ثانية`, "دوس تاني عشان تعيد");
+  maSet(oneDec(cps), "كليك/ثانية · دوس وعيد");
   const mice = shopProducts().filter((p) => p.cat === "mice" && inStock(p)).sort((a, b) => viewsOf(b) - viewsOf(a) || b.price - a.price).slice(0, 3);
   const res = $("#maRes");
   res.hidden = false;
@@ -162,7 +162,8 @@ $("#maPad")?.addEventListener("pointerdown", (e) => {
     pad.classList.add("is-on");
   }
   maClicks++;
-  pad.classList.remove("hit"); void pad.offsetWidth; pad.classList.add("hit");
+  pad.classList.add("hit"); // الزرار بينزل مع كل ضغطة ويرجع
+  clearTimeout(maUp); maUp = setTimeout(() => pad.classList.remove("hit"), 70);
   if (maClicks === 1) maTimer = requestAnimationFrame(maTick);
 });
 // الكيبورد (Enter / Space) بيتحسب كليك برضه — للوصول من غير ماوس
@@ -364,20 +365,36 @@ $("#shopBrandsTabs")?.addEventListener("click", (e) => {
 let reads = null;
 fetch("p/reads.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
   .then((d) => { reads = Array.isArray(d) ? d : []; renderReads(); });
+// [فاتح، غامق]: المنتج التاني على النص الفاتح والأول على الغامق
+const READ_COLORS = [["#1fa9b8", "#064650"], ["#ee4f4a", "#6e0f1b"], ["#9272fb", "#38208f"]];
+const GUIDE_COLORS = [["#2cb37e", "#0b5a3b"], ["#e39a35", "#7a4304"], ["#ec66a5", "#801a52"]];
 function renderReads() {
   const box = $("#reads");
   if (!box || !reads || !products.length) return;
-  // المقارنات اللي منتجاتها متوفرة الأول، وبعدها الأدلة — 6 بس
-  const ok = (r) => r.type !== "cmp" || r.ids.every((id) => { const p = findProduct(id); return p && isForSale(p) && inStock(p); });
-  const list = [...reads.filter((r) => r.type === "cmp" && ok(r)).slice(0, 3), ...reads.filter((r) => r.type === "guide").slice(0, 3)];
-  box.hidden = list.length < 2;
-  $("#readsGrid").innerHTML = list.map((r) => {
-    const pics = r.type === "cmp"
-      ? `<span class="rd__pics">${r.ids.map((id) => `<span class="rd__pic">${productVisual(findProduct(id))}</span>`).join('<i>VS</i>')}</span>`
-      : `<span class="rd__pics rd__pics--icon">${CATEGORY_ICONS[r.cat] || "📘"}</span>`;
-    return `<a class="rd__card card-box" href="${escapeHtml(r.href)}">${pics}
-      <span class="rd__tag">${r.type === "cmp" ? "⚖️ مقارنة" : "📘 دليل شراء"}</span>
-      <b>${escapeHtml(r.title)}</b><small>${escapeHtml(r.desc)}</small><span class="rd__go">اقرا ←</span></a>`;
+  const live = shopProducts().filter(inStock);
+  // المقارنات اللي منتجاتها الاتنين متوفرين بس، 3 مقارنات و3 أدلة
+  const cmps = reads.filter((r) => r.type === "cmp" && r.ids.every((id) => live.some((p) => p.id === id))).slice(0, 3);
+  const guides = reads.filter((r) => r.type === "guide").slice(0, 3);
+  box.hidden = cmps.length + guides.length < 2;
+  const pic = (p) => (cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : `<span class="rd__photo">${productVisual(p)}</span>`);
+  const colors = ([a, b]) => `--ra:${a};--rb:${b}`;
+  $("#readsCmp").innerHTML = cmps.map((r, i) => {
+    const pair = r.ids.map(findProduct);
+    const names = r.title.replace(/؟.*$/, "").split(" ولا "); // "لوجيتك G305 ولا G309؟"
+    return `
+    <a class="vs" href="${escapeHtml(r.href)}" aria-label="مقارنة: ${escapeHtml(r.title)}" style="${colors(READ_COLORS[i])}">
+      <span class="vs__tag">مين يكسب؟</span><i class="vs__vs" aria-hidden="true">VS</i>
+      ${pair.map((p, k) => `<span class="vs__side"><span class="vs__img">${pic(p)}</span><b dir="auto">${escapeHtml(names[k] || p.name)}</b><small>${fmt(p.price)}</small></span>`).join("")}
+    </a>`;
+  }).join("");
+  const used = new Set(cmps.flatMap((r) => r.ids));
+  $("#readsGuides").innerHTML = guides.map((r, i) => {
+    // صورة من نفس القسم، مش مستعملة في مقارنة فوق
+    const rep = live.filter((p) => p.cat === r.cat && cutout(p) && !used.has(p.id)).sort((a, b) => b.price - a.price)[0];
+    if (rep) used.add(rep.id);
+    const [, head, rest] = r.title.match(/^(.*?؟)\s*(.*)$/) || [, r.title, ""];
+    return `
+    <a class="gd" href="${escapeHtml(r.href)}" style="${colors(GUIDE_COLORS[i])}"><span class="gd__txt"><small>دليل شراء</small><b>${escapeHtml(head)}</b>${rest ? `<em>${escapeHtml(rest)}</em>` : ""}</span>${rep ? `<span class="gd__img">${pic(rep)}</span>` : ""}</a>`;
   }).join("");
 }
 

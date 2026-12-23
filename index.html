@@ -35,7 +35,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=136" />
+  <link rel="stylesheet" href="styles.css?v=137" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -216,43 +216,38 @@
       </div>
     </section>
 
-    <!-- جرّب إيدك: تحدي الكليك من GTECH Arena جوه الرئيسية — home-extras.js -->
-    <section class="section xs marena" id="miniArena" aria-labelledby="miniArenaTitle">
-      <div class="container">
-        <div class="marena__box">
-          <div class="marena__txt">
-            <span class="marena__kick">🎯 GTECH ARENA</span>
-            <h2 id="miniArenaTitle">كام كليك تقدر تعمل في 5 ثواني؟</h2>
-            <p class="muted">جرّب دلوقتي… ولو عديت 9 كليك في الثانية تبقى ماكينة ⚡</p>
+    <!-- لعبتين جنب بعض: زرار كيبورد ضخم (تحدي الكليك) وملعب الزرار بيهرب فيه. النتيجة بتظهر تحتهم — home-extras.js -->
+    <section class="play" aria-label="العب شوية">
+      <div class="container play__grid">
+        <div class="play__tile play__tile--ma" id="miniArena">
+          <div class="play__txt">
+            <span class="play__kick" dir="ltr">GTECH ARENA</span>
+            <h2>كام كليك في 5 ثواني؟</h2>
+            <p>لو عديت 9 كليك في الثانية تبقى ماكينة</p>
           </div>
-          <button type="button" class="marena__pad" id="maPad"><b id="maBig">دوس هنا عشان تبدأ</b><small id="maSmall">عندك 5 ثواني من أول ضغطة</small></button>
-          <div class="marena__res" id="maRes" hidden></div>
+          <button type="button" class="kc" id="maPad" aria-label="دوس عشان تبدأ تحدي الكليك"><span class="kc__top"><b id="maBig">دوس</b><small id="maSmall">5 ثواني من أول ضغطة</small></span></button>
         </div>
-      </div>
-    </section>
-
-    <!-- امسكني لو تقدر: زرار شقي بيهرب من الماوس، ولما يتمسك بيكشف الهزار وأرخص المنتجات — home-extras.js -->
-    <section class="section xs catchme" id="catchMe" aria-labelledby="catchMeTitle">
-      <div class="container">
-        <div class="cm__box">
-          <div class="cm__txt">
-            <span class="cm__kick">😜 لعبة 10 ثواني</span>
-            <h2 id="catchMeTitle">امسكني لو تقدر!</h2>
-            <p class="muted" id="cmHint">الزرار ده بيهرب… حاول تدوس عليه</p>
+        <div class="play__res play__res--ma" id="maRes" hidden></div>
+        <div class="play__tile play__tile--cm" id="catchMe">
+          <div class="play__txt">
+            <span class="play__kick">لعبة 10 ثواني</span>
+            <h2>امسكني لو تقدر!</h2>
+            <p id="cmHint">الزرار ده بيهرب… حاول تدوس عليه</p>
           </div>
           <div class="cm__field" id="cmField">
             <button type="button" class="cm__btn" id="cmBtn">🎁 جوايا مفاجأة</button>
           </div>
-          <div class="cm__res" id="cmRes" hidden aria-live="polite"></div>
         </div>
+        <div class="play__res play__res--cm" id="cmRes" hidden aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- اقرا قبل ما تشتري: المقارنات والأدلة (p/reads.json) + قناة اليوتيوب — home-extras.js -->
-    <section class="section xs" id="reads" hidden aria-labelledby="readsTitle">
+    <!-- اقرا قبل ما تشتري: المقارنات مواجهات، والأدلة بوسترات تحتها (p/reads.json) + قناة اليوتيوب — home-extras.js -->
+    <section class="rd" id="reads" hidden aria-labelledby="readsTitle">
       <div class="container">
-        <div class="xs__head"><div><h2 id="readsTitle">📚 اقرا قبل ما تشتري</h2><small class="muted">مقارنات وأدلة شراء بالعربي، عشان تختار صح</small></div><a class="link-more" href="https://www.youtube.com/@gtechmasr" target="_blank" rel="noopener">▶ شروحات على يوتيوب</a></div>
-        <div class="rd__grid" id="readsGrid"></div>
+        <div class="rd__head"><h2 id="readsTitle">اقرا قبل ما تشتري</h2><a href="https://www.youtube.com/@gtechmasr" target="_blank" rel="noopener">▶ شروحات على يوتيوب</a></div>
+        <div class="rd__row" id="readsCmp"></div>
+        <div class="rd__row rd__row--g" id="readsGuides"></div>
       </div>
     </section>
 
