@@ -2866,3 +2866,26 @@ html[dir="ltr"] .gd { background: linear-gradient(100deg, var(--rb) 45%, var(--r
   .vid__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .vid__list button { flex-direction: column; gap: 5px; padding: 6px; border-radius: 13px; text-align: center; } .vid__list img { width: 100%; height: 78px; object-position: 50% 30%; border-radius: 9px; } .vid__list b { font-size: .72rem; } .vid__list small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .eq__img { transition: none; } }
+
+/* ============ آخر الصفحة: شارع القاهرة بالليل (common.js) — ليل في الوضعين الفاتح والغامق ============ */
+.footer { --text: #fff; --muted: #dcd6f2; --surface: rgba(255,255,255,.12); --border: rgba(255,255,255,.16); --primary-2: #ffd98a; overflow: hidden; padding-top: 48px; border-top: 0; color: #fff; background: linear-gradient(#1a1240, #4b2a72 62%, #8b3d72 84%, #0c0a22 84.1%); }
+.footer__grid { grid-template-columns: 1.35fr 1.75fr 1fr 1fr; gap: 34px; padding-bottom: 26px; }
+.footer h4 { margin-bottom: 10px; font: 800 1.1rem/1.6 "Alexandria", "Cairo", system-ui, sans-serif; color: #fff; }
+.footer ul a { padding: 6px 0; } .footer__cats { grid-template-columns: 1fr 1fr; column-gap: 18px !important; align-content: start; }
+.footer [data-fi]::before { color: #ffd98a; } .footer .logo .logo__sub { color: #ffc64a; } .footer .logo .logo__text { color: #fff; }
+.footer__about p { margin: 12px 0 16px; }
+.footer__wa { display: inline-grid; place-items: center; min-height: 46px; margin-bottom: 16px; padding: 0 24px; border-radius: 99px; background: #fff; color: #1a1240; font: 800 1rem/1 "Alexandria", "Cairo", system-ui, sans-serif; text-decoration: none; } .footer__wa:hover { background: #ffe2a6; }
+.footer .socials a { background: rgba(255,255,255,.14); border-color: transparent; color: #fff; } .footer .socials a:hover { background: #fff; color: #1a1240; } .footer .contact-list a:hover { color: #ffd98a; }
+.footer a:focus-visible { outline: 3px solid #ffc64a; outline-offset: 3px; border-radius: 8px; }
+.footer__scene { position: relative; height: 312px; margin-top: -8px; overflow: hidden; } .footer__scene svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke-width: initial; } .footer__scene svg :not([stroke]) { stroke: none; }
+.footer__scene g[stroke] > path { stroke: inherit; stroke-width: inherit; }
+.footer__bike { transform: translate(480px, 240px); animation: bike 26s linear infinite; } @keyframes bike { from { transform: translate(-140px, 240px); } to { transform: translate(1420px, 240px); } }
+.footer__scene .blink { animation: blink 5s ease-in-out infinite; } .footer__scene .blink:nth-child(3n) { animation-delay: -2.2s; } @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.footer__bottom { width: 100%; max-width: none; padding: 16px max(20px, calc((100% - var(--container, 1240px)) / 2)) 0; border-top: 0; background: #0c0a22; } .footer__bottom .owner { padding-bottom: 28px; }
+@media (max-width: 980px) { .footer__grid { grid-template-columns: 1fr 1fr; gap: 26px 24px; } .footer__scene { height: 260px; } }
+@media (max-width: 600px) {
+  .footer { padding-top: 34px; } .footer__grid { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .footer__about, .footer__grid > div:nth-child(2) { grid-column: 1 / -1; } .footer__about p { max-width: none; } .footer__cats { column-gap: 14px !important; } .footer ul a, .footer .contact-list li { font-size: .9rem; }
+  .footer__scene { height: 218px; } .footer__scene svg { width: 925px; inset: 0 auto 0 -156px; }
+  .footer__bottom { justify-content: center; text-align: center; } .payments { justify-content: center; } .footer__bottom .owner { padding: 0 20px 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .footer__bike, .footer__scene .blink { animation: none; } }

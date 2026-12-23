@@ -1329,3 +1329,37 @@ function addKit(ids, name = "العدّة نزلت") {
   toast(fresh.length ? `✅ ${name} في السلة (${num(ok.length)} قطع)` : "القطع دي موجودة في سلتك بالفعل");
   openCart(true);
 }
+
+// ============ آخر الصفحة: شارع القاهرة بالليل (رسمة واحدة لكل الصفحات) ============
+{
+  // شبابيك منوّرة: التوزيع ثابت (مش عشوائي) عشان الرسمة ماتتغيرش كل مرة
+  const windows = (x, y, w, h, s) => {
+    let o = "";
+    for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) {
+      if (!((i * 7 + j * 5 + s) % 3)) continue;
+      const k = (i * 3 + j * 7 + s) % 11;
+      o += `<rect x="${x + i * 22}" y="${y + j * 26}" width="11" height="14" opacity="${(0.4 + (k % 5) * 0.13).toFixed(2)}"${k === 4 ? ' class="blink"' : ""}/>`;
+    }
+    return o;
+  };
+  const stars = [[40, 30], [120, 14], [300, 40], [395, 12], [455, 52], [560, 26], [640, 60], [705, 18], [815, 44], [900, 20], [1060, 34], [1150, 12], [1180, 58], [1275, 30], [1370, 16]]
+    .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.4 + (i % 3) * 0.5}"${i % 4 === 1 ? ' class="blink"' : ""}/>`).join("");
+  document.querySelector(".footer .footer__grid")?.insertAdjacentHTML("afterend", `
+    <div class="footer__scene" aria-hidden="true"><svg viewBox="0 0 1400 330" preserveAspectRatio="xMidYMax slice">
+      <g fill="#fff" opacity=".8">${stars}</g>
+      <circle cx="210" cy="62" r="34" fill="#ffe9b0"/><circle cx="198" cy="54" r="6" fill="#f0d489"/><circle cx="220" cy="72" r="9" fill="#f0d489"/>
+      <path d="M850 280l132-142 132 142z" fill="#4d3b7d"/><path d="M982 138l132 142h-70z" fill="#3b2e66"/><path d="M1040 280l80-86 80 86z" fill="#45356f"/><path d="M1120 194l80 86h-44z" fill="#35295e"/>
+      <g fill="#2a2257"><path d="M100 150h70v140h-70zM560 128h84v160h-84zM1140 160h80v130h-80z"/><path d="M806 280V112l-7-16h26l-7 16v168z"/><path d="M792 96h40l-6-16h-28zM810 80l2-46 2 46z"/></g>
+      <g fill="#171338"><path d="M0 120h120v210H0zM140 70h112v260H140zM470 90h130v240H470zM622 140h110v190H622zM1200 100h112v230h-112zM1320 60h80v270h-80zM170 70V46h30v24zM500 90V72h50v18z"/><path d="M742 330V182q28-44 56 0v148zM768 150l2-28 2 28zM720 330V152l-3-12h16l-3 12v178z"/></g>
+      <path d="M719 140l6-22 6 22z" fill="#171338"/><path d="M1376 60V32" stroke="#171338" stroke-width="4"/><circle class="blink" cx="1376" cy="30" r="4" fill="#ff5a6e"/>
+      <g fill="#ffd98a">${windows(16, 140, 4, 5, 1)}${windows(158, 94, 4, 7, 2)}${windows(488, 112, 5, 6, 0)}${windows(638, 160, 4, 4, 1)}${windows(1216, 122, 4, 6, 2)}${windows(1334, 82, 3, 7, 0)}</g>
+      <ellipse cx="362" cy="284" rx="150" ry="22" fill="#ffd98a" opacity=".22"/>
+      <rect x="262" y="146" width="200" height="136" rx="8" fill="#2563eb"/><rect x="276" y="194" width="118" height="88" fill="#ffe9b8"/><rect x="404" y="194" width="44" height="88" fill="#ffd27a"/><circle cx="440" cy="240" r="3" fill="#8a5a00"/>
+      <path d="M288 262h94M288 230h94" stroke="#c99a4e" stroke-width="4"/><path d="M296 230v-12h20v12zM326 230v-8h30v8zM364 230v-16h10v16zM298 262v-14h10v14zM318 262v-8h34v8zM362 262v-16h14v16z" fill="#33406e"/>
+      <path d="M262 170h200l12 25H250z" fill="#ff5a6e"/><path d="M290 170h26l-3 25h-30zM342 170h26v25h-26zM394 170h26l7 25h-30z" fill="#fff"/>
+      <text x="362" y="164" text-anchor="middle" font-family="Alexandria, Outfit, sans-serif" font-weight="900" font-size="15" fill="#fff">GTECH MASR</text>
+      <rect y="282" width="1400" height="48" fill="#0c0a22"/><path d="M0 308h1400" stroke="#ffc64a" stroke-width="4" stroke-dasharray="46 34" opacity=".7"/>
+      <g stroke="#0c0a22" stroke-width="5" fill="none"><path d="M520 284V206q0-16 18-16h8M1010 284V206q0-16 18-16h8"/></g><g fill="#ffe9b0"><path d="M536 188h24l-4 8h-16zM1026 188h24l-4 8h-16z"/><path d="M540 196h16l26 88h-68zM1030 196h16l26 88h-68z" opacity=".13"/></g>
+      <g class="footer__bike"><path d="M100 40l120-14v44z" fill="#ffe9b0" opacity=".2"/><circle cx="18" cy="52" r="15" fill="#e9ecf6"/><circle cx="18" cy="52" r="6" fill="#0c0a22"/><circle cx="92" cy="52" r="15" fill="#e9ecf6"/><circle cx="92" cy="52" r="6" fill="#0c0a22"/><path d="M16 46h48l16-30h12M90 50L80 16" stroke="#ff9a3d" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2" y="-6" width="44" height="38" rx="5" fill="#ff5a6e"/><text x="20" y="20" text-anchor="middle" font-family="Outfit, Alexandria, sans-serif" font-weight="900" font-size="22" fill="#fff">G</text><path d="M58 2v26h14M60 8l22 10" stroke="#5f9bff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="60" cy="-14" r="12" fill="#ffc64a"/><path d="M62-18h11v8H62z" fill="#171338"/></g>
+    </svg></div>`);
+}
