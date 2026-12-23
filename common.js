@@ -71,31 +71,35 @@ function tickDealTimers() {
 if (typeof PRODUCT_DEALS !== "undefined" && Object.keys(PRODUCT_DEALS).length) setInterval(tickDealTimers, 500);
 
 // ============ كارت المنتج ============
-// كارت بسيط: صورة كبيرة + الاسم في سطرين بالكتير + السعر + زرار واحد
+// كارت بالعرض: صورة على لون القسم + أهم مواصفتين + السعر + زرار السلة. بيظهر في الموقع كله
+// مواصفتين قصيرين ينفعوا شارة: الكلام اللي قبل «–» أو «(» أو «،». اللي قبل النقطتين بيتاخد بس لو رقم ("3 أوضاع: ...")
+const cardSpec = (h) => {
+  const s = String(h).split(/\s[–-]\s|[،(]/)[0].trim();
+  return s.includes(":") ? (/^\d/.test(s) ? s.split(":")[0].trim() : "") : s;
+};
+const cardSpecs = (p) => [...new Set((p.highlights || []).map(cardSpec).filter((h) => h.length > 3 && h.length <= 24))].slice(0, 2);
 function productCard(p, i = 0) {
   const url = productUrl(p.id);
-  const tag = inStock(p) ? productTag(p) : "نفد";
+  const live = inStock(p);
+  const tag = live ? productTag(p) : "نفد";
+  const cut = cutout(p);
+  const specs = cardSpecs(p);
   return `
-    <article class="product ${inStock(p) ? "" : "product--soldout"}" style="animation-delay:${i * 50}ms;--cc:${CATEGORY_COLORS[p.cat] || "#0a84ff"}">
-      <a href="${url}" class="product__media ${p.images?.[1] ? "has-alt" : ""}" style="--tint:${p.tint}" aria-label="${escapeHtml(p.name)}">
-        ${tag ? `<span dir="auto" class="product__tag ${tag === "جديد" ? "product__tag--new" : tag === "نفد" ? "product__tag--out" : ""}">${escapeHtml(tag)}</span>` : ""}
-        ${productVisual(p)}
-        ${p.images?.[1] ? productVisual(p, p.images[1], 'class="product__alt" aria-hidden="true"') : ""}
+    <article class="pc ${live ? "" : "pc--out"}" style="${posterColors(p)}">
+      <a href="${url}" class="pc__media ${cut ? "" : "pc__media--photo"}" aria-label="${escapeHtml(p.name)}" tabindex="-1">
+        ${cut ? `<img src="${cut}" alt="${escapeHtml(p.name)}" loading="lazy">` : productVisual(p)}
+        ${tag ? `<span dir="auto" class="pc__tag ${tag === "جديد" ? "pc__tag--new" : live ? "" : "pc__tag--out"}">${escapeHtml(tag)}</span>` : ""}
       </a>
-      <button class="product__wish ${wishlist.includes(p.id) ? "active" : ""}" data-wish="${p.id}" aria-label="أضف للمفضلة" aria-pressed="${wishlist.includes(p.id)}">${heartIcon}</button>
-      <div class="product__body">
-        <h3 class="product__name"><a href="${url}" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</a></h3>
+      <button class="pc__wish ${wishlist.includes(p.id) ? "active" : ""}" data-wish="${p.id}" aria-label="أضف للمفضلة" aria-pressed="${wishlist.includes(p.id)}">${heartIcon}</button>
+      <div class="pc__body">
+        <h3 class="pc__name"><a href="${url}" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</a></h3>
+        ${specs.length ? `<p class="pc__specs">${specs.map((s) => `<span dir="auto">${escapeHtml(s)}</span>`).join("")}</p>` : ""}
         ${typeof ratingHtml === "function" ? ratingHtml(p.id) : ""}
-        ${inStock(p) ? dealTimer(p) : ""}
-        <div class="product__foot">
-          <div class="product__price">
-            ${p.old ? `<del>${fmt(p.old)}</del>` : ""}
-            <b>${fmt(p.price)}</b>
-          </div>
-          ${inStock(p)
-            ? `<button class="add-btn" data-add="${p.id}" aria-label="أضف للسلة">${cartPlusIcon}<span class="add-btn__txt">أضف</span></button>`
-            : `<a class="notify-btn" href="${url}#notify" aria-label="نفد — نبّهني لما يرجع ${escapeHtml(p.name)}">${bellIcon}<span>نبّهني</span></a>`}
-        </div>
+        ${live ? dealTimer(p) : ""}
+        <div class="pc__price"><b>${fmt(p.price)}</b>${p.old ? `<del>${fmt(p.old)}</del>` : ""}</div>
+        ${live
+          ? `<button class="add-btn pc__add" data-add="${p.id}">${cartPlusIcon}<span>أضف للسلة</span></button>`
+          : `<a class="notify-btn pc__add" href="${url}#notify" aria-label="نفد — نبّهني لما يرجع ${escapeHtml(p.name)}">${bellIcon}<span>نبّهني</span></a>`}
       </div>
     </article>`;
 }

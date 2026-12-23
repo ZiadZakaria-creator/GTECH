@@ -349,3 +349,23 @@ refreshCatalog();
 // (زي صفحات جوجل في build-seo.mjs) — املاها من اللوحة
 const warrantyText = (p) => String(p.warranty || "").trim();
 const hasWarranty = (p) => !!warrantyText(p) && !/^(لا|بدون|مفيش|no|none|0)/i.test(warrantyText(p));
+
+// ============ ألوان الأقسام والصور المقصوصة (كارت المنتج، بوسترات الأقسام، المحفظة...) — الصور في float-images.js ============
+const floatsFor = (p) => typeof FLOAT_IMAGES !== "undefined" && p.images?.[0] === `fs:${FLOAT_IMAGES[p.id]}`;
+// بوسترات الأقسام الصغيرة تحت البانر: [لون فاتح، لون غامق ورا الكلام، اسم قصير، بالإنجليزي] — نفس ألوان البانر (HERO_POSTERS)
+const CATEGORY_POSTERS = {
+  mice: ["#2cc98a", "#0b7a4f"], keyboards: ["#5f9bff", "#1f4fc4"], audio: ["#a284ff", "#5b35d6", "سماعات", "Headsets"], storage: ["#ffc64a", "#9c6200", "هاردات", "Storage"],
+  earphones: ["#ff7ab8", "#b02673", "إيربودز", "Earbuds"], controllers: ["#ff9a3d", "#b9480c", "دراعات", "Controllers"], speakers: ["#25c9b8", "#0b6f67", "سبيكرات", "Speakers"],
+  bundles: ["#ff8a65", "#bd370f", "باندل", "Bundles"], accessories: ["#b5d64a", "#58740b", "إكسسوارات", "Accessories"], pcparts: ["#a9b5cb", "#47536c", "قطع كمبيوتر", "PC parts"],
+  consoles: ["#8f97ff", "#3a3fc0", "أجهزة ألعاب", "Consoles"], games: ["#e07bff", "#8b1fb0"], monitors: ["#5cc8ee", "#0f6a92"], gpus: ["#ff7d8c", "#b3263a"],
+};
+// منتجات ليها صورة مقصوصة في images/hero، وغيرها بياخد images/float لو موجودة
+const POSTER_PHOTOS = new Set([113, 118]); // صور مربعة كاملة (مش مقصوصة) فبتتعرض أصغر جوه البوستر
+const POSTER_CUTS = new Set([51, 68, 82, 29, 75, 109, 111, 113, 118, 121, 125]);
+const cutout = (p) => {
+  if (POSTER_CUTS.has(p.id)) return `images/hero/${p.id}.webp`;
+  if (floatsFor(p)) return `images/float/${p.id}.webp`;
+  // images/cut: صورة مقصوصة من أول صورة للمنتج. لو الصورة اتغيرت من الأدمن بنرجع للصورة العادية لوحدنا
+  return typeof CUT_IMAGES !== "undefined" && CUT_IMAGES[p.id] && CUT_IMAGES[p.id] === p.images?.[0] ? `images/cut/${p.id}.webp` : "";
+};
+const posterColors = (p) => { const [a, b] = CATEGORY_POSTERS[p.cat] || ["#4f86e8", "#1d4fae"]; return `--pa:${a};--pb:${b}`; };

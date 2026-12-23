@@ -138,7 +138,6 @@ const SHELVES = [
 const shelfMode = () => !showAll && filter === "all" && !query.trim() && !activeFilterCount() && !filters.sort;
 
 // الصفحة الرئيسية: قسمين شبكة (وصل جديد، وعليها خصم) وبينهم أزرار "تسوّق حسب احتياجك" — من غير شرايط بتتسحب
-const floatsFor = (p) => typeof FLOAT_IMAGES !== "undefined" && p.images?.[0] === `fs:${FLOAT_IMAGES[p.id]}`;
 const GRID_MAX = 8;
 function gridShelf(key, title, sub, list, count = false) {
   if (list.length < 2) return "";
@@ -151,42 +150,71 @@ function gridShelf(key, title, sub, list, count = false) {
       <div class="products hs__grid">${list.slice(0, GRID_MAX).map(productCard).join("")}</div>
     </section>`;
 }
-// وصل جديد: منتج كبير مميز + 4 جنبه، وفلتر بالقسم (زي المحلات الكبيرة) — الأحدث = رقم المنتج الأكبر
-let newCat = "all";
-const NEW_MAX = 12;
+// وصل جديد: منصة دوّارة — الأحدث في النص والباقي حواليه (الأحدث = رقم المنتج الأكبر)
+const NEW_MAX = 9;
+let newAt = 0;
 function newShelf(fresh) {
   const top = fresh.slice(0, NEW_MAX);
   if (top.length < 3) return "";
-  const cats = [...new Set(top.map((p) => p.cat))].filter((c) => top.filter((p) => p.cat === c).length >= 1);
-  if (newCat !== "all" && !cats.includes(newCat)) newCat = "all";
+  newAt = Math.min(newAt, top.length - 1);
   return `
-    <section class="hs na" aria-labelledby="hs-new">
+    <section class="hs nw" aria-labelledby="hs-new" aria-roledescription="carousel">
       <div class="hs__head">
-        <div><h3 id="hs-new">🆕 وصل جديد</h3><small class="muted">آخر المنتجات اللي نزلت عندنا</small></div>
+        <div><h3 id="hs-new">وصل جديد</h3><small class="muted">آخر المنتجات اللي نزلت عندنا</small></div>
         <button type="button" class="hs__all" data-shelf-all="new">عرض الكل<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
       </div>
-      <div class="na__chips" role="group" aria-label="فلتر وصل جديد">${[["all", "الكل"], ...cats.map((c) => [c, categoryLabel(c)])].map(([c, l]) =>
-        `<button type="button" class="chip ${c === newCat ? "active" : ""}" data-new-cat="${c}" aria-pressed="${c === newCat}">${c === "all" ? "✨" : CATEGORY_ICONS[c] || ""} ${escapeHtml(l)}</button>`).join("")}</div>
-      <div class="na__wrap" id="naWrap">${newBody(top)}</div>
+      <div class="nw__stage" id="nwStage">${top.map((p, i) => `
+        <article class="nw__card" data-nw="${i}" style="${posterColors(p)}">
+          <a class="nw__link" href="${productUrl(p.id)}"><span class="nw__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy" draggable="false">` : `<span class="nw__photo">${productVisual(p)}</span>`}</span><b dir="rtl">${escapeHtml(p.name)}</b></a>
+          <span class="nw__buy"><em>${fmt(p.price)}</em><button type="button" class="nw__add" data-add="${p.id}">أضف للسلة</button></span>
+        </article>`).join("")}
+      </div>
+      <div class="nw__nav"><button type="button" data-nw-go="-1" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span id="nwDots" aria-hidden="true">${top.map(() => "<i></i>").join("")}</span><button type="button" data-nw-go="1" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
     </section>`;
 }
-function newBody(top) {
-  const list = (newCat === "all" ? top : top.filter((p) => p.cat === newCat)).slice(0, 5);
-  const [f, ...rest] = list;
-  if (!f) return "";
-  const hl = (f.highlights || []).slice(0, 2);
-  return `
-    <article class="na__feat" style="--cc:${CATEGORY_COLORS[f.cat] || "#0a84ff"}">
-      <a class="na__img" href="${productUrl(f.id)}">${productVisual(f)}</a>
-      <div class="na__info">
-        <span class="na__badge">وصل جديد</span>
-        <a class="na__name" href="${productUrl(f.id)}">${escapeHtml(f.name)}</a>
-        ${hl.length ? `<ul class="na__hl">${hl.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>` : ""}
-        <div class="na__buy"><b>${fmt(f.price)}</b>${f.old ? `<s>${fmt(f.old)}</s>` : ""}
-          <button type="button" class="btn btn--primary btn--sm" data-add="${f.id}">🛒 أضف للسلة</button></div>
-      </div>
-    </article>
-    <div class="products na__grid">${rest.map(productCard).join("")}</div>`;
+function placeNew() {
+  const cards = [...document.querySelectorAll("#nwStage [data-nw]")];
+  const n = cards.length;
+  cards.forEach((c, i) => {
+    let d = (i - newAt + n) % n;          // بيلف: بعد آخر منتج يرجع الأول
+    if (d > n / 2) d -= n;
+    const on = d === 0;
+    c.style.setProperty("--d", d);
+    c.style.setProperty("--ad", Math.abs(d));
+    c.classList.toggle("is-on", on);
+    c.classList.toggle("is-far", Math.abs(d) > 2);
+    c.toggleAttribute("inert", Math.abs(d) > 2);
+    c.querySelector("a").tabIndex = on ? 0 : -1;
+    c.querySelector("button").tabIndex = on ? 0 : -1;
+  });
+  document.querySelectorAll("#nwDots i").forEach((x, i) => x.classList.toggle("on", i === newAt));
+}
+function goNew(step) {
+  const n = document.querySelectorAll("#nwStage [data-nw]").length;
+  if (!n) return;
+  newAt = (newAt + step + n) % n;
+  placeNew();
+}
+{ // سحب بالصباع أو بالماوس
+  let x0 = null, moved = false;
+  const box = $("#shelves");
+  box.addEventListener("pointerdown", (e) => { moved = false; x0 = e.target.closest("#nwStage") ? e.clientX : null; });
+  addEventListener("pointerup", (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) < 36) return;
+    moved = true;
+    goNew((dx > 0 ? 1 : -1) * (document.documentElement.dir === "ltr" ? -1 : 1));
+  });
+  // الكارت اللي على الجنب: أول ضغطة تجيبه في النص بدل ما تفتح صفحته
+  box.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-nw]");
+    if (!card) return;
+    if (moved) { e.preventDefault(); e.stopPropagation(); return; }
+    if (card.classList.contains("is-on")) return;
+    e.preventDefault(); e.stopPropagation();
+    goNew(Number(card.style.getPropertyValue("--d")));
+  }, true);
 }
 
 // «تسوّق حسب احتياجك»: مخفي بطلب زياد (ديسمبر 2026) لحد ما يقول يرجع — خليها true عشان يظهر تاني
@@ -213,13 +241,8 @@ document.addEventListener("catalogloaded", () => {
 });
 
 $("#shelves").addEventListener("click", (e) => {
-  const nc = e.target.closest("[data-new-cat]");
-  if (nc) {
-    newCat = nc.dataset.newCat;
-    $$("#shelves [data-new-cat]").forEach((b) => { const on = b.dataset.newCat === newCat; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on); });
-    $("#naWrap").innerHTML = newBody(shopProducts().filter((p) => inStock(p) && p.brand !== "GTECH").sort((a, b) => b.id - a.id).slice(0, NEW_MAX));
-    return;
-  }
+  const go = e.target.closest("[data-nw-go]");
+  if (go) return goNew(Number(go.dataset.nwGo));
   const allBtn = e.target.closest("[data-shelf-all]");
   if (!allBtn) return;
   const key = allBtn.dataset.shelfAll;
@@ -244,7 +267,7 @@ function renderProducts() {
   $("#products").classList.toggle("is-shelves", shelves);
   $("#showAllWrap").hidden = !shelves;
   grid.hidden = shelves;
-  if (shelves) renderShelves();
+  if (shelves) { renderShelves(); placeNew(); }
   grid.innerHTML = shelves ? "" : list.map(productCard).join("");
   $("#emptyState").hidden = shelves || list.length > 0;
   // قسم لسه مفيهوش منتجات خالص (مش فلتر أو بحث)
@@ -312,22 +335,6 @@ $("#tabs").addEventListener("click", (e) => {
 const categoryIconHtml = (k) => CATEGORY_SVG[k]
   ? `<span class="category__icon"><svg viewBox="0 0 24 24" aria-hidden="true">${CATEGORY_SVG[k][1]}</svg></span>`
   : `<span class="category__icon">${CATEGORY_ICONS[k] || "📦"}</span>`;
-// بوسترات الأقسام الصغيرة تحت البانر: [لون فاتح، لون غامق ورا الكلام، اسم قصير، بالإنجليزي] — نفس ألوان البانر (HERO_POSTERS)
-const CATEGORY_POSTERS = {
-  mice: ["#2cc98a", "#0b7a4f"], keyboards: ["#5f9bff", "#1f4fc4"], audio: ["#a284ff", "#5b35d6", "سماعات", "Headsets"], storage: ["#ffc64a", "#9c6200", "هاردات", "Storage"],
-  earphones: ["#ff7ab8", "#b02673", "إيربودز", "Earbuds"], controllers: ["#ff9a3d", "#b9480c", "دراعات", "Controllers"], speakers: ["#25c9b8", "#0b6f67", "سبيكرات", "Speakers"],
-  bundles: ["#ff8a65", "#bd370f", "باندل", "Bundles"], accessories: ["#b5d64a", "#58740b", "إكسسوارات", "Accessories"], pcparts: ["#a9b5cb", "#47536c", "قطع كمبيوتر", "PC parts"],
-  consoles: ["#8f97ff", "#3a3fc0", "أجهزة ألعاب", "Consoles"], games: ["#e07bff", "#8b1fb0"], monitors: ["#5cc8ee", "#0f6a92"], gpus: ["#ff7d8c", "#b3263a"],
-};
-// منتجات ليها صورة مقصوصة في images/hero، وغيرها بياخد images/float لو موجودة
-const POSTER_PHOTOS = new Set([113, 118]); // صور مربعة كاملة (مش مقصوصة) فبتتعرض أصغر جوه البوستر
-const POSTER_CUTS = new Set([51, 68, 82, 29, 75, 109, 111, 113, 118, 121, 125]);
-const cutout = (p) => {
-  if (POSTER_CUTS.has(p.id)) return `images/hero/${p.id}.webp`;
-  if (floatsFor(p)) return `images/float/${p.id}.webp`;
-  // images/cut: صورة مقصوصة من أول صورة للمنتج. لو الصورة اتغيرت من الأدمن بنرجع للصورة العادية لوحدنا
-  return CUT_IMAGES[p.id] && CUT_IMAGES[p.id] === p.images?.[0] ? `images/cut/${p.id}.webp` : "";
-};
 function renderCategories() {
   const counts = {};
   shopProducts().forEach((p) => { counts[p.cat] = (counts[p.cat] || 0) + 1; });

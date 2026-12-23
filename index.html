@@ -35,7 +35,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=137" />
+  <link rel="stylesheet" href="styles.css?v=138" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -184,14 +184,12 @@
     <section class="section xs" id="dealWeek" hidden aria-labelledby="dealWeekTitle"></section>
 
     <!-- نزل سعره: من سجل أسعار حقيقي (p/prices.json بيتبني مع كل نشر)، ومستخبي لو مفيش نزول — home-extras.js -->
-    <div class="duo">
-      <section class="section xs" id="priceDrops" hidden aria-labelledby="priceDropsTitle">
-        <div class="container">
-          <div class="xs__head"><div><h2 id="priceDropsTitle">📉 نزل سعره</h2><small class="muted">تخفيضات حقيقية في آخر 30 يوم، بالسعر اللي كان عليه وتاريخ النزول</small></div></div>
-          <div class="quick__row" id="priceDropsRow"></div>
-        </div>
-      </section>
-    </div>
+    <section class="section xs" id="priceDrops" hidden aria-labelledby="priceDropsTitle">
+      <div class="container">
+        <div class="xs__head"><div><h2 id="priceDropsTitle">📉 نزل سعره</h2><small class="muted">تخفيضات حقيقية في آخر 30 يوم، بالسعر اللي كان عليه وتاريخ النزول</small></div></div>
+        <div class="quick__row" id="priceDropsRow"></div>
+      </div>
+    </section>
 
     <!-- عوالم الألعاب: كل لعبة لوحة مرسومة بتتفرد لما تختارها (GAME_PICKS في data.js) — home-extras.js -->
     <section class="gws" id="gamePicks" hidden aria-labelledby="gamePicksTitle">

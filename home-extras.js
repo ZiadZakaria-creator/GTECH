@@ -302,8 +302,8 @@ function renderPriceDrops() {
   const list = shopProducts().filter(inStock).map((p) => ({ p, d: priceDrop(p) })).filter((x) => x.d)
     .sort((a, b) => (b.d.was - b.d.now) / b.d.was - (a.d.was - a.d.now) / a.d.was).slice(0, 10);
   box.hidden = !list.length; // بيظهر حتى بمنتج واحد (طلب زياد)
-  $("#priceDropsRow").innerHTML = list.map(({ p, d }) => productCard(p).replace('<div class="product__body">',
-    `<div class="product__body"><span class="drop-pill">⬇ كان ${fmt(d.was)} · ${dropWhen(d.days)}</span>`)).join("");
+  $("#priceDropsRow").innerHTML = list.map(({ p, d }) => productCard(p).replace('<div class="pc__price">',
+    `<span class="drop-pill">⬇ كان ${fmt(d.was)} · ${dropWhen(d.days)}</span><div class="pc__price">`)).join("");
 }
 
 // ---------- 7) تسوّق بالبراند: الأرقام من الكتالوج نفسه (عدد المنتجات والمتوفر) ----------
