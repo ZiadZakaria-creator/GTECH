@@ -699,6 +699,7 @@ const I18N_EN = {
 "مفيش منتجات متوفرة في الميزانية دي دلوقتي": "No products in stock for this budget right now",
 "إنت بتدوّر على إيه؟": "What are you looking for?",
 "أو تسوّق حسب القسم": "Or shop by category",
+"تسوّق حسب القسم": "Shop by category",
 "لاعب بلايستيشن": "PlayStation gamer",
 "دراعات وسماعات للـ PS": "Controllers and headsets for PS",
 "جيمنج على الكمبيوتر": "PC gaming",

@@ -312,6 +312,17 @@ $("#tabs").addEventListener("click", (e) => {
 const categoryIconHtml = (k) => CATEGORY_SVG[k]
   ? `<span class="category__icon"><svg viewBox="0 0 24 24" aria-hidden="true">${CATEGORY_SVG[k][1]}</svg></span>`
   : `<span class="category__icon">${CATEGORY_ICONS[k] || "📦"}</span>`;
+// بوسترات الأقسام الصغيرة تحت البانر: [لون فاتح، لون غامق ورا الكلام، اسم قصير، بالإنجليزي] — نفس ألوان البانر (HERO_POSTERS)
+const CATEGORY_POSTERS = {
+  mice: ["#2cc98a", "#0b7a4f"], keyboards: ["#5f9bff", "#1f4fc4"], audio: ["#a284ff", "#5b35d6", "سماعات", "Headsets"], storage: ["#ffc64a", "#9c6200", "هاردات", "Storage"],
+  earphones: ["#ff7ab8", "#b02673", "إيربودز", "Earbuds"], controllers: ["#ff9a3d", "#b9480c", "دراعات", "Controllers"], speakers: ["#25c9b8", "#0b6f67", "سبيكرات", "Speakers"],
+  bundles: ["#ff8a65", "#bd370f", "باندل", "Bundles"], accessories: ["#b5d64a", "#58740b", "إكسسوارات", "Accessories"], pcparts: ["#a9b5cb", "#47536c", "قطع كمبيوتر", "PC parts"],
+  consoles: ["#8f97ff", "#3a3fc0", "أجهزة ألعاب", "Consoles"], games: ["#e07bff", "#8b1fb0"], monitors: ["#5cc8ee", "#0f6a92"], gpus: ["#ff7d8c", "#b3263a"],
+};
+// منتجات ليها صورة مقصوصة في images/hero، وغيرها بياخد images/float لو موجودة
+const POSTER_PHOTOS = new Set([113, 118]); // صور مربعة كاملة (مش مقصوصة) فبتتعرض أصغر جوه البوستر
+const POSTER_CUTS = new Set([51, 68, 82, 29, 75, 109, 111, 113, 118, 121, 125]);
+const cutout = (p) => (POSTER_CUTS.has(p.id) ? `images/hero/${p.id}.webp` : floatsFor(p) ? `images/float/${p.id}.webp` : "");
 function renderCategories() {
   const counts = {};
   shopProducts().forEach((p) => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
@@ -321,16 +332,16 @@ function renderCategories() {
   $("#categoryCards").innerHTML = tiles.map(([k, label]) => {
     const list = shopProducts().filter((p) => p.cat === k);
     const live = list.filter(inStock);
-    const from = Math.min(...(live.length ? live : list).map((p) => p.price));
-    // أشيك منتج في القسم، ويفضّل اللي ليه صورة عايمة (من غير خلفية — tools/float.py)
-    const rep = [...(live.length ? live : list)].filter((p) => p.images?.length)
-      .sort((a, b) => floatsFor(b) - floatsFor(a) || b.price - a.price)[0];
+    const pool = live.length ? live : list;
+    const from = Math.min(...pool.map((p) => p.price));
+    // أشيك منتج في القسم، ويفضّل اللي ليه صورة مقصوصة عشان تطلع بره البوستر
+    const rep = [...pool].filter((p) => p.images?.length).sort((x, y) => !!cutout(y) - !!cutout(x) || y.price - x.price)[0];
+    const [ca, cb, short, shortEn] = CATEGORY_POSTERS[k] || ["#4f86e8", "#1d4fae"];
+    const en = typeof IS_EN !== "undefined" && IS_EN;
     return `
-    <a class="category cat-tile" data-filter="${k}" href="c/${k}.html#products" style="--cc:${CATEGORY_SVG[k]?.[0] || "#0a84ff"}">
-      <span class="cat-tile__img">${rep && floatsFor(rep)
-        ? `<img src="images/float/${rep.id}.webp" alt="" loading="lazy">`
-        : rep ? productVisual(rep) : categoryIconHtml(k)}</span>
-      <span class="cat-tile__txt"><b>${label}</b><small>من ${fmt(from)}</small></span>
+    <a class="cpost" data-jump="${k}" href="c/${k}.html#products" style="--pa:${ca};--pb:${cb}">
+      <span class="cpost__img${rep && POSTER_PHOTOS.has(rep.id) ? " cpost__img--photo" : ""}">${rep && cutout(rep) ? `<img src="${cutout(rep)}" alt="" loading="lazy">` : rep ? `<span class="cpost__photo">${productVisual(rep)}</span>` : categoryIconHtml(k)}</span>
+      <b>${(en ? shortEn : short) || label}</b><small>من ${fmt(from)}</small>
     </a>`;
   }).join("");
   const total = shopProducts().length;
@@ -557,7 +568,7 @@ if (query) {
 
 document.addEventListener("productschange", renderProducts);
 
-reveal(".section__head, .category, .offer, .mini-offer, .reel, .newsletter, .feature");
+reveal(".section__head, .offer, .mini-offer, .reel, .newsletter, .feature");
 setFilter(filter);
 
 // ============ شريط تتبع الطلب ============
