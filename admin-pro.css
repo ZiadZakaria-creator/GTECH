@@ -296,3 +296,27 @@ body.admin table.orders:not(.pro-orders, .ov-table) tr.is-new td:first-child { b
   body.admin .dash-toolbar__side > :is(.btn, select, label) { width: 100%; min-width: 0; max-width: none; justify-content: center; padding-inline: 10px; white-space: nowrap; font-size: .92rem; }
 }
 @media (max-width: 720px) { body.admin .carts-table tr.is-new td { background: none; } }
+
+/* ============ جدول الأسعار (زي الإكسل) ============ */
+body.admin .sheet { display: grid; gap: 14px; } body.admin :is(.sheet, #compareView)[hidden] { display: none; }
+.sh-bar { display: flex; align-items: center; gap: 12px; } .sh-bar .sendnew__search { flex: 0 1 340px; margin: 0; } .sh-bar .btn { margin-inline-start: auto; }
+.sh-state { font-size: .92rem; color: var(--success); } .sh-state.is-busy { color: var(--warn); } .sh-state.is-bad { color: var(--danger-text); }
+body.admin .sh-cats { flex-wrap: wrap; width: auto; } .sh-hint { font-size: .9rem; margin: 0; }
+.sh-scroll { overflow: auto; max-height: max(420px, calc(100vh - 330px)); border-radius: 14px; border: 1px solid var(--border); background: var(--p-solid); overscroll-behavior: contain; }
+.sh { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 1rem; }
+.sh thead th { position: sticky; top: 0; z-index: 3; background: var(--surface-2); color: var(--text-2); font-weight: 500; font-size: .92rem; padding: 11px 14px; text-align: start; white-space: nowrap; border-bottom: 1px solid var(--border); border-inline-start: 1px solid var(--p-line); }
+.sh :is(td, tbody th) { padding: 0; height: 52px; border-bottom: 1px solid var(--p-line); border-inline-start: 1px solid var(--p-line); background: var(--p-solid); text-align: start; }
+.sh tr > :first-child { position: sticky; inset-inline-start: 0; z-index: 2; border-inline-start: 0; border-inline-end: 1px solid var(--border); } .sh thead tr > :first-child { z-index: 4; }
+.sh tbody th[scope] { min-width: 280px; padding: 5px 12px; font-weight: 500; } .sh tbody th[scope] { display: table-cell; } .sh tbody th[scope] > span { display: inline-block; vertical-align: middle; } .sh tbody th[scope] > span + span { width: calc(100% - 54px); padding-inline-start: 11px; }
+body.admin .sh .ov-thumb { width: 42px; height: 42px; border-radius: 9px; } .sh th b { display: block; font-weight: 500; font-size: .95rem; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; } .sh th small { display: block; color: var(--muted); font-weight: 400; font-size: .82rem; }
+.sh input { width: 100%; min-width: 92px; height: 51px; padding: 0 14px; border: 0; border-radius: 0; background: transparent; color: var(--text); font: inherit; font-size: 1.02rem; font-variant-numeric: tabular-nums; text-align: start; outline: 0; cursor: cell; }
+.sh input[data-k="price"] { font-weight: 600; } .sh input[data-k="cost"], .sh input[data-k="old"] { color: var(--text-2); } .sh input.is-out { color: var(--danger-text); }
+.sh td:has(input):hover { background: color-mix(in srgb, var(--primary) 8%, var(--p-solid)); } .sh input:focus { cursor: text; box-shadow: inset 0 0 0 2px var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--p-solid)); }
+.sh tr:focus-within th[scope] { background: color-mix(in srgb, var(--primary) 12%, var(--p-solid)); }
+.sh input.is-saved { animation: shOk 1.4s ease-out; } .sh input.is-fail { animation: shBad 1.6s ease-out; } @keyframes shOk { 0%, 35% { background: color-mix(in srgb, var(--success) 34%, transparent); } } @keyframes shBad { 0%, 45% { background: color-mix(in srgb, var(--danger) 36%, transparent); } }
+.sh .sh-ro { padding: 0 14px; white-space: nowrap; font-variant-numeric: tabular-nums; } .sh-hi { color: var(--danger-text); } .sh-lo { color: var(--success); } .sh tr.is-hidden :is(th, input, td) { color: var(--muted); }
+.sh .sh-group th { position: static; height: 40px; background: var(--p-tint-2); border: 0; border-bottom: 1px solid var(--border); } .sh .sh-group span { position: sticky; inset-inline-start: 14px; padding: 0 14px; font-weight: 600; font-size: .96rem; color: var(--text); }
+.sh .sh-empty { padding: 34px; text-align: center; color: var(--muted); }
+@media (max-width: 720px) { .sh-bar { flex-wrap: wrap; } .sh-bar .sendnew__search { flex: 1 1 100%; } body.admin .sh-cats { flex-wrap: nowrap; width: 100%; } .sh-scroll { max-height: calc(100vh - 300px); margin-inline: -8px; } .sh tbody th[scope] { min-width: 168px; max-width: 168px; padding: 6px 9px; } .sh tbody th[scope] > span + span { width: 100%; padding: 0; } .sh .ov-thumb { display: none !important; } .sh th b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: .86rem; } .sh input { min-width: 92px; height: 58px; font-size: 16px; } .sh :is(td, tbody th) { height: 59px; } }
+@media (prefers-reduced-motion: reduce) { .sh input { animation-duration: .01s !important; } }
+@media (min-width: 721px) and (max-width: 1640px) { .sh thead th { padding-inline: 11px; font-size: .88rem; } .sh :is(input, .sh-ro) { padding-inline: 11px; } .sh th b { max-width: 270px; } body.admin .sh .pf-tag { font-size: .84rem; padding: 5px 9px; } }

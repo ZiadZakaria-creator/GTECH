@@ -18,7 +18,7 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("gtech-theme")||"dark"}catch(e){}</script>
   <!-- الترجمة لازم تتحمّل قبل core.js عشان الأرقام والعملة تمشي مع اللغة -->
   <script src="i18n.js"></script>
-  <script src="admin-i18n.js?v=201"></script>
+  <script src="admin-i18n.js?v=202"></script>
   <link rel="manifest" href="manifest-admin.webmanifest" />
   <meta name="theme-color" content="#070b14" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -28,7 +28,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="admin.css?v=31" />
-  <link rel="stylesheet" href="admin-pro.css?v=1" />
+  <link rel="stylesheet" href="admin-pro.css?v=2" />
   <script src="admin-digits.js?v=201"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a84ff'/><text x='32' y='44' font-size='36' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>G</text></svg>" />
 </head>
@@ -50,7 +50,7 @@
       <p class="pro-nav__label">المتجر</p>
       <button class="dash-sec" data-section="products"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="M3 7.5V16.5L12 21l9-4.5V7.5"/><path d="M12 12v9"/></svg><span>المنتجات</span><span class="tab__count tab__count--warn" id="lowStockBadge" hidden></span></button>
       <button class="dash-sec" data-section="health"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="m9 14 2 2 4-4"/></svg><span>فحص المنتجات</span><span class="tab__count tab__count--warn" id="healthBadge" hidden></span></button>
-      <button class="dash-sec" data-section="market"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>أسعار السوق</span></button>
+      <button class="dash-sec" data-section="market"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>الأسعار</span></button>
       <button class="dash-sec" data-section="shipping"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>الشحن والدفع</span></button>
       <p class="pro-nav__label">متابعة العملاء</p>
       <button class="dash-sec" data-section="leads"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>العملاء</span><span class="tab__count" id="leadsBadge" hidden></span></button>
@@ -388,8 +388,19 @@
     </div>
 
     <div id="marketSection" class="dash-section" hidden>
-      <div class="ov-head pro-head"><div><h1>أسعار السوق</h1><p class="muted">سعرك جنب أسعار المنافسين</p></div></div>
-      <section class="card-box dash-panel market">
+      <div class="ov-head pro-head"><div><h1>الأسعار</h1><p class="muted">عدّل أسعارك من الجدول، وقارنها بالسوق</p></div>
+        <div class="ov-range" id="mkViews" role="group" aria-label="طريقة العرض"><button type="button" data-view="sheet">جدول الأسعار</button><button type="button" data-view="compare">مقارنة السوق</button></div></div>
+      <section class="card-box dash-panel sheet" id="sheetView" hidden>
+        <div class="sh-bar">
+          <input id="shSearch" class="sendnew__search" type="search" placeholder="دوّر بالاسم أو الماركة أو الرقم" autocomplete="off" />
+          <span class="sh-state" id="shState" role="status"></span>
+          <button type="button" class="btn btn--ghost btn--sm" id="shUndo" disabled>↩ رجّع آخر تعديل</button>
+        </div>
+        <div class="mk-tabs sh-cats" id="shCats"></div>
+        <div class="sh-scroll" id="shScroll"><table class="sh"><thead><tr><th>المنتج</th><th>السعر</th><th>سعر الشراء</th><th>المكسب</th><th>الكمية</th><th>قبل الخصم</th><th>أرخص منافس</th></tr></thead><tbody id="shBody"></tbody></table></div>
+        <p class="muted sh-hint">اكتب الرقم ودوس Enter، بيتحفظ وينزل للصف اللي بعده. تقدر كمان تنسخ عمود من إكسل وتلصقه هنا. سعر الشراء بيفضل عندك إنت بس.</p>
+      </section>
+      <section class="card-box dash-panel market" id="compareView">
         <p class="muted carts-hint">جنب كل منتج سعرك وأسعار المنافسين والسعر المقترح: أرخص من أرخص منافس (من اللي إنت مختارهم تحت، واللي المنتج متوفر عنده) بحاجة بسيطة. اكتب «أقل سعر» تقبله لكل منتج عشان الاقتراح مايقعش تحته (بيتحفظ على الجهاز ده بس). عدّل الجديد لو حابب، اختار المنتجات، ودوس «طبّق». <b>سيجما و2B بيتحدّثوا أوتوماتيك، والباقي من نتايج البحث: افتح اللينك واتأكد قبل ما تطبّق.</b></p>
         <div class="mk-bar">
           <span class="muted">آخر تحديث لأسعار السوق: <b id="mkUpdated">—</b></span>
@@ -758,6 +769,7 @@
   <script src="admin-reviews.js"></script>
   <script src="admin-overview.js?v=201"></script>
   <script src="admin-manual-order.js"></script>
-  <script src="admin-pro.js?v=1"></script>
+  <script src="admin-sheet.js?v=1"></script>
+  <script src="admin-pro.js?v=2"></script>
 </body>
 </html>
