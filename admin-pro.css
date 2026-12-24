@@ -347,3 +347,30 @@ html:has(body.admin)::-webkit-scrollbar-thumb { min-height: 64px; border: 4px so
 @media (max-width: 1480px) { body.admin .dash-preview { font-size: 0; gap: 0; padding: 0 13px; } body.admin .dash-preview .pi { font-size: 1.1rem; margin: 0; } body.admin .dash-preview .pi-wrap { margin: 0; } }
 @media (max-width: 1400px) { .pro-clock small, body.admin .dash-lowstock span:not(.pi-wrap) { display: none; } }
 @media (max-width: 1100px) { .pro-clock { display: none; } }
+
+/* ---------- الحجز المسبق ---------- */
+body.admin .pay-pill--pre { background: rgba(31,174,142,.15); color: #4fd3b3; }
+.pre + .pre { margin-top: 16px; }
+.pre-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.pre-orders { display: grid; gap: 8px; margin-top: 10px; }
+.pre-order { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 22px; align-items: center; width: 100%; padding: 12px 16px; border: 0; border-radius: 14px; background: var(--p-tint); color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.pre-order b { display: block; font-weight: 600; } .pre-order span:first-child b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pre-order small { color: var(--text-2); } .pre-order em { font-style: normal; font-weight: 600; min-width: 110px; text-align: end; }
+.pre-order.is-late em { color: var(--warn); }
+.pre-scroll { overflow-x: auto; margin-top: 12px; }
+.pre-table { width: 100%; border-collapse: collapse; }
+.pre-table th { text-align: start; font-weight: 500; color: var(--text-2); font-size: .86rem; padding: 10px 12px; white-space: nowrap; }
+.pre-table td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: middle; }
+.pre-table td b { font-weight: 600; } .pre-table td small { display: block; color: var(--text-2); }
+.pre-table .vis-toggle { white-space: nowrap; min-height: 40px; }
+.pre-in { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); }
+.pre-in input { width: 68px; min-height: 40px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--p-tint); color: var(--text); font: inherit; text-align: center; }
+.pre-in input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.pre-box { margin: 12px 0; padding: 14px 16px; border-radius: 14px; background: var(--p-tint); }
+.pre-box small { display: block; color: var(--text-2); margin: 4px 0 10px; line-height: 1.7; } .pre-box.is-late p { color: var(--warn); }
+@media (max-width: 720px) {
+  .pre-order { grid-template-columns: 1fr 1fr; gap: 10px 16px; } .pre-order span:first-child { grid-column: 1 / -1; } .pre-order em { grid-column: 1 / -1; text-align: start; }
+  .pre-table, .pre-table tbody { display: block; } .pre-table thead { display: none; }
+  .pre-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding: 14px 0; border-top: 1px solid var(--border); } .pre-table td { border: 0; padding: 0; }
+  .pre-table td:first-child { grid-column: 1 / -1; } .pre-table td:not(:first-child)::before { content: attr(data-label); display: block; font-size: .8rem; color: var(--text-2); margin-bottom: 4px; }
+}

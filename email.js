@@ -50,7 +50,8 @@ function orderEmailHtml(order, status) {
       ${progress}
       <p style="margin:14px 0 0;padding:12px 14px;background:#f5f8fd;border-radius:10px;font-size:14px">
         رقم الطلب: <b style="direction:ltr;unicode-bidi:embed">${e(order.id)}</b><br>
-        الدفع: ${e(order.payment.label)} · الشحن: ${e(order.shipping.label)}
+        الدفع: ${e(order.payment.label)} · الشحن: ${e(order.shipping.label)}${order.preorder ? `<br>
+        حجز مسبق: العربون <b>${egp(transferAmount(order))}</b>، والباقي عند الاستلام <b>${egp(order.totals.total - transferAmount(order))}</b>، وبيوصل خلال ${order.preorder.days} يوم من وصول العربون` : ""}
       </p>
     </td></tr>
     <tr><td style="padding:10px 24px">
@@ -114,7 +115,7 @@ async function pushStoreOfOrder(order) {
     method: "POST",
     body: JSON.stringify({
       topic: ORDER_PUSH_TOPIC,
-      title: `🛒 طلب جديد — ${egp(order.totals.total)}`,
+      title: order.preorder ? `📦 حجز مسبق — عربون ${egp(transferAmount(order))} من ${egp(order.totals.total)}` : `🛒 طلب جديد — ${egp(order.totals.total)}`,
       message: lines.join("\n"),
       priority: 5,
       tags: ["moneybag"],

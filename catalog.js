@@ -58,6 +58,16 @@ const isForSale = (p) => p.active !== false;
 const inStock = (p) => (p.stock ?? 1) > 0;
 const shopProducts = () => products.filter(isForSale);
 
+// ============ الحجز المسبق («احجزه وإحنا نجيبهولك») ============
+// المنتج الخلصان اللي صاحب المتجر فتحه للحجز من اللوحة (قسم «الحجز المسبق»): preorder = { on, days, pct }
+//   days = أقصى عدد أيام لحد ما يوصل للعميل من ساعة ما العربون يوصل، pct = نسبة العربون من سعر المنتج
+// أول ما المخزون يرجع أكبر من صفر، المنتج بيتباع عادي والحجز بيختفي لوحده.
+const canReserve = (p) => !!p && isForSale(p) && !inStock(p) && !p.bundle && p.preorder?.on === true && p.preorder.days > 0 && p.preorder.pct > 0 && p.preorder.pct <= 100;
+// العربون مقرّب لفوق لأقرب 10 جنيه
+const reserveDeposit = (p, qty = 1) => Math.min(p.price * qty, Math.ceil((p.price * qty * p.preorder.pct) / 1000) * 10);
+const RESERVE_MAX = 3; // أقصى كمية في الحجز الواحد
+const daysTxt = (n) => (n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n <= 10 ? `${num(n)} أيام` : `${num(n)} يوم`);
+
 // ============ البحث: نفس المنطق في اقتراحات الهيدر وفي قايمة المنتجات ============
 // كل كلمة بيكتبها العميل لازم تكون موجودة (بأي ترتيب) في الاسم أو الماركة أو القسم، ومن غير حساسية للهمزات والتاء المربوطة
 const searchNorm = (s) => String(s || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[\u064B-\u0652ـ]/g, "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));

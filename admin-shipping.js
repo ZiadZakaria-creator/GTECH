@@ -187,7 +187,7 @@ function shipmentSection(o) {
       ${o.payment?.status === "pending" ? `<p class="od-note">⚠️ العميل اختار ${escapeHtml(o.payment.label)} ولسه ماأكدتش إن الفلوس وصلت</p>` : ""}
       ${bostaKey
         ? `<button class="btn btn--primary btn--block" data-ship="bosta" ${sending ? "disabled" : ""}>${sending ? "بنعمل الشحنة عند بوسطة..." : "📦 ابعت لبوسطة"}</button>
-           <small class="muted">${o.payment.method === "cod" ? `المندوب هيحصّل ${fmt(o.totals.total)} من العميل` : "الطلب مدفوع — المندوب مش هيحصّل فلوس"}</small>`
+           <small class="muted">${o.payment.method === "cod" ? `المندوب هيحصّل ${fmt(o.totals.total)} من العميل` : o.preorder ? `المندوب هيحصّل ${fmt(dueAtDoor(o))} من العميل (بعد العربون)` : "الطلب مدفوع — المندوب مش هيحصّل فلوس"}</small>`
         : `<small class="muted">عشان تعمل الشحنة من هنا بضغطة، حط مفتاح بوسطة من تاب "🚚 الشحن".</small>`}
       <div class="ship-manual">
         <input id="manualTracking" dir="ltr" placeholder="أو اكتب رقم تتبع من أي شركة" />
@@ -212,7 +212,7 @@ function bostaDelivery(o) {
       },
     },
     notes: [`طلب ${o.id}`, o.address.notes].filter(Boolean).join(" — ").slice(0, 300),
-    cod: o.payment.method === "cod" ? o.totals.total : 0,
+    cod: o.preorder ? dueAtDoor(o) : o.payment.method === "cod" ? o.totals.total : 0,
     dropOffAddress: {
       city: BOSTA_CITIES[gov?.code] || o.address.gov,
       firstLine: o.address.street,

@@ -134,7 +134,8 @@ function renderDetail(p) {
   gallery = p.images?.length ? p.images.map((src, i) => ({ label: `صورة ${num(i + 1)}`, src })) : views;
   $("#pdTabs").parentElement.hidden = false;
   const esc = escapeHtml;
-  const tag = inStock(p) ? productTag(p) : "نفد";
+  const reserve = canReserve(p);
+  const tag = inStock(p) ? productTag(p) : reserve ? "احجزه" : "نفد";
   const off = discount(p);
   const lowStock = p.stock <= 5;
   const soldOut = !inStock(p);
@@ -173,7 +174,7 @@ function renderDetail(p) {
     <div class="container pd__grid">
       <div class="gallery">
         <div class="gallery__stage" id="stage" style="--tint:${p.tint}">
-          ${tag ? `<span class="product__tag ${tag === "جديد" ? "product__tag--new" : tag === "نفد" ? "product__tag--out" : ""}">${esc(tag)}</span>` : ""}
+          ${tag ? `<span class="product__tag ${tag === "جديد" ? "product__tag--new" : tag === "نفد" ? "product__tag--out" : reserve ? "product__tag--reserve" : ""}">${esc(tag)}</span>` : ""}
           ${productVisual(p, SEO_MAIN && SEO_MAIN.key === gallery[0].src ? SEO_MAIN.src : gallery[0].src, 'class="gallery__main" id="mainView" fetchpriority="high"')}
         </div>
         <div class="gallery__thumbs">
@@ -190,7 +191,7 @@ function renderDetail(p) {
         <div class="pd__meta">
           <span id="pdRating"></span>
           <span id="pdViews" class="pd__views" hidden></span>
-          <span class="stock ${soldOut ? "stock--out" : lowStock ? "stock--low" : ""}">${soldOut ? "خلص 😕" : lowStock ? `⚠️ باقي ${num(p.stock)} قطع بس` : "✔ متوفر في المخزون"}</span>
+          <span class="stock ${reserve ? "stock--reserve" : soldOut ? "stock--out" : lowStock ? "stock--low" : ""}">${reserve ? `بالحجز · يوصلك خلال ${daysTxt(p.preorder.days)}` : soldOut ? "خلص 😕" : lowStock ? `⚠️ باقي ${num(p.stock)} قطع بس` : "✔ متوفر في المخزون"}</span>
         </div>
 
         <div class="pd__price">
@@ -198,7 +199,7 @@ function renderDetail(p) {
           ${p.old ? `<del>${fmt(p.old)}</del><span class="save">وفّر ${fmt(p.old - p.price)} (${num(off)}%)</span>` : ""}
         </div>
         ${soldOut ? "" : dealTimer(p, true)}
-        <p class="pd__terms">💵 الدفع عند الاستلام · 🚚 توصيل القاهرة والجيزة</p>
+        <p class="pd__terms">${reserve ? "عربون دلوقتي والباقي عند الاستلام" : "💵 الدفع عند الاستلام"} · 🚚 توصيل القاهرة والجيزة</p>
         ${(() => {
           const b = typeof BUNDLES !== "undefined" && BUNDLES.find((x) => x.items.includes(p.id) && bundleAvailable(x));
           return b ? `<a class="pd__bundle" href="./#bundles">🎁 موجود في <b>${b.name}</b> — اشتريه مع السيت أب ووفّر ${fmt(bundleFull(b) - bundlePrice(b))}</a>` : "";
@@ -210,14 +211,25 @@ function renderDetail(p) {
 
         ${optionsHtml}
 
+        ${reserve ? `
+        <section class="pd-reserve" aria-labelledby="pdReserveT">
+          <h2 id="pdReserveT">احجزه وإحنا نجيبهولك</h2>
+          <ol>
+            <li><b>${fmt(reserveDeposit(p))}</b><span>عربون بتحوّله دلوقتي</span></li>
+            <li><b>${daysTxt(p.preorder.days)}</b><span>أقصى ميعاد لحد ما يوصلك</span></li>
+            <li><b>${fmt(p.price - reserveDeposit(p))}</b><span>الباقي (غير الشحن) للمندوب لما تستلم</span></li>
+          </ol>
+          <p>لو اتأخر عن الميعاد أو ماقدرناش نجيبه، العربون بيرجعلك كامل.</p>
+        </section>` : ""}
+
         <div class="pd__buy">
           <div class="stepper">
             <button id="qtyPlus" aria-label="زيادة">+</button>
             <span id="qtyVal">${num(qty)}</span>
             <button id="qtyMinus" aria-label="نقص">−</button>
           </div>
-          <button class="btn btn--primary pd__buynow" id="buyNow" ${soldOut ? "disabled" : ""}>${soldOut ? "خلص 😕" : "اطلبه دلوقتي"}</button>
-          <button class="btn btn--ghost pd__addcart" id="addMain" ${soldOut ? "disabled" : ""}>${cartPlusIcon} ${soldOut ? "مش متاح" : "أضف للسلة"}</button>
+          <button class="btn btn--primary pd__buynow" id="buyNow" ${soldOut && !reserve ? "disabled" : ""}>${reserve ? "احجزه دلوقتي" : soldOut ? "خلص 😕" : "اطلبه دلوقتي"}</button>
+          <button ${reserve ? "hidden" : ""} class="btn btn--ghost pd__addcart" id="addMain" ${soldOut ? "disabled" : ""}>${cartPlusIcon} ${soldOut ? "مش متاح" : "أضف للسلة"}</button>
           <button class="icon-btn pd__wish ${wishlist.includes(p.id) ? "active" : ""}" data-wish="${p.id}" aria-label="أضف للمفضلة">${heartIcon}</button>
           <button class="icon-btn pd__compare ${compareList.includes(p.id) ? "active" : ""}" data-compare="${p.id}" aria-label="قارن" title="قارن بمنتج تاني">⚖️</button>
           <button class="icon-btn" id="shareBtn" aria-label="مشاركة">
@@ -235,13 +247,19 @@ function renderDetail(p) {
           ${WA_ICON}
           اطلب أو اسأل على واتساب</a>`}
 
+        ${typeof fitProduct === "function" && fitProduct(p) && fitProduct(p).t !== "usb" ? `
+        <section class="pd-fit" aria-labelledby="pdFitT">
+          <h2 id="pdFitT">يركب عندك؟</h2>
+          <div id="pdFit"></div>
+        </section>` : ""}
+
         <div class="pd__alerts" id="pdAlerts">${alertButtonsHtml(p)}</div>
 
         ${soldOut ? "" : setupRecsHtml([p])}
 
         <div class="pd__perks">
-          <div><span>💵</span><p>الدفع <b>عند الاستلام</b> — ادفع لما يوصلك</p></div>
-          <div><span>🚚</span><p><b>${shipText}</b> للقاهرة والجيزة · متوقع ${delivery}</p></div>
+          <div><span>💵</span><p>${reserve ? `عربون <b>${fmt(reserveDeposit(p))}</b> والباقي عند الاستلام` : "الدفع <b>عند الاستلام</b> — ادفع لما يوصلك"}</p></div>
+          <div><span>🚚</span><p><b>${shipText}</b> للقاهرة والجيزة${reserve ? "" : ` · متوقع ${delivery}`}</p></div>
           <div><span>🛡️</span><p>${hasWarranty(p) ? `ضمان لمدة <b>${esc(warrantyText(p))}</b>` : "المنتج ده <b>من غير ضمان</b>"}</p></div>
           <div><span>🔄</span><p><a href="policies.html#returns">استرجاع أو استبدال خلال <b>14 يوم</b></a></p></div>
         </div>
@@ -255,7 +273,7 @@ function renderDetail(p) {
     <div class="buybar" id="buybar">
       <div class="buybar__info">${productVisual(p)}<div><small>${esc(p.name)}</small><b>${fmt(p.price)}</b></div></div>
       ${soldOut ? "" : `<a class="buybar__wa" id="waBar" href="#" target="_blank" rel="noopener" aria-label="اطلب على واتساب">${WA_ICON}</a>`}
-      <button class="btn btn--primary" id="addBar" ${soldOut ? "disabled" : ""}>${soldOut ? "خلص 😕" : "اطلبه"}</button>
+      <button class="btn btn--primary" id="addBar" ${soldOut && !reserve ? "disabled" : ""}>${reserve ? "احجزه" : soldOut ? "خلص 😕" : "اطلبه"}</button>
     </div>`;
 
   $("#panel-desc").innerHTML = `
@@ -432,12 +450,15 @@ function bindDetail(p) {
   );
 
   // الكمية
-  const setQty = (n) => { qty = Math.max(1, Math.min(Math.max(p.stock, 1), n)); $("#qtyVal").textContent = num(qty); };
+  const maxQty = canReserve(p) ? RESERVE_MAX : p.stock;
+  const setQty = (n) => { qty = Math.max(1, Math.min(Math.max(maxQty, 1), n)); $("#qtyVal").textContent = num(qty); };
   $("#qtyPlus").addEventListener("click", () => {
-    if (qty >= p.stock) toast(`أقصى كمية متاحة ${num(p.stock)}`);
+    if (qty >= maxQty) toast(`أقصى كمية متاحة ${num(maxQty)}`);
     setQty(qty + 1);
   });
   $("#qtyMinus").addEventListener("click", () => setQty(qty - 1));
+
+  if ($("#pdFit")) fitMount($("#pdFit"), { product: p });
 
   const add = () => addToCart(p.id, qty, selectedOptions());
   $("#addMain").addEventListener("click", add);
@@ -450,6 +471,7 @@ function bindDetail(p) {
 
   const buy = () => {
     const opts = selectedOptions();
+    if (canReserve(p)) return void (location.href = `reserve.html?id=${p.id}&q=${qty}${opts ? `&o=${encodeURIComponent(opts)}` : ""}`);
     const b = p.bundle && BUNDLES.find((x) => x.id === p.bundle);
     const has = () => (b ? bundleInCart(b) : cart.some((i) => i.id === p.id && (i.opts || "") === opts));
     if (!has()) add(); // لو موجود في السلة مانزوّدش الكمية تاني

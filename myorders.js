@@ -69,12 +69,13 @@ function renderOrders(list) {
         </header>
 
         ${trackBar(o.status)}
+        ${o.preorder && ["new", "confirmed"].includes(o.status) ? `<p class="my-pay">حجز مسبق · يوصلك خلال ${daysTxt(o.preorder.days)} من ساعة ما العربون يوصلنا</p>` : ""}
         <p class="my-order__hint">${cancelled && o.cancelledBy === "customer" ? "إنت لغيت الطلب ده. لو غيّرت رأيك تقدر تطلب تاني في أي وقت 💙" : STATUS_HINTS[o.status]}</p>
         ${o.payment?.status === "pending" && !cancelled ? `
           <p class="my-pay">
-            <span>⏳ مستنيين تحويل <b>${fmt(o.totals.total)}</b> بـ${escapeHtml(o.payment.label)} على <b dir="ltr">${escapeHtml(o.payment.to || "")}</b></span>
+            <span>⏳ مستنيين تحويل ${o.preorder ? "العربون " : ""}<b>${fmt(transferAmount(o))}</b> بـ${escapeHtml(o.payment.label)} على <b dir="ltr">${escapeHtml(o.payment.to || "")}</b></span>
             <a class="btn btn--ghost btn--sm" href="${proofWhatsApp(o)}" target="_blank" rel="noopener">💬 ابعت صورة التحويل</a>
-          </p>` : o.payment?.status === "paid" && !cancelled ? `<p class="my-pay my-pay--ok">✅ استلمنا التحويل، شكراً!</p>` : ""}
+          </p>` : o.payment?.status === "paid" && !cancelled ? `<p class="my-pay my-pay--ok">${o.preorder ? `✅ العربون وصل وطلبك محجوز · الباقي عند الاستلام <b>${fmt(dueAtDoor(o))}</b>` : "✅ استلمنا التحويل، شكراً!"}</p>` : ""}
         ${o.shipment?.trackingNumber && !cancelled ? `
           <p class="my-ship">
             <span>🚚 شحنتك مع ${escapeHtml(carrierName(o.shipment))} — رقم التتبع <b>${escapeHtml(o.shipment.trackingNumber)}</b></span>

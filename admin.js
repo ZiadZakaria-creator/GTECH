@@ -226,7 +226,7 @@ function render() {
       <td data-label="المنتجات">${typeof proProduct === "function" ? proProduct(o) : `${num(itemsCount(o))} منتج`}</td>
       <td data-label="رقم الطلب"><b class="mono ov-id">${escapeHtml(o.id)}</b><small>${shortDate(o.createdAt)}</small></td>
       <td data-label="العميل"><b>${escapeHtml(o.customer.name)}</b><small class="mono" dir="ltr">${escapeHtml(o.customer.phone)}</small><small>${escapeHtml(o.address.gov)}</small>${["new", "confirmed", "shipped"].includes(o.status) && typeof riskChip === "function" ? riskChip(o) : ""}${typeof priceChip === "function" ? priceChip(o) : ""}</td>
-      <td data-label="الدفع"><span class="ov-pp">${escapeHtml(payShort(o.payment.label))}</span>${o.payment.status === "pending" ? ` <span class="pay-pill">⏳ مستني التحويل</span>` : o.payment.status === "paid" ? ` <span class="pay-pill pay-pill--ok">✅ اتدفع</span>` : ""}</td>
+      <td data-label="الدفع"><span class="ov-pp">${escapeHtml(payShort(o.payment.label))}</span>${o.preorder ? ` <span class="pay-pill pay-pill--pre">حجز مسبق</span>` : ""}${o.payment.status === "pending" ? ` <span class="pay-pill">⏳ مستني ${o.preorder ? "العربون" : "التحويل"}</span>` : o.payment.status === "paid" ? ` <span class="pay-pill pay-pill--ok">✅ ${o.preorder ? "العربون وصل" : "اتدفع"}</span>` : ""}</td>
       <td data-label="الإجمالي"><b class="pro-money">${fmt(o.totals.total)}</b><small class="pro-pay2">${escapeHtml(payShort(o.payment.label))}</small></td>
       <td data-label="الحالة"><span class="od-status-cell">${statusPill(o.status)}<button type="button" class="od-del" data-del="${escapeHtml(o.id)}" aria-label="حذف الطلب ${escapeHtml(o.id)}" title="حذف الطلب نهائياً">🗑</button></span></td>
       <td data-label="سبب الإلغاء">${o.status === "cancelled" ? reasonSelect(o) : `<small class="muted">—</small>`}</td>
@@ -353,7 +353,13 @@ function openOrder(id, show = true) {
     ``,
     `📍 العنوان: ${[a.street, a.city, a.gov].filter(Boolean).join("، ")}`,
     ``,
-    `📦 طلبك هيتم إرساله خلال 4 أيام عمل.`,
+    ...(o.preorder ? [
+      `📦 ده حجز مسبق، والمنتج بيوصلك خلال ${daysTxt(o.preorder.days)} من ساعة ما العربون يوصلنا.`,
+      o.payment?.status === "paid"
+        ? `✅ العربون ${egpTxt(transferAmount(o))} وصل، والباقي ${egpTxt(dueAtDoor(o))} تدفعه للمندوب عند الاستلام.`
+        : `💳 العربون: ${egpTxt(transferAmount(o))}${o.payment?.to ? ` على ${o.payment.label}: ${o.payment.to}` : ""}، وابعتلنا صورة التحويل هنا. والباقي ${egpTxt(t.total - transferAmount(o))} عند الاستلام.`,
+      `↩️ لو اتأخرنا عن الميعاد أو ماقدرناش نجيبه، العربون بيرجعلك كامل.`,
+    ] : [`📦 طلبك هيتم إرساله خلال 4 أيام عمل.`]),
     `🔎 تابع حالة طلبك من هنا: ${siteUrl("myorders.html")}`,
     o.status === "new"
       ? `📲 ردّ علينا بكلمة «تمام» عشان نأكد الطلب ونجهّزه، ولو في أي تعديل في الطلب أو العنوان قولنا 🙏`
@@ -395,7 +401,7 @@ function openOrder(id, show = true) {
     `رقم التتبع: ${sh.trackingNumber}`,
     shipmentTrackUrl(sh) ? `تتبع الشحنة: ${shipmentTrackUrl(sh)}` : null,
     ``,
-    o.payment?.status === "paid" ? `✅ الطلب مدفوع، مش هتدفع حاجة للمندوب.` : `💵 جهّز ${egpTxt(t.total)} للمندوب عند الاستلام.`,
+    o.payment?.status === "paid" && !dueAtDoor(o) ? `✅ الطلب مدفوع، مش هتدفع حاجة للمندوب.` : `💵 جهّز ${egpTxt(o.preorder ? dueAtDoor(o) : t.total)} للمندوب عند الاستلام${o.preorder && o.payment?.status === "paid" ? " (بعد خصم العربون)" : ""}.`,
     `المندوب هيكلمك قبل ما يوصل، ولو في أي حاجة كلمنا هنا 🙏`,
   ].filter((l) => l !== null).join("\n") : "";
   const rateMsg = o.status === "delivered" ? rateMessage(o) : "";
@@ -412,14 +418,14 @@ function openOrder(id, show = true) {
     `1️⃣ نعيد التوصيل: هنبعتلك الطلب تاني خلال 4 أيام عمل، ويا ريت تقولنا أنسب وقت المندوب يكلمك فيه، أو رقم تاني نتواصل عليه.`,
     `2️⃣ إلغاء الطلب.`,
     ``,
-    paid ? null : `💵 المبلغ المطلوب عند الاستلام: ${egpTxt(t.total)}.`,
+    paid && !dueAtDoor(o) ? null : `💵 المبلغ المطلوب عند الاستلام: ${egpTxt(o.preorder ? dueAtDoor(o) : t.total)}.`,
     `رد علينا هنا برقم الاختيار، وشكراً لتفهّم حضرتك 🙏`,
   ].filter((l) => l !== null).join("\n");
   // العميل اختار يلغي (بعد رسالة "مابيردش" أو في أي وقت قبل التسليم)
   const cancelMsg = [
     `أهلاً ${c.name} 👋`,
     `معاك GTECH MASR. تم إلغاء طلبك رقم ${o.id} بناءً على طلب حضرتك ✅`,
-    paid ? `وهنرجّعلك المبلغ كامل خلال 3 لـ 7 أيام عمل.` : `ومفيش أي مصاريف على حضرتك.`,
+    paid ? `وهنرجّعلك ${o.preorder ? `العربون (${egpTxt(transferAmount(o))})` : "المبلغ"} كامل خلال 3 لـ 7 أيام عمل.` : `ومفيش أي مصاريف على حضرتك.`,
     ``,
     `لو حبيت تطلب تاني في أي وقت، كل المنتجات على ${siteUrl("")}`,
     `شكراً لحضرتك، ونتمنى نخدمك قريب 🙏`,
@@ -520,10 +526,11 @@ function openOrder(id, show = true) {
         ${rateMsg ? `<a class="btn btn--ghost btn--sm" href="${waLink(rateMsg, intlPhone)}" target="_blank" rel="noopener" title="رسالة للعميل فيها لينك يقيّم المنتج بالنجوم">⭐ اطلب رأيه</a>` : ""}
         <a class="btn btn--sm btn--warn" href="${waLink(zoneMsg, intlPhone)}" target="_blank" rel="noopener" title="ابعت للعميل إن منطقته خارج نطاق التوصيل">⚠️ مشكلة توصيل</a>
         ${isExpress && ["new", "confirmed"].includes(o.status) ? `<a class="btn btn--sm btn--warn" href="${waLink(expressMsg, intlPhone)}" target="_blank" rel="noopener" title="ابعت للعميل إن الشحن السريع مش متاح والمتاح العادي بسعره والإجمالي الجديد. لو وافق، دوس «✏️ تعديل» جنب الشحن تحت">⏱️ السريع مش متاح</a>` : ""}
-        ${["new", "confirmed"].includes(o.status) ? `<a class="btn btn--sm btn--warn" href="${waLink(outMsg, intlPhone)}" target="_blank" rel="noopener" title="ابعت للعميل إن المنتج نفد، ويختار: بديل، يستنى، أو إلغاء${multi ? " — امسح من الرسالة المنتجات المتوفرة" : ""}">🚫 الكمية نفدت</a>` : ""}
+        ${["new", "confirmed"].includes(o.status) && !o.preorder ? `<a class="btn btn--sm btn--warn" href="${waLink(outMsg, intlPhone)}" target="_blank" rel="noopener" title="ابعت للعميل إن المنتج نفد، ويختار: بديل، يستنى، أو إلغاء${multi ? " — امسح من الرسالة المنتجات المتوفرة" : ""}">🚫 الكمية نفدت</a>` : ""}
         ${["confirmed", "shipped"].includes(o.status) ? `<a class="btn btn--sm btn--warn" href="${waLink(noAnswerMsg, intlPhone)}" target="_blank" rel="noopener" data-no-answer title="المندوب كلّم العميل أكتر من مرة ومحدش رد: يختار يعيد التوصيل خلال 4 أيام عمل أو يلغي">📵 العميل مابيردش</a>
           <a class="btn btn--sm btn--danger" href="${waLink(cancelMsg, intlPhone)}" target="_blank" rel="noopener" data-cancel-notify title="بيلغي الطلب (والمخزون يرجع) ويفتح واتساب برسالة الإلغاء للعميل">✖ العميل اختار الإلغاء</a>` : ""}
       </div>
+      ${o.preorder && typeof preorderBox === "function" ? preorderBox(o) : ""}
       ${confirmBox}
       ${typeof priceBox === "function" ? priceBox(o) : ""}
       ${typeof riskBox === "function" && ["new", "confirmed", "shipped"].includes(o.status) ? riskBox(o) : ""}
@@ -605,9 +612,10 @@ function paymentBlock(o) {
   return `
     <div class="od-paybox ${paid ? "is-paid" : ""}">
       <p class="od-pay">💳 ${escapeHtml(p.label)}${p.to ? ` على <b class="mono" dir="ltr">${escapeHtml(p.to)}</b>` : ""}</p>
-      <p><b>${paid ? "✅ الفلوس وصلت" : "⏳ مستني التحويل"}</b>${paid && p.paidAt ? ` <small class="muted">${shortDate(p.paidAt)}</small>` : ""}</p>
+      ${o.preorder ? `<p>حجز مسبق: العربون <b>${fmt(transferAmount(o))}</b> والباقي عند الاستلام <b>${fmt(o.totals.total - transferAmount(o))}</b></p>` : ""}
+      <p><b>${paid ? (o.preorder ? "✅ العربون وصل" : "✅ الفلوس وصلت") : (o.preorder ? "⏳ مستني العربون" : "⏳ مستني التحويل")}</b>${paid && p.paidAt ? ` <small class="muted">${shortDate(p.paidAt)}</small>` : ""}</p>
       <div class="od-proof" id="odProof"><small class="muted">بندوّر على صورة التحويل...</small></div>
-      <button class="btn ${paid ? "btn--ghost" : "btn--primary"} btn--sm" data-pay="${paid ? "pending" : "paid"}">${paid ? "↩️ لسه موصلتش" : "✅ الفلوس وصلت"}</button>
+      <button class="btn ${paid ? "btn--ghost" : "btn--primary"} btn--sm" data-pay="${paid ? "pending" : "paid"}">${paid ? "↩️ لسه موصلتش" : o.preorder ? "✅ العربون وصل" : "✅ الفلوس وصلت"}</button>
     </div>`;
 }
 

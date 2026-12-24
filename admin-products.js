@@ -166,7 +166,7 @@ $("#dashSections").addEventListener("click", (e) => {
 // القائمة الجانبية على الموبايل
 $("#dashBurger").addEventListener("click", () => document.body.classList.toggle("dash-menu-open"));
 $("#dashScrim").addEventListener("click", () => document.body.classList.remove("dash-menu-open"));
-if (["#orders", "#products", "#carts", "#leads", "#visits", "#shipping", "#reviews", "#sendnew", "#market", "#profit", "#health", "#followups", "#replies"].includes(location.hash)) {
+if (["#orders", "#products", "#carts", "#leads", "#visits", "#shipping", "#reviews", "#sendnew", "#market", "#profit", "#health", "#followups", "#replies", "#preorder"].includes(location.hash)) {
   // نستنى لحد ما الأدمن يدخل
   const section = location.hash.slice(1);
   const wait = setInterval(() => {
@@ -554,6 +554,7 @@ $("#deleteProductBtn").addEventListener("click", async () => {
 // الطلب بيحجز من المخزون لما يتأكد (أو يتشحن/يتوصّل)، وبيرجّعه لو اتلغى أو رجع "جديد"
 const HOLDS_STOCK = (s) => ["confirmed", "shipped", "delivered"].includes(s);
 async function syncStockForStatus(order, from, to) {
+  if (order.preorder) return; // حجز مسبق: القطعة جاية من المورد للعميل ده، فالمخزون مايتلمسش (كان هينزل بالسالب)
   if (HOLDS_STOCK(from) === HOLDS_STOCK(to)) return;
   const sign = HOLDS_STOCK(to) ? -1 : 1;
   const totals = {};

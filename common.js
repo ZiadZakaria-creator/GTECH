@@ -81,14 +81,15 @@ const cardSpecs = (p) => [...new Set((p.highlights || []).map(cardSpec).filter((
 function productCard(p, i = 0) {
   const url = productUrl(p.id);
   const live = inStock(p);
-  const tag = live ? productTag(p) : "نفد";
+  const reserve = !live && canReserve(p);
+  const tag = live ? productTag(p) : reserve ? "احجزه" : "نفد";
   const cut = cutout(p);
   const specs = cardSpecs(p);
   return `
-    <article class="pc ${live ? "" : "pc--out"}" style="${posterColors(p)}">
+    <article class="pc ${live || reserve ? "" : "pc--out"}" style="${posterColors(p)}">
       <a href="${url}" class="pc__media ${cut ? "" : "pc__media--photo"}" aria-label="${escapeHtml(p.name)}" tabindex="-1">
         ${cut ? `<img src="${cut}" alt="${escapeHtml(p.name)}" loading="lazy">` : productVisual(p)}
-        ${tag ? `<span dir="auto" class="pc__tag ${tag === "جديد" ? "pc__tag--new" : live ? "" : "pc__tag--out"}">${escapeHtml(tag)}</span>` : ""}
+        ${tag ? `<span dir="auto" class="pc__tag ${tag === "جديد" ? "pc__tag--new" : live ? "" : reserve ? "pc__tag--reserve" : "pc__tag--out"}">${escapeHtml(tag)}</span>` : ""}
       </a>
       <button class="pc__wish ${wishlist.includes(p.id) ? "active" : ""}" data-wish="${p.id}" aria-label="أضف للمفضلة" aria-pressed="${wishlist.includes(p.id)}">${heartIcon}</button>
       <div class="pc__body">
@@ -99,6 +100,8 @@ function productCard(p, i = 0) {
         <div class="pc__price"><b>${fmt(p.price)}</b>${p.old ? `<del>${fmt(p.old)}</del>` : ""}</div>
         ${live
           ? `<button class="add-btn pc__add" data-add="${p.id}">${cartPlusIcon}<span>أضف للسلة</span></button>`
+          : reserve
+          ? `<a class="add-btn pc__add pc__reserve" href="reserve.html?id=${p.id}" aria-label="احجز ${escapeHtml(p.name)}"><span>احجزه بعربون</span></a>`
           : `<a class="notify-btn pc__add" href="${url}#notify" aria-label="نفد — نبّهني لما يرجع ${escapeHtml(p.name)}">${bellIcon}<span>نبّهني</span></a>`}
       </div>
     </article>`;

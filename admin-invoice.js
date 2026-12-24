@@ -58,8 +58,9 @@ function invoiceHtml(o) {
   const carrier = sh?.trackingNumber ? (typeof carrierName === "function" ? carrierName(sh) : sh.carrier || "") : "";
   const orderStatus = cancelled ? "ملغي" : (typeof ORDER_STATUSES !== "undefined" && ORDER_STATUSES[o.status]) || o.status || "";
   const site = siteUrl("").replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const dueLabel = cancelled ? "الطلب ده اتلغى" : paid ? "اتدفع بالكامل" : isCod ? "المطلوب دفعه عند الاستلام" : "المطلوب تحويله";
+  const dueLabel = cancelled ? "الطلب ده اتلغى" : o.preorder ? "الباقي عند الاستلام" : paid ? "اتدفع بالكامل" : isCod ? "المطلوب دفعه عند الاستلام" : "المطلوب تحويله";
   const payNote = cancelled ? "مفيش أي مبلغ مطلوب."
+    : o.preorder ? `حجز مسبق: عربون ${egp(transferAmount(o))} ${paid ? "وصل" : "لسه موصلش"}، والباقي بتدفعه للمندوب عند الاستلام.`
     : paid ? `اتدفع بـ${escapeHtml(o.payment?.label || "")}${o.payment?.paidAt ? ` يوم ${new Date(o.payment.paidAt).toLocaleDateString("ar-EG", { day: "numeric", month: "long" })}` : ""}، والمندوب مش هيحصّل أي فلوس.`
     : isCod ? "بتدفع للمندوب الأول وبعدها تفتح الشحنة وتتأكد منها، ولو فيه أي مشكلة كلمنا على واتساب على طول."
     : "طلبك بيتأكد أول ما التحويل يوصلنا.";
@@ -127,8 +128,8 @@ function invoiceHtml(o) {
     <section class="inv__sum">
       <div class="inv__due">
         <p class="inv__due-label">${dueLabel}</p>
-        <p class="inv__due-amount">${cancelled ? "—" : egp(t.total)}</p>
-        ${cancelled ? "" : `<p class="inv__words">فقط ${amountInWords(t.total)} جنيه مصري لا غير</p>`}
+        <p class="inv__due-amount">${cancelled ? "—" : egp(o.preorder ? dueAtDoor(o) : t.total)}</p>
+        ${cancelled ? "" : `<p class="inv__words">فقط ${amountInWords(o.preorder ? dueAtDoor(o) : t.total)} جنيه مصري لا غير</p>`}
         <p class="inv__due-note">${payNote}</p>
       </div>
       <dl class="inv__totals">
@@ -232,7 +233,7 @@ function labelHtml(o) {
   const t = o.totals || {};
   const paid = o.payment?.status === "paid";
   const isCod = o.payment?.method === "cod" || /الاستلام/.test(o.payment?.label || "");
-  const due = paid || !isCod ? 0 : Number(t.total || 0);
+  const due = o.preorder ? dueAtDoor(o) : paid || !isCod ? 0 : Number(t.total || 0);
   const pieces = (o.items || []).reduce((s, i) => s + (Number(i.qty) || 1), 0) || 1;
   const date = new Date(o.createdAt).toLocaleDateString("ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" });
   const track = o.shipment?.trackingNumber;
