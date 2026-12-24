@@ -93,4 +93,25 @@
     e.preventDefault();
     input.focus();
   });
+
+  // ---------- ساعة فوق: ساعات ودقايق وثواني بتوقيت القاهرة، وتحتها اليوم والتاريخ ----------
+  const clock = $("#proClock");
+  if (clock) {
+    const lang = typeof IS_EN !== "undefined" && IS_EN ? "en-GB" : "ar-EG-u-nu-latn", tz = "Africa/Cairo";
+    const time = new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true, timeZone: tz });
+    const day = new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", timeZone: tz });
+    const [hm, sec, ampm, label] = ["span", "i", "em", "small"].map((s) => clock.querySelector(s));
+    let timer;
+    const tick = () => {
+      const now = new Date(), part = Object.fromEntries(time.formatToParts(now).map((x) => [x.type, x.value]));
+      hm.textContent = `${part.hour}:${part.minute}`; sec.textContent = part.second;
+      ampm.textContent = part.dayPeriod;
+      const l = day.format(now);
+      if (label.textContent !== l) label.textContent = l;
+      clearTimeout(timer);
+      if (!document.hidden) timer = setTimeout(tick, 1000 - (Date.now() % 1000) + 5); // مع أول كل ثانية بالظبط
+    };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+    tick();
+  }
 })();

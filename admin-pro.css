@@ -337,3 +337,13 @@ html:has(body.admin)::-webkit-scrollbar-thumb { min-height: 64px; border: 4px so
 @supports not selector(::-webkit-scrollbar) { html:has(body.admin), body.admin * { scrollbar-width: thin; scrollbar-color: #6f8dff transparent; } }
 /* الشريط جوه إطار الجدول، والعناوين مابتتقصّش تحته */
 .sh-scroll { scrollbar-gutter: stable; background: linear-gradient(var(--surface-2), var(--surface-2)) top / 100% 47px no-repeat, var(--p-solid); }
+
+/* ============ الساعة ============ */
+.pro-clock { display: grid; gap: 1px; justify-items: center; margin-inline: auto; line-height: 1.2; white-space: nowrap; color: var(--text); }
+.pro-clock b { display: inline-flex; align-items: baseline; gap: 5px; font-weight: 600; font-size: 1.36rem; font-variant-numeric: tabular-nums; } .pro-clock i { min-width: 1.5em; font-style: normal; font-size: .98rem; color: var(--ad-cyan); }
+.pro-clock small { font-size: .78rem; color: var(--muted); }
+@media (min-width: 1001px) { body.admin .dash-top__inner > :is(.dash-top__head, .dash-top__actions, .pro-clock) { flex: none; } body.admin .dash-top__actions :is(.btn, .dash-user__txt) { white-space: nowrap; flex: none; } .pro-search { flex: 0 1 400px; min-width: 150px; } }
+.pro-clock em { font-style: normal; font-weight: 400; font-size: .86rem; color: var(--text-2); }
+@media (max-width: 1480px) { body.admin .dash-preview { font-size: 0; gap: 0; padding: 0 13px; } body.admin .dash-preview .pi { font-size: 1.1rem; margin: 0; } body.admin .dash-preview .pi-wrap { margin: 0; } }
+@media (max-width: 1400px) { .pro-clock small, body.admin .dash-lowstock span:not(.pi-wrap) { display: none; } }
+@media (max-width: 1100px) { .pro-clock { display: none; } }
