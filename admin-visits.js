@@ -35,7 +35,7 @@ const visitsStore = USE_FIREBASE
 function pct(part, whole) {
   if (!whole) return "—";
   const v = (part / whole) * 100;
-  return `${num(v < 10 ? Number(v.toFixed(1)) : Math.round(v))}٪`;
+  return `${num(v < 10 ? Number(v.toFixed(1)) : Math.round(v))}%`;
 }
 
 function renderVisits() {
@@ -141,7 +141,7 @@ function renderAnalytics(days, rangeOrders) {
       <div class="funnel__row">
         <div class="funnel__label"><span>${icon} ${label}</span><b>${num(n)}</b></div>
         <div class="funnel__bar"><i style="width:${w}%"></i></div>
-        ${i ? `<small class="muted">${pct(n, prev)} من الخطوة اللي قبلها</small>` : `<small class="muted">${num(100)}٪</small>`}
+        ${i ? `<small class="muted">${pct(n, prev)} من الخطوة اللي قبلها</small>` : `<small class="muted">${num(100)}%</small>`}
       </div>`;
   }).join("") + sinceNote + (tracked ? "" : `<p class="muted an-note">⏳ خطوات "شافوا منتج / السلة / الدفع" بتتعد من النهارده — بعد ما تحدّث قواعد الأمان في Firebase.</p>`);
 

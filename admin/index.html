@@ -14,7 +14,7 @@
   <title>GTECH MASR | لوحة التحكم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" />
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("gtech-theme")||"dark"}catch(e){}</script>
   <!-- الترجمة لازم تتحمّل قبل core.js عشان الأرقام والعملة تمشي مع اللغة -->
   <script src="i18n.js"></script>
@@ -28,6 +28,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="admin.css?v=31" />
+  <link rel="stylesheet" href="admin-pro.css?v=1" />
+  <script src="admin-digits.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a84ff'/><text x='32' y='44' font-size='36' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>G</text></svg>" />
 </head>
 <body class="admin">
@@ -39,28 +41,31 @@
       <a href="admin/" class="logo"><span class="logo__mark">G</span><span class="logo__text">TECH</span></a>
       <small>إدارة المتجر</small>
     </div>
-    <p class="dash-side__label">الرئيسية</p>
     <nav class="dash-sections" id="dashSections">
+      <p class="pro-nav__label">الشغل اليومي</p>
       <button class="dash-sec active" data-section="overview"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>لوحة التحكم</span></button>
       <button class="dash-sec" data-section="orders"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>الطلبات</span><span class="tab__count" id="newCountBadge" hidden></span></button>
-      <button class="dash-sec" data-section="products"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="M3 7.5V16.5L12 21l9-4.5V7.5"/><path d="M12 12v9"/></svg><span>المنتجات</span><span class="tab__count tab__count--warn" id="lowStockBadge" hidden></span></button>
-      <button class="dash-sec" data-section="leads"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>العملاء</span><span class="tab__count" id="leadsBadge" hidden></span></button>
-      <button class="dash-sec" data-section="carts"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span>سلات متروكة</span><span class="tab__count" id="cartsBadge" hidden></span></button>
-      <button class="dash-sec" data-section="visits"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>الزوار والتقارير</span></button>
-      <button class="dash-sec" data-section="shipping"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>الشحن والدفع</span></button>
-      <button class="dash-sec" data-section="market"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>أسعار السوق</span></button>
-      <button class="dash-sec" data-section="profit"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1.2-1.7-1.8-3-1.8-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.7-3-1.9M12 6v1.7M12 16.3V18"/></svg><span>المكسب</span></button>
-      <button class="dash-sec" data-section="health"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="m9 14 2 2 4-4"/></svg><span>فحص المنتجات</span><span class="tab__count tab__count--warn" id="healthBadge" hidden></span></button>
-      <button class="dash-sec" data-section="sendnew"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3z"/><path d="m10 13 4-4"/></svg><span>ابعت لعميل</span></button>
       <button class="dash-sec" data-section="followups"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0-8-4.9L3 21l4.9-1A9 9 0 0 0 12 21z"/><path d="M12 8v4l2.5 2"/></svg><span>متابعات</span><span class="tab__count" id="followBadge" hidden></span></button>
+      <button class="dash-sec" data-section="carts"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span>سلات متروكة</span><span class="tab__count" id="cartsBadge" hidden></span></button>
+      <p class="pro-nav__label">المتجر</p>
+      <button class="dash-sec" data-section="products"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="M3 7.5V16.5L12 21l9-4.5V7.5"/><path d="M12 12v9"/></svg><span>المنتجات</span><span class="tab__count tab__count--warn" id="lowStockBadge" hidden></span></button>
+      <button class="dash-sec" data-section="health"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="m9 14 2 2 4-4"/></svg><span>فحص المنتجات</span><span class="tab__count tab__count--warn" id="healthBadge" hidden></span></button>
+      <button class="dash-sec" data-section="market"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>أسعار السوق</span></button>
+      <button class="dash-sec" data-section="shipping"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>الشحن والدفع</span></button>
+      <p class="pro-nav__label">متابعة العملاء</p>
+      <button class="dash-sec" data-section="leads"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>العملاء</span><span class="tab__count" id="leadsBadge" hidden></span></button>
+      <button class="dash-sec" data-section="sendnew"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3z"/><path d="m10 13 4-4"/></svg><span>ابعت لعميل</span></button>
       <button class="dash-sec" data-section="replies"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>ردود جاهزة</span></button>
       <button class="dash-sec" data-section="reviews"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8L12 3z"/></svg><span>التقييمات</span></button>
+      <p class="pro-nav__label">الأرقام</p>
+      <button class="dash-sec" data-section="visits"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>الزوار والتقارير</span></button>
+      <button class="dash-sec" data-section="profit"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1.2-1.7-1.8-3-1.8-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.7-3-1.9M12 6v1.7M12 16.3V18"/></svg><span>المكسب</span></button>
     </nav>
     <div class="dash-side__foot">
       <a class="dash-help" href="index.html" target="_blank" rel="noopener">
         <span class="dash-help__icon">🛍️</span>
         <b>متجرك شغال</b>
-        <small>افتح المتجر وشوفه زي العميل ←</small>
+        <small>افتح المتجر</small>
       </a>
       <p class="dash-owner" dir="ltr">© ZiraTech — under the supervision of Eng. Ziad Zakaria Ebrahim &amp; Eng. Ramy Tarek Hafez</p>
     </div>
@@ -74,6 +79,10 @@
       <div class="dash-top__head">
         <span class="dash-top__title" id="dashTitle">لوحة التحكم</span>
         <span class="mode-badge" id="modeBadge"></span>
+      </div>
+      <div class="pro-search" id="proSearch" role="search">
+        <input type="search" id="proSearchIn" placeholder="دوّر على طلب أو منتج أو عميل" autocomplete="off" aria-label="بحث في اللوحة" />
+        <div class="pro-search__pop" id="proSearchPop" hidden></div>
       </div>
       <div class="dash-top__actions">
         <button class="btn btn--ghost btn--sm" id="testEmailBtn" hidden title="ابعت إيميل تجريبي لإيميل المتجر">📧 تجربة الإيميل</button>
@@ -115,7 +124,7 @@
     <div id="overviewSection" class="dash-section">
       <div class="ov-head">
         <div>
-          <h1>نظرة عامة على المتجر</h1>
+          <h1>نظرة عامة</h1>
           <p class="muted" id="ovHello">ده ملخص أداء متجرك وأهم الحاجات اللي محتاجة انتباهك.</p>
         </div>
         <div class="ov-head__tools">
@@ -129,6 +138,7 @@
           <button class="btn btn--ghost btn--sm" id="ovExport">⬇ تصدير التقرير</button>
         </div>
       </div>
+      <div id="ovAlert" hidden></div>
       <section class="ov-kpis" id="ovKpis"></section>
       <div class="ov-row ov-row--chart">
         <section class="card-box ov-card ov-chart">
@@ -138,23 +148,29 @@
         </section>
         <section class="card-box ov-card ov-status" id="ovStatus"></section>
       </div>
+      <div class="ov-row ov-row--chart">
       <section class="card-box ov-card ov-recent">
         <div class="ov-card__head"><div><h3>أحدث الطلبات <span class="ov-chip" id="ovPendingChip" hidden></span></h3></div>
           <button class="btn btn--ghost btn--sm" data-go="orders">كل الطلبات ←</button></div>
         <div class="table-wrap">
-          <table class="orders ov-table"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>المنتجات</th><th>الإجمالي</th><th>الدفع</th><th>الحالة</th></tr></thead><tbody id="ovRecent"></tbody></table>
+          <table class="orders ov-table"><thead><tr><th>المنتجات</th><th>رقم الطلب</th><th>العميل</th><th>الدفع</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="ovRecent"></tbody></table>
           <div class="dash-empty" id="ovRecentEmpty" hidden><span>📭</span><p>مفيش طلبات لسه — أول ما عميل يطلب هيظهر هنا</p></div>
         </div>
       </section>
-      <div class="ov-row ov-row--3">
+      <div class="pro-stack">
+        <section class="card-box ov-card" id="ovTodo"></section>
+        <section class="card-box ov-card" id="ovShip"></section>
+      </div>
+      </div>
+      <div class="ov-row ov-row--chart">
         <section class="card-box ov-card" id="ovStock"></section>
         <section class="card-box ov-card" id="ovBest"></section>
-        <section class="card-box ov-card" id="ovShip"></section>
       </div>
     </div>
 
 
     <div id="ordersSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>الطلبات</h1><p class="muted">كل طلب من أول ما يوصلك لحد ما يتسلّم</p></div></div>
     <section class="sms-meter card-box" id="smsMeter" hidden></section>
       <section class="stats" id="stats"></section>
 
@@ -174,10 +190,11 @@
           </div>
         </div>
 
+        <div class="pro-reasons" id="cancelSummary" hidden></div>
         <div class="table-wrap">
-          <table class="orders">
+          <table class="orders pro-orders">
             <thead>
-              <tr><th>رقم الطلب</th><th>التاريخ</th><th>العميل</th><th>المحافظة</th><th>المنتجات</th><th>الإجمالي</th><th>الدفع</th><th>الحالة</th></tr>
+              <tr><th>المنتجات</th><th>رقم الطلب</th><th>العميل</th><th>الدفع</th><th>الإجمالي</th><th>الحالة</th><th>سبب الإلغاء</th></tr>
             </thead>
             <tbody id="ordersBody"></tbody>
           </table>
@@ -190,6 +207,7 @@
     </div>
 
     <div id="productsSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>المنتجات</h1><p class="muted">الأسعار والكميات والصور في مكان واحد</p></div></div>
       <div class="import-note" id="importNote" hidden>
         <div>
           <b>📥 المنتجات لسه مش في قاعدة البيانات</b>
@@ -240,6 +258,7 @@
       </section>
     </div>
     <div id="visitsSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>الزوار والتقارير</h1><p class="muted">مين دخل المتجر، وجه منين، ووقف فين</p></div></div>
       <div class="visits-head">
         <p class="muted">كل زائر بيتعد مرة واحدة في اليوم. زياراتك إنت من المتصفح ده مش محسوبة.</p>
         <select id="visitsRange" aria-label="الفترة">
@@ -249,6 +268,10 @@
         </select>
       </div>
       <section class="stats" id="visitStats"></section>
+      <section class="card-box dash-panel vchart-panel">
+        <h3 class="vchart__title">الزوار في اليوم</h3>
+        <div class="vchart" id="visitsChart"></div>
+      </section>
       <div class="an-grid">
         <section class="card-box dash-panel">
           <h3 class="vchart__title">🛒 مسار الشراء</h3>
@@ -261,18 +284,6 @@
           <div id="sources" class="sources"></div>
         </section>
       </div>
-      <section class="card-box dash-panel an-links">
-        <div><b>📊 التقارير الكاملة</b><p class="muted">تفاصيل أكتر عن الزوار والإعلانات (الدول، الأجهزة، الصفحات، أداء كل إعلان)</p></div>
-        <div class="an-links__btns">
-          <a class="btn btn--ghost btn--sm" href="https://analytics.google.com/analytics/web/#/realtime" target="_blank" rel="noopener">Google Analytics ↗</a>
-          <a class="btn btn--ghost btn--sm" href="https://business.facebook.com/events_manager2" target="_blank" rel="noopener">Meta Events Manager ↗</a>
-          <a class="btn btn--ghost btn--sm" href="https://adsmanager.facebook.com/" target="_blank" rel="noopener">Meta Ads Manager ↗</a>
-        </div>
-      </section>
-      <section class="card-box dash-panel vchart-panel">
-        <h3 class="vchart__title">الزوار في اليوم</h3>
-        <div class="vchart" id="visitsChart"></div>
-      </section>
       <section class="card-box dash-panel">
         <h3 class="vchart__title">المنتجات الأكتر مشاهدة</h3>
         <div class="table-wrap">
@@ -283,9 +294,18 @@
           <div class="dash-empty" id="topViewedEmpty" hidden><span>👀</span><p>مفيش مشاهدات لسه في الفترة دي</p></div>
         </div>
       </section>
+      <section class="card-box dash-panel an-links">
+        <div><b>📊 التقارير الكاملة</b><p class="muted">تفاصيل أكتر عن الزوار والإعلانات (الدول، الأجهزة، الصفحات، أداء كل إعلان)</p></div>
+        <div class="an-links__btns">
+          <a class="btn btn--ghost btn--sm" href="https://analytics.google.com/analytics/web/#/realtime" target="_blank" rel="noopener">Google Analytics ↗</a>
+          <a class="btn btn--ghost btn--sm" href="https://business.facebook.com/events_manager2" target="_blank" rel="noopener">Meta Events Manager ↗</a>
+          <a class="btn btn--ghost btn--sm" href="https://adsmanager.facebook.com/" target="_blank" rel="noopener">Meta Ads Manager ↗</a>
+        </div>
+      </section>
     </div>
 
     <div id="shippingSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>الشحن والدفع</h1><p class="muted">أسعار التوصيل وطرق الدفع اللي العميل بيشوفها</p></div></div>
       <form class="ship-settings" id="shipForm">
         <section class="card-box dash-panel">
           <h3 class="vchart__title">أسعار الشحن للعميل</h3>
@@ -332,6 +352,7 @@
     </div>
 
     <div id="reviewsSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>التقييمات</h1><p class="muted">رأي عملاءك الحقيقي في المنتجات</p></div></div>
       <section class="card-box dash-panel">
         <p class="muted carts-hint">تقييمات العملاء الحقيقية زي ما بتظهر في صفحات المنتجات. لو فيه تقييم سبام أو فيه ألفاظ، امسحه من هنا.</p>
         <div class="table-wrap">
@@ -345,6 +366,7 @@
     </div>
 
     <div id="cartsSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>سلات متروكة</h1><p class="muted">عملاء قرّبوا يشتروا ومحتاجين تذكير</p></div></div>
       <section class="card-box dash-panel">
         <div class="dash-toolbar">
           <p class="muted carts-hint">العملاء المسجّلين اللي حطّوا حاجات في السلة ومكمّلوش الطلب من أكتر من ساعتين. زرار الواتساب بيفتح محادثة العميل برسالة جاهزة فيها السلة ورابط بيرجّعها زي ما هي (والإيميل للي داخلين بحساب Google).</p>
@@ -366,6 +388,7 @@
     </div>
 
     <div id="marketSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>أسعار السوق</h1><p class="muted">سعرك جنب أسعار المنافسين</p></div></div>
       <section class="card-box dash-panel market">
         <p class="muted carts-hint">جنب كل منتج سعرك وأسعار المنافسين والسعر المقترح: أرخص من أرخص منافس (من اللي إنت مختارهم تحت، واللي المنتج متوفر عنده) بحاجة بسيطة. اكتب «أقل سعر» تقبله لكل منتج عشان الاقتراح مايقعش تحته (بيتحفظ على الجهاز ده بس). عدّل الجديد لو حابب، اختار المنتجات، ودوس «طبّق». <b>سيجما و2B بيتحدّثوا أوتوماتيك، والباقي من نتايج البحث: افتح اللينك واتأكد قبل ما تطبّق.</b></p>
         <div class="mk-bar">
@@ -388,6 +411,7 @@
     </div>
 
     <div id="profitSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>المكسب</h1><p class="muted">بتكسب كام من كل منتج وكل أوردر</p></div></div>
       <section class="card-box dash-panel profit">
         <p class="muted carts-hint">اكتب <b>سعر الشراء</b> لكل منتج، واللوحة تحسب مكسبك في كل أوردر وكل فترة. المكسب = المنتجات بعد الخصم − تكلفتها (+ صافي الشحن لو كتبت تكلفته). بنحسب الأوردرات المتأكدة والمشحونة واللي اتسلمت بس. التكلفة مابتظهرش لأي حد غيرك.</p>
         <div id="pfNote"></div>
@@ -415,6 +439,7 @@
     </div>
 
     <div id="healthSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>فحص المنتجات</h1><p class="muted">الحاجات اللي محتاجة تتصلّح في صفحات المنتجات</p></div></div>
       <section class="card-box dash-panel health">
         <p class="muted carts-hint">فحص لكل المنتجات الظاهرة في المتجر: خسارة، سعر قبل الخصم مش منطقي، كلمة «ضمان» على منتج بدون ضمان، كلام ممنوع (الكمية محدودة، الأكثر مبيعاً، توصيل لكل مصر)، خلصان وظاهر، أغلى من السوق، من غير صور أو وصف. جنب كل مشكلة زرار يصلحها.</p>
         <p class="hl-summary" id="hlSummary"></p>
@@ -429,6 +454,7 @@
     </div>
 
     <div id="followupsSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>متابعات</h1><p class="muted">عملاء مستنيين منك رسالة</p></div></div>
       <section class="card-box dash-panel followups">
         <p class="muted carts-hint">رسايل واتساب جاهزة للعملاء اللي مستنيين منك حاجة. كل رسالة بتتبعت من رقمك بضغطة، واللي اتبعت بيختفي من هنا.</p>
         <div id="fuNote"></div>
@@ -442,6 +468,7 @@
     </div>
 
     <div id="repliesSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>ردود جاهزة</h1><p class="muted">الردود اللي بتتكرر، بضغطة واحدة</p></div></div>
       <section class="card-box dash-panel replies">
         <p class="muted carts-hint">الردود اللي بتتكرر: دوس «انسخ الرد» والصقه في واتساب أو تيك توك أو إنستجرام. «نسخة تعليق قصيرة» للرد على التعليقات. تقدر تعدّل أي رد أو تضيف ردودك.</p>
         <div id="rpNote"></div>
@@ -462,6 +489,7 @@
     </div>
 
     <div id="sendnewSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>ابعت لعميل</h1><p class="muted">صور المنتجات وتفاصيلها على واتساب</p></div></div>
       <section class="card-box dash-panel sendnew">
         <p class="muted carts-hint">ابعت أي منتج لأي رقم واتساب من موبايلك: دوّر على المنتج أو اختار أحدث المنتجات، وكل منتج بيتبعت في صورة متصممة فيها صورته ومميزاته وسعره، ومعاها رسالة بالتفاصيل واللينك. الصور والرسالة بتتبعت من رقمك، ومفيش أي حاجة بتتبعت لوحدها.</p>
         <div class="sendnew__grid">
@@ -509,6 +537,7 @@
     </div>
 
     <div id="leadsSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>العملاء</h1><p class="muted">كل أرقام عملاءك في مكان واحد</p></div></div>
       <section class="card-box dash-panel">
         <div class="dash-toolbar">
           <div class="status-tabs" id="custFilters">
@@ -538,6 +567,8 @@
   </main>
   </div>
   </div>
+
+  <nav class="pro-tabs" id="proTabs" aria-label="أقسام سريعة"><button type="button" data-tab="overview"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>الرئيسية</span></button><button type="button" data-tab="orders"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>الطلبات</span></button><button type="button" data-tab="products"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="M3 7.5V16.5L12 21l9-4.5V7.5"/><path d="M12 12v9"/></svg><span>المنتجات</span></button><button type="button" data-tab="visits"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>الزوار</span></button><button type="button" data-tab="followups"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0-8-4.9L3 21l4.9-1A9 9 0 0 0 12 21z"/><path d="M12 8v4l2.5 2"/></svg><span>متابعات</span></button></nav>
 
   <!-- تفاصيل الطلب -->
   <div class="overlay" id="overlay"></div>
@@ -727,5 +758,6 @@
   <script src="admin-reviews.js"></script>
   <script src="admin-overview.js"></script>
   <script src="admin-manual-order.js"></script>
+  <script src="admin-pro.js?v=1"></script>
 </body>
 </html>

@@ -86,10 +86,13 @@ function renderHealth() {
   badge.textContent = num(cnt.red);
 }
 
+// عدد المشاكل المهمة في المنتجات الظاهرة (بيستخدمه العدّاد وكارت "محتاج منك دلوقتي")
+const hlRed = () => (productsLoaded ? adminProducts.filter((p) => p.active !== false).reduce((s, p) => s + productIssues(p).filter((i) => i.level === "red").length, 0) : 0);
+
 // العدّاد اللي جنب القسم بيتحدث حتى لو القسم مقفول
 function updateHealthBadge() {
   if (!productsLoaded) return;
-  const red = adminProducts.filter((p) => p.active !== false).reduce((s, p) => s + productIssues(p).filter((i) => i.level === "red").length, 0);
+  const red = hlRed();
   $("#healthBadge").hidden = !red;
   $("#healthBadge").textContent = num(red);
 }

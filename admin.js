@@ -17,6 +17,33 @@ const isToday = (iso) => new Date(iso).toDateString() === new Date().toDateStrin
 const itemsCount = (o) => o.items.reduce((s, i) => s + i.qty, 0);
 const statusPill = (s) => `<span class="pill-status pill-status--${s}">${STATUS_ICONS[s]} ${ORDER_STATUSES[s]}</span>`;
 
+const payShort = (l) => String(l || "عند الاستلام").replace(/^الدفع (?=عند)/, "");
+
+// ============ سبب الإلغاء ============
+// بيتسجل في adminData/cancels (بيانات الأدمن الخاصة)، فمش محتاج تعديل في قواعد الأمان ولا بيظهر للعميل
+const CANCEL_REASONS = ["العميل مارّدش", "غيّر رأيه", "السعر", "الشحن", "المنتج نفد", "خارج نطاق التوصيل", "طلب تجريبي", "سبب تاني"];
+const cancelReason = (o) => (typeof privGet === "function" && privGet("cancels")[o.id]) || (o.cancelledBy === "customer" ? "العميل لغاه من الموقع" : "");
+function reasonSelect(o) {
+  const cur = cancelReason(o), list = cur && !CANCEL_REASONS.includes(cur) ? [cur, ...CANCEL_REASONS] : CANCEL_REASONS;
+  return `<select class="pro-reason ${cur ? "is-set" : ""}" data-reason="${escapeHtml(o.id)}" aria-label="سبب إلغاء الطلب ${escapeHtml(o.id)}">
+    <option value="">سجّل السبب</option>${list.map((r) => `<option value="${escapeHtml(r)}" ${r === cur ? "selected" : ""}>${escapeHtml(r)}</option>`).join("")}</select>`;
+}
+function renderCancelSummary(list) {
+  const off = list.filter((o) => o.status === "cancelled"), by = {};
+  off.forEach((o) => { const r = cancelReason(o) || "من غير سبب"; by[r] = (by[r] || 0) + 1; });
+  const box = $("#cancelSummary");
+  box.hidden = statusFilter !== "cancelled" || !off.length;
+  if (!box.hidden) box.innerHTML = `<b>اتلغوا ليه؟</b>${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([r, n]) => `<span>${escapeHtml(r)} <i>${num(n)}</i></span>`).join("")}`;
+}
+$("#ordersBody").addEventListener("change", async (e) => {
+  const sel = e.target.closest("[data-reason]");
+  if (!sel) return;
+  await privPatch("cancels", { [sel.dataset.reason]: sel.value || null });
+  toast(sel.value ? "✅ سبب الإلغاء اتسجل" : "اتشال سبب الإلغاء");
+});
+["privchange", "adminproducts", "catalogloaded"].forEach((ev) => document.addEventListener(ev, () => { if (knownIds) render(); }));
+document.addEventListener("dashboardready", () => { if (typeof privLoad === "function") privLoad("cancels"); });
+
 // ============ البداية ============
 $("#modeBadge").textContent = USE_FIREBASE ? "النظام متصل" : "وضع تجريبي";
 $("#modeBadge").classList.add(USE_FIREBASE ? "mode-badge--live" : "mode-badge--demo");
@@ -193,16 +220,16 @@ function render() {
   renderTabs();
 
   const list = visibleOrders();
+  renderCancelSummary(list);
   $("#ordersBody").innerHTML = list.map((o) => `
     <tr data-id="${escapeHtml(o.id)}" class="${o.status === "new" ? "is-new" : ""}">
-      <td data-label="رقم الطلب"><b class="mono">${escapeHtml(o.id)}</b></td>
-      <td data-label="التاريخ">${shortDate(o.createdAt)}</td>
-      <td data-label="العميل"><b>${escapeHtml(o.customer.name)}</b><small class="mono" dir="ltr">${escapeHtml(o.customer.phone)}</small>${["new", "confirmed", "shipped"].includes(o.status) && typeof riskChip === "function" ? riskChip(o) : ""}${typeof priceChip === "function" ? priceChip(o) : ""}</td>
-      <td data-label="المحافظة">${escapeHtml(o.address.gov)}</td>
-      <td data-label="المنتجات">${num(itemsCount(o))} منتج</td>
-      <td data-label="الإجمالي"><b>${fmt(o.totals.total)}</b></td>
-      <td data-label="الدفع">${escapeHtml(o.payment.label)}${o.payment.status === "pending" ? ` <span class="pay-pill">⏳ مستني التحويل</span>` : o.payment.status === "paid" ? ` <span class="pay-pill pay-pill--ok">✅ اتدفع</span>` : ""}</td>
+      <td data-label="المنتجات">${typeof proProduct === "function" ? proProduct(o) : `${num(itemsCount(o))} منتج`}</td>
+      <td data-label="رقم الطلب"><b class="mono ov-id">${escapeHtml(o.id)}</b><small>${shortDate(o.createdAt)}</small></td>
+      <td data-label="العميل"><b>${escapeHtml(o.customer.name)}</b><small class="mono" dir="ltr">${escapeHtml(o.customer.phone)}</small><small>${escapeHtml(o.address.gov)}</small>${["new", "confirmed", "shipped"].includes(o.status) && typeof riskChip === "function" ? riskChip(o) : ""}${typeof priceChip === "function" ? priceChip(o) : ""}</td>
+      <td data-label="الدفع"><span class="ov-pp">${escapeHtml(payShort(o.payment.label))}</span>${o.payment.status === "pending" ? ` <span class="pay-pill">⏳ مستني التحويل</span>` : o.payment.status === "paid" ? ` <span class="pay-pill pay-pill--ok">✅ اتدفع</span>` : ""}</td>
+      <td data-label="الإجمالي"><b class="pro-money">${fmt(o.totals.total)}</b><small class="pro-pay2">${escapeHtml(payShort(o.payment.label))}</small></td>
       <td data-label="الحالة"><span class="od-status-cell">${statusPill(o.status)}<button type="button" class="od-del" data-del="${escapeHtml(o.id)}" aria-label="حذف الطلب ${escapeHtml(o.id)}" title="حذف الطلب نهائياً">🗑</button></span></td>
+      <td data-label="سبب الإلغاء">${o.status === "cancelled" ? reasonSelect(o) : `<small class="muted">—</small>`}</td>
     </tr>`).join("");
 
   const empty = !list.length;
@@ -250,6 +277,7 @@ $("#searchBox").addEventListener("input", (e) => { query = e.target.value; rende
 
 // ============ تفاصيل الطلب ============
 $("#ordersBody").addEventListener("click", (e) => {
+  if (e.target.closest("[data-reason]")) return;
   const del = e.target.closest("[data-del]");
   if (del) return removeOrder(del.dataset.del, del);
   const row = e.target.closest("tr[data-id]");
