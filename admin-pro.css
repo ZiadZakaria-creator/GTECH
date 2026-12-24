@@ -45,7 +45,7 @@ body.admin .ov-card__head p, body.admin .an-sub { font-size: .92rem; margin-top:
 body.admin .an-sub { margin: 0 0 16px; }
 
 /* ============ القائمة الجانبية ============ */
-body.admin .dash-side { width: 256px; padding: 20px 16px; gap: 0; background: var(--p-side); border-inline-end: 1px solid var(--p-line); scrollbar-width: thin; }
+body.admin .dash-side { width: 256px; padding: 20px 16px; gap: 0; background: var(--p-side); border-inline-end: 1px solid var(--p-line); }
 body.admin .dash-side__brand { border: 0; padding: 0 8px 6px; margin: 0; }
 body.admin .dash-side__brand .logo { font-weight: 700; font-size: 1.3rem; }
 body.admin .dash-side__brand .logo__mark { width: 42px; height: 42px; border-radius: 13px; box-shadow: 0 8px 24px -4px rgba(75,157,255,.35), inset 0 1px 0 rgba(255,255,255,.5); }
@@ -320,3 +320,20 @@ body.admin .sh .ov-thumb { width: 42px; height: 42px; border-radius: 9px; } .sh 
 @media (max-width: 720px) { .sh-bar { flex-wrap: wrap; } .sh-bar .sendnew__search { flex: 1 1 100%; } body.admin .sh-cats { flex-wrap: nowrap; width: 100%; } .sh-scroll { max-height: calc(100vh - 300px); margin-inline: -8px; } .sh tbody th[scope] { min-width: 168px; max-width: 168px; padding: 6px 9px; } .sh tbody th[scope] > span + span { width: 100%; padding: 0; } .sh .ov-thumb { display: none !important; } .sh th b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: .86rem; } .sh input { min-width: 92px; height: 58px; font-size: 16px; } .sh :is(td, tbody th) { height: 59px; } }
 @media (prefers-reduced-motion: reduce) { .sh input { animation-duration: .01s !important; } }
 @media (min-width: 721px) and (max-width: 1640px) { .sh thead th { padding-inline: 11px; font-size: .88rem; } .sh :is(input, .sh-ro) { padding-inline: 11px; } .sh th b { max-width: 270px; } body.admin .sh .pf-tag { font-size: .84rem; padding: 5px 9px; } }
+
+/* ============ شريط السكرول: رفيع ومدوّر بألوان اللوحة، وبينوّر لما تقرب منه ============ */
+body.admin { --sb: linear-gradient(180deg, rgba(84,224,247,.55), rgba(143,139,255,.55)); --sb-on: linear-gradient(180deg, #54e0f7, #8f8bff); --sb-x: linear-gradient(90deg, rgba(84,224,247,.55), rgba(143,139,255,.55)); --sb-x-on: linear-gradient(90deg, #54e0f7, #8f8bff); }
+:root[data-theme="light"] body.admin { --sb: linear-gradient(180deg, rgba(11,127,158,.5), rgba(107,79,216,.5)); --sb-on: linear-gradient(180deg, #0b7f9e, #6b4fd8); --sb-x: linear-gradient(90deg, rgba(11,127,158,.5), rgba(107,79,216,.5)); --sb-x-on: linear-gradient(90deg, #0b7f9e, #6b4fd8); }
+body.admin *::-webkit-scrollbar { width: 14px; height: 14px; background: transparent; }
+body.admin *::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+body.admin *::-webkit-scrollbar-track { background: transparent; border: 0; } body.admin *::-webkit-scrollbar-corner { background: transparent; }
+body.admin *::-webkit-scrollbar-thumb { min-height: 56px; border: 4px solid transparent; border-radius: 99px; background: var(--sb) padding-box; }
+body.admin *::-webkit-scrollbar-thumb:horizontal { background: var(--sb-x) padding-box; }
+body.admin *::-webkit-scrollbar-thumb:is(:hover, :active) { border-width: 3px; background: var(--sb-on) padding-box; } body.admin *::-webkit-scrollbar-thumb:horizontal:is(:hover, :active) { background: var(--sb-x-on) padding-box; }
+body.admin .dash-side::-webkit-scrollbar-thumb { background: transparent; } body.admin .dash-side:hover::-webkit-scrollbar-thumb { background: var(--sb) padding-box; }
+/* الصفحة نفسها */
+html:has(body.admin)::-webkit-scrollbar { width: 14px; background: var(--bar-bg, #0a101d); } html:has(body.admin)::-webkit-scrollbar-button { display: none; } html[data-theme="light"]:has(body.admin) { --bar-bg: #eef2f9; }
+html:has(body.admin)::-webkit-scrollbar-thumb { min-height: 64px; border: 4px solid transparent; border-radius: 99px; background: linear-gradient(180deg, rgba(84,224,247,.6), rgba(143,139,255,.6)) padding-box; } html:has(body.admin)::-webkit-scrollbar-thumb:hover { border-width: 3px; background: linear-gradient(180deg, #54e0f7, #8f8bff) padding-box; }
+@supports not selector(::-webkit-scrollbar) { html:has(body.admin), body.admin * { scrollbar-width: thin; scrollbar-color: #6f8dff transparent; } }
+/* الشريط جوه إطار الجدول، والعناوين مابتتقصّش تحته */
+.sh-scroll { scrollbar-gutter: stable; background: linear-gradient(var(--surface-2), var(--surface-2)) top / 100% 47px no-repeat, var(--p-solid); }
