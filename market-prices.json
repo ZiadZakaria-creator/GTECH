@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-25",
  "note": "سيجما و2B (عن طريق Qarenly) بيتحدّثوا أوتوماتيك مع كل نشر. الباقي من نتايج البحث. افتح اللينك واتأكد قبل ما تطبّق.",
  "trusted": [
   "Games2Egypt",
@@ -912,8 +912,9 @@
   "95": [
    {
     "store": "Amazon.eg",
-    "price": 7838,
-    "url": "https://www.amazon.eg/-/en/HyperX-Cloud-III-Multi-Platform-Detachable/dp/B0F6NYQTJP"
+    "price": 7824,
+    "url": "https://www.amazon.eg/-/en/HyperX-Cloud-III-Multi-Platform-Detachable/dp/B0F6NYQTJP",
+    "checked": "2026-12-25"
    },
    {
     "store": "Noon",
@@ -938,7 +939,7 @@
     "store": "2B",
     "price": 7999,
     "url": "https://2b.com.eg/en/hyperx-cloud-iii-s-wireless-gaming-headset-a59z0aa-black-red.html",
-    "checked": "2026-12-19"
+    "checked": "2026-12-25"
    }
   ],
   "96": [
@@ -997,7 +998,9 @@
    {
     "store": "Amazon.eg",
     "price": 6500,
-    "url": "https://amazon.eg/-/en/WD-Elements-Portable-2TB-portable/dp/B06W55K9N6"
+    "url": "https://amazon.eg/-/en/WD-Elements-Portable-2TB-portable/dp/B06W55K9N6",
+    "stock": "out",
+    "checked": "2026-12-25"
    },
    {
     "store": "Dream2000",
@@ -1010,6 +1013,12 @@
     "url": "https://sigma-computer.com/en/item?id=wd-2tb-elements-portable-external-hard-drive-usb-30-black-3f6x5jw7t71u",
     "stock": "out",
     "checked": "2026-11-11T00:07:45.534Z"
+   },
+   {
+    "store": "Noon",
+    "price": 10499,
+    "url": "https://www.noon.com/egypt-en/elements-portable-external-hard-drive-2tb-black/N15392250A/p/",
+    "checked": "2026-12-25"
    }
   ],
   "103": [
@@ -1122,6 +1131,12 @@
     "url": "https://2b.com.eg/en/jbl-clip5-bluetooth-speaker-red.html",
     "note": "SP215 · عرض Boom Deals خلص",
     "checked": "2026-12-09"
+   },
+   {
+    "store": "Noon",
+    "price": 2800,
+    "note": "السعر من صفحة القسم",
+    "checked": "2026-12-25"
    }
   ],
   "110": [
@@ -1298,24 +1313,88 @@
     "note": "سعر خاص (قبل الخصم 4,699)",
     "checked": "2026-12-23"
    }
+  ],
+  "126": [
+   {
+    "store": "Compu Science",
+    "price": 1199,
+    "url": "https://compuscience.com.eg/en/mouse/4620-bloody-w95-max-naraka-gaming-mouse.html",
+    "checked": "2026-12-25"
+   }
+  ],
+  "127": [
+   {
+    "store": "Compu Science",
+    "price": 1099,
+    "url": "https://compuscience.com.eg/en/mouse/4618-bloody-w63-max-rgb-gaming-mouse-proxy-boom.html",
+    "checked": "2026-12-25"
+   }
+  ],
+  "128": [
+   {
+    "store": "Compu Science",
+    "price": 999,
+    "url": "https://compuscience.com.eg/en/mouse/4626-mouse-gaming-bloody-w60-max-activated-gradient-red.html",
+    "checked": "2026-12-25"
+   }
+  ],
+  "61": [
+   {
+    "store": "Games2Egypt",
+    "price": 2449,
+    "url": "https://www.games2egypt.com/Product/45534/gamesir-super-nova-wireless-controller-with-charging-dock-blue",
+    "checked": "2026-12-25"
+   }
+  ],
+  "62": [
+   {
+    "store": "Amazon.eg",
+    "price": 1799,
+    "url": "https://www.amazon.eg/-/en/GameSir-Controller-Joysticks-Remappable-Compatible/dp/B0F3D25PD3",
+    "note": "ضمان سنة",
+    "checked": "2026-12-25"
+   },
+   {
+    "store": "Games World",
+    "price": 2247,
+    "url": "https://www.gamesworldegypt.com/gamesir-nova-2-lite-wireless-pc-controller-with-hall-effect-joysticks-triggers,-2.4g-wired-1000hz-polling-rate,-remappable-buttons-compatible-with-pc-switch-steam-android-(grey)",
+    "stock": "out",
+    "checked": "2026-12-25"
+   }
+  ],
+  "64": [
+   {
+    "store": "Noon",
+    "price": 2089,
+    "url": "https://www.noon.com/egypt-en/nova-2-lite-wireless-gamepad-bluetooth-2-4g-controller-for-pc-switch-steam-android-ios-hall-effect-joysticks-triggers-1000hz-wired-polling-back-buttons-xiaohai-tuned-edition/N70262071V/p/",
+    "checked": "2026-12-25"
+   }
+  ],
+  "114": [
+   {
+    "store": "Jumia",
+    "price": 4370,
+    "url": "https://www.jumia.com.eg/anker-sound-core-liberty-4-pro-white-133601367.html",
+    "checked": "2026-12-25"
+   }
   ]
  },
  "sigmaUpdated": "2026-11-11T00:07:49.192Z",
  "searched": {
   "101": "2026-12-13",
-  "107": "2026-12-09",
+  "107": "2026-12-25",
   "56": "2026-12-21",
   "57": "2026-12-19",
   "58": "2026-12-19",
-  "59": "2026-12-07",
-  "60": "2026-12-09",
-  "61": "2026-12-09",
-  "62": "2026-12-09",
-  "63": "2026-12-09",
-  "64": "2026-12-09",
+  "59": "2026-12-25",
+  "60": "2026-12-25",
+  "61": "2026-12-25",
+  "62": "2026-12-25",
+  "63": "2026-12-25",
+  "64": "2026-12-25",
   "65": "2026-12-21",
-  "66": "2026-12-09",
-  "67": "2026-12-09",
+  "66": "2026-12-25",
+  "67": "2026-12-25",
   "69": "2026-12-21",
   "47": "2026-12-21",
   "49": "2026-12-11",
@@ -1332,7 +1411,7 @@
   "73": "2026-12-21",
   "51": "2026-12-21",
   "91": "2026-12-13",
-  "109": "2026-12-09",
+  "109": "2026-12-25",
   "110": "2026-12-11",
   "74": "2026-12-13",
   "71": "2026-12-13",
@@ -1391,7 +1470,7 @@
   "27": "2026-12-19",
   "35": "2026-12-23",
   "68": "2026-12-23",
-  "95": "2026-12-19",
+  "95": "2026-12-25",
   "102": "2026-12-23",
   "104": "2026-12-23",
   "105": "2026-12-23",
@@ -1399,8 +1478,8 @@
   "81": "2026-12-23",
   "94": "2026-12-23",
   "98": "2026-12-23",
-  "100": "2026-12-21",
-  "114": "2026-12-13",
+  "100": "2026-12-25",
+  "114": "2026-12-25",
   "115": "2026-12-17",
   "116": "2026-12-17",
   "117": "2026-12-17",
@@ -1408,6 +1487,9 @@
   "119": "2026-12-23",
   "120": "2026-12-23",
   "124": "2026-12-23",
-  "125": "2026-12-23"
+  "125": "2026-12-23",
+  "126": "2026-12-25",
+  "127": "2026-12-25",
+  "128": "2026-12-25"
  }
 }
