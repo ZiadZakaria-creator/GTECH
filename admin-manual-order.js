@@ -37,6 +37,9 @@ function openManualOrder() {
   f.reset();
   $("#moGov").innerHTML = `<option value="">اختار…</option>` + GOVERNORATES.filter((g) => deliversTo(g.name)).map((g) => `<option>${g.name}</option>`).join("");
   $("#moItems").innerHTML = moItemRow();
+  const fillVideos = () => { f.video.innerHTML = `<option value="">مش من فيديو / مش عارف</option>` + videoList().map((v) => `<option value="${v.id}">V${v.id} — ${escapeHtml(v.name)}</option>`).join(""); };
+  fillVideos();
+  privLoad("videos").then(fillVideos);
   moRender();
   $("#moModal").hidden = false;
   f.name.focus();
@@ -75,6 +78,7 @@ $("#moForm").addEventListener("submit", async (e) => {
     payment: { method: "cod", label: "الدفع عند الاستلام" },
     promo: "",
     source: "whatsapp",
+    video: f.video.value || "", // من كود الفيديو اللي في آخر رسالة العميل (V3)
     enteredBy: "admin", // اتسجّل من اللوحة مش من الموقع
     totals: { subtotal: sub, shipping: ship, discount: 0, total },
     bundles: [],

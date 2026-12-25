@@ -49,7 +49,7 @@ function slotCard(s) {
       <a class="setup-item__name" href="${productUrl(p.id)}">${escapeHtml(p.name)}</a>
       <div class="setup-item__meta">
         <b class="setup-item__price">${fmt(p.price)}</b>
-        <small>${hasWarranty(p) ? `🛡️ ضمان ${escapeHtml(warrantyText(p))}` : "بدون ضمان"}</small>
+        <small>${hasWarranty(p) ? `🛡️ ضمان ${escapeHtml(warrantyText(p))}` : warrantyText(p) ? "بدون ضمان" : "الضمان: اسألنا"}</small>
       </div>
       <div class="setup-item__swap">
         <button type="button" class="btn btn--ghost btn--sm" data-swap="${s.key}" data-dir="-1" ${i > 0 ? "" : "disabled"} aria-label="بديل أرخص">↓ أرخص</button>

@@ -129,6 +129,7 @@
           var u=new URL(a.getAttribute("href"), location.href);
           u.searchParams.set("utm_source", src);
           u.searchParams.set("utm_medium", med);
+          if(/^\d{1,4}[tifyw]?$/i.test(q.get("v")||"")) u.searchParams.set("v", q.get("v")); // لينك فيديو (visits.js)
           a.setAttribute("href", u.pathname.split("/").pop() + u.search + u.hash);
         });
       }catch(e){}

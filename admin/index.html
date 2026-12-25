@@ -18,7 +18,7 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("gtech-theme")||"dark"}catch(e){}</script>
   <!-- الترجمة لازم تتحمّل قبل core.js عشان الأرقام والعملة تمشي مع اللغة -->
   <script src="i18n.js"></script>
-  <script src="admin-i18n.js?v=202"></script>
+  <script src="admin-i18n.js?v=207"></script>
   <link rel="manifest" href="manifest-admin.webmanifest" />
   <meta name="theme-color" content="#070b14" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -28,7 +28,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="admin.css?v=31" />
-  <link rel="stylesheet" href="admin-pro.css?v=5" />
+  <link rel="stylesheet" href="admin-pro.css?v=6" />
   <script src="admin-digits.js?v=201"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a84ff'/><text x='32' y='44' font-size='36' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>G</text></svg>" />
 </head>
@@ -59,6 +59,7 @@
       <button class="dash-sec" data-section="replies"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>ردود جاهزة</span></button>
       <button class="dash-sec" data-section="reviews"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8L12 3z"/></svg><span>التقييمات</span></button>
       <p class="pro-nav__label">الأرقام</p>
+      <button class="dash-sec" data-section="videos"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m10 9 5.5 3-5.5 3z"/></svg><span>لينكات الفيديوهات</span></button>
       <button class="dash-sec" data-section="visits"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>الزوار والتقارير</span></button>
       <button class="dash-sec" data-section="profit"><svg class="dash-sec__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1.2-1.7-1.8-3-1.8-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.7-3-1.9M12 6v1.7M12 16.3V18"/></svg><span>المكسب</span></button>
     </nav>
@@ -313,7 +314,7 @@
           <h3 class="vchart__title">أسعار الشحن للعميل</h3>
           <p class="muted">السعر اللي العميل بيدفعه حسب محافظته. شيل علامة "بنوصّل" من أي محافظة مش عايز توصّلها.</p>
           <div class="ship-top">
-            <label class="field"><span>شحن مجاني للطلبات فوق (ج.م)</span><input name="freeOver" type="number" min="0" step="1" inputmode="numeric" disabled /><small class="muted">🔒 الشحن المجاني متوقف دلوقتي (FREE_SHIPPING_ON في shipping.js)</small></label>
+            <label class="field"><span>شحن مجاني للطلبات فوق (ج.م)</span><input name="freeOver" type="number" min="0" step="1" inputmode="numeric" disabled /><small class="muted">🔒 الشحن المجاني متوقف دلوقتي. متوقف بطلبك</small></label>
             <label class="field"><span>سعر الشحن السريع (ج.م)</span><input name="expressPrice" type="number" min="0" step="1" inputmode="numeric" /><small class="muted">0 = الشحن السريع مقفول</small></label>
           </div>
           <div class="table-wrap">
@@ -479,6 +480,33 @@
       </section>
     </div>
 
+    <div id="videosSection" class="dash-section" hidden>
+      <div class="ov-head pro-head"><div><h1>لينكات الفيديوهات</h1><p class="muted">كل فيديو بلينك لوحده، وتشوف أنهي واحد بيبيع</p></div></div>
+      <div class="stats vl-stats" id="vlStats"></div>
+      <section class="card-box dash-panel vl">
+        <h4 class="pf-h">➕ فيديو جديد</h4>
+        <form class="vl-form" id="vlForm">
+          <label class="field"><span>اسم الفيديو</span><input name="vname" maxlength="60" placeholder="مثلاً: فيلم الـ 3 ماوسات" autocomplete="off" required /></label>
+          <label class="field"><span>اللينك يفتح على</span><select name="target" id="vlTarget"></select></label>
+          <button class="btn btn--primary" type="submit">اعمل اللينك</button>
+        </form>
+        <div class="vl-starters" id="vlStarters" hidden></div>
+        <div id="vlNote"></div>
+      </section>
+      <section class="card-box dash-panel vl">
+        <h4 class="pf-h">📈 الفيديوهات</h4>
+        <div id="vlList" class="vl-list"></div>
+        <details class="vl-help"><summary>أحط اللينك فين؟</summary>
+          <ul>
+            <li><b>تيك توك وإنستجرام:</b> اللينك في الوصف مابيتداسش عليه، فحطه في البايو طول ما الفيديو شغال، أو ابعته في الرسايل. في ستوري إنستجرام استخدم ستيكر اللينك.</li>
+            <li><b>فيسبوك ويوتيوب:</b> حطه في الوصف أو في أول تعليق.</li>
+            <li><b>لو الزبون طلب على واتساب:</b> رسالته هيبقى في آخرها كود الفيديو (زي V3). اختار الفيديو وإنت بتسجّل الطلب من «طلب من واتساب» عشان يتحسب.</li>
+            <li>زياراتك إنت من المتصفح ده مش محسوبة، وكل زائر بيتعد مرة واحدة في اليوم لكل فيديو.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+
     <div id="followupsSection" class="dash-section" hidden>
       <div class="ov-head pro-head"><div><h1>متابعات</h1><p class="muted">عملاء مستنيين منك رسالة</p></div></div>
       <section class="card-box dash-panel followups">
@@ -630,7 +658,7 @@
         <label class="field"><span>السعر (ج.م) *</span><input name="price" type="number" min="1" step="1" inputmode="numeric" required /><em></em></label>
         <label class="field"><span>السعر قبل الخصم</span><input name="old" type="number" min="0" step="1" inputmode="numeric" placeholder="اختياري" /><em></em></label>
         <label class="field"><span>الكمية في المخزون *</span><input name="stock" type="number" min="0" step="1" inputmode="numeric" required /><em></em></label>
-        <label class="field"><span>الضمان</span><input name="warranty" maxlength="40" placeholder="مثال: سنتين" /><small class="muted">لو فاضي: سنة للإكسسوارات وسنتين للباقي</small></label>
+        <label class="field"><span>الضمان</span><input name="warranty" maxlength="40" list="peWarranties" placeholder="اختار أو اكتب: سنة" /><small class="muted">لو فاضي المتجر بيقول «اسألنا قبل ما تطلب»</small><datalist id="peWarranties"><option value="بدون ضمان"></option><option value="3 شهور"></option><option value="6 شهور"></option><option value="سنة"></option><option value="18 شهر"></option><option value="سنتين"></option><option value="3 سنين"></option></datalist></label>
         <label class="field"><span>شارة على الصورة</span><input name="tag" maxlength="12" placeholder="مثال: جديد" /><small class="muted">لو فاضية بيظهر الخصم لوحده</small></label>
         <label class="pe-switch pe-full"><input type="checkbox" name="active" checked /> <span>ظاهر في المتجر</span></label>
       </section>
@@ -675,6 +703,7 @@
         <label class="field"><span>المدينة / المنطقة</span><input name="city" required autocomplete="off" /></label>
         <label class="field field--full"><span>العنوان بالتفصيل</span><input name="address" required autocomplete="off" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة" /></label>
         <label class="field field--full"><span>ملاحظات (اختياري)</span><input name="notes" autocomplete="off" /></label>
+        <label class="field field--full"><span>جه من فيديو؟ (الكود في آخر رسالته، زي V3)</span><select name="video"></select></label>
       </div>
       <h4>المنتجات</h4>
       <div id="moItems" class="mo-items"></div>
@@ -757,34 +786,35 @@
   <script src="data.js"></script>
   <script src="firebase-config.js"></script>
   <script src="core.js"></script>
-  <script src="catalog.js?v=205"></script>
-  <script src="shipping.js"></script>
+  <script src="catalog.js?v=207"></script>
+  <script src="shipping.js?v=207"></script>
   <script src="payment.js?v=205"></script>
   <script src="api.js?v=205"></script>
   <script src="email.js"></script>
   <script src="admin-private.js"></script>
-  <script src="admin.js?v=202"></script>
-  <script src="admin-invoice.js?v=205"></script>
-  <script src="admin-products.js?v=205"></script>
+  <script src="admin.js?v=207"></script>
+  <script src="admin-invoice.js?v=207"></script>
+  <script src="admin-products.js?v=207"></script>
   <script src="admin-excel.js"></script>
   <script src="admin-bulk-images.js"></script>
   <script src="admin-alerts.js"></script>
   <script src="admin-carts.js"></script>
-  <script src="admin-visits.js?v=201"></script>
+  <script src="admin-visits.js?v=207"></script>
+  <script src="admin-videos.js?v=207"></script>
   <script src="admin-promo-card.js"></script>
   <script src="admin-leads.js"></script>
   <script src="admin-send-new.js"></script>
   <script src="admin-market.js"></script>
   <script src="admin-profit.js"></script>
   <script src="admin-risk.js"></script>
-  <script src="admin-health.js?v=201"></script>
+  <script src="admin-health.js?v=207"></script>
   <script src="admin-followups.js"></script>
-  <script src="admin-replies.js"></script>
+  <script src="admin-replies.js?v=207"></script>
   <script src="admin-preorder.js?v=205"></script>
   <script src="admin-shipping.js?v=205"></script>
   <script src="admin-reviews.js"></script>
-  <script src="admin-overview.js?v=201"></script>
-  <script src="admin-manual-order.js"></script>
+  <script src="admin-overview.js?v=207"></script>
+  <script src="admin-manual-order.js?v=207"></script>
   <script src="admin-sheet.js?v=1"></script>
   <script src="admin-pro.js?v=3"></script>
 </body>

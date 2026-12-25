@@ -48,7 +48,7 @@ function invoiceHtml(o) {
   const warrantyOf = (id) => {
     const list = typeof adminProducts !== "undefined" && adminProducts.length ? adminProducts : products;
     const p = list.find((x) => x.id === Number(id));
-    if (!p) return "";
+    if (!p || !String(p.warranty || "").trim()) return ""; // مش مكتوب ← الخانة تفضل فاضية في الفاتورة
     if (typeof hasWarranty === "function" && !hasWarranty(p)) return "بدون ضمان";
     const w = (typeof warrantyText === "function" ? warrantyText(p) : String(p.warranty || "")).trim()
       .replace(/^12\s*(شهر|شهور)$/, "سنة").replace(/^24\s*(شهر|شهور)$/, "سنتين");

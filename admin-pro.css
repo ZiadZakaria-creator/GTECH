@@ -239,7 +239,7 @@ body.admin .rp-form[hidden] { display: none; } body.admin .fu-row small[dir="ltr
 body.admin .rp-form { background: var(--p-tint) !important; box-shadow: inset 0 0 0 1px var(--p-hi); }
 body.admin #rpList { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; } body.admin #rpList .rp-cat { grid-column: 1 / -1; margin-bottom: 0; }
 body.admin .profit .stats { margin: 4px 0; } body.admin .profit .stat { background: var(--p-tint) !important; box-shadow: inset 0 0 0 1px var(--p-hi); } body.admin .profit .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-body.admin .sendnew__grid { grid-template-columns: 340px minmax(0, 1fr); gap: 24px; } body.admin .sendnew__form { top: 92px; } body.admin .sendnew__label { font-weight: 600; font-size: 1rem; } body.admin .sendnew__mode span { border: 0; box-shadow: inset 0 0 0 1px var(--border); background: var(--p-tint); font-weight: 500; font-size: .92rem; } body.admin .sendnew__mode input:checked + span { background: rgba(110,168,255,.13); box-shadow: inset 0 0 0 1.5px rgba(110,168,255,.6); } body.admin .sendnew__info b { font-weight: 500; font-size: .94rem; line-height: 1.55; } body.admin .sendnew__info small { font-size: .88rem; } body.admin .sendnew__list { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+body.admin .sendnew__grid { grid-template-columns: 340px minmax(0, 1fr); gap: 24px; } body.admin .sendnew__form { top: 92px; } body.admin .sendnew__label { font-weight: 600; font-size: 1rem; } body.admin .sendnew__mode .pi-wrap { display: inline-block; padding: 0; background: none !important; box-shadow: none !important; } body.admin .sendnew__mode > span { border: 0; box-shadow: inset 0 0 0 1px var(--border); background: var(--p-tint); font-weight: 500; font-size: .92rem; } body.admin .sendnew__mode input:checked + span { background: rgba(110,168,255,.13); box-shadow: inset 0 0 0 1.5px rgba(110,168,255,.6); } body.admin .sendnew__info b { font-weight: 500; font-size: .94rem; line-height: 1.55; } body.admin .sendnew__info small { font-size: .88rem; } body.admin .sendnew__list { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
 body.admin .sendnew__item { padding: 12px; } body.admin .sendnew__item input { top: 10px; inset-inline-start: 10px; }
 body.admin .ship-settings { display: grid; } body.admin .ship-table td { padding: 9px 14px; } body.admin .ship-top { margin: 14px 0; }
 
@@ -373,4 +373,37 @@ body.admin .pay-pill--pre { background: rgba(31,174,142,.15); color: #4fd3b3; }
   .pre-table, .pre-table tbody { display: block; } .pre-table thead { display: none; }
   .pre-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding: 14px 0; border-top: 1px solid var(--border); } .pre-table td { border: 0; padding: 0; }
   .pre-table td:first-child { grid-column: 1 / -1; } .pre-table td:not(:first-child)::before { content: attr(data-label); display: block; font-size: .8rem; color: var(--text-2); margin-bottom: 4px; }
+}
+
+/* ---------- جداول السلات والتقييمات على شاشة اللابتوب: الزراير ماتتقطعش ---------- */
+@media (min-width: 721px) {
+  body.admin :is(#cartsBody, #reviewsBody) td { white-space: normal; }
+  body.admin #cartsBody td:nth-child(3), body.admin #cartsBody td:nth-child(4), body.admin #reviewsBody td:nth-child(5), body.admin .dash-stars { white-space: nowrap; }
+  body.admin :is(#cartsBody, #reviewsBody) td:last-child .btn { margin-block: 3px; white-space: nowrap; }
+}
+/* أحدث الطلبات في نظرة عامة: الإجمالي والحالة أهم من رقم الطلب والدفع على اللابتوب (والتفاصيل كلها جوه الطلب) */
+@media (min-width: 721px) and (max-width: 1500px) { body.admin .ov-table :is(th, td):is(:nth-child(2), :nth-child(4)) { display: none; } }
+/* الرسم الصغير جنب الرقم: بياخد المساحة الفاضلة بس */
+body.admin .ov-kpi { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
+body.admin .ov-spark { width: 100%; max-width: 118px; justify-self: end; }
+
+/* ---------- لينكات الفيديوهات ---------- */
+.vl + .vl { margin-top: 16px; }
+body.admin .vl-stats { margin-bottom: 16px; } body.admin .stat b.vl-best { font-size: 1.15rem; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
+.vl-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; margin-top: 12px; }
+.vl-form .field { margin: 0; } .vl-form .btn { min-height: 46px; }
+.vl-starters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; color: var(--text-2); } .vl-starters[hidden] { display: none; }
+.vl-list { display: grid; gap: 14px; margin-top: 12px; }
+.vl-card { padding: 18px 20px; border-radius: 18px; background: var(--p-tint); display: grid; gap: 14px; }
+.vl-card header { display: flex; justify-content: space-between; gap: 12px; align-items: start; } .vl-card header b { font-weight: 600; font-size: 1.12rem; } .vl-card header small { display: block; color: var(--text-2); margin-top: 2px; }
+.vl-nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; } .vl-nums dt { color: var(--text-2); font-size: .9rem; } .vl-nums dd { margin: 2px 0 0; font-weight: 600; font-size: 1.25rem; }
+.vl-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 8px; }
+.vl-link { display: grid; grid-template-columns: 10px 1fr auto; column-gap: 9px; align-items: center; padding: 10px 12px; min-height: 58px; border: 0; border-radius: 13px; background: var(--p-tint); color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.vl-link:hover { box-shadow: inset 0 0 0 1.5px rgba(110,168,255,.5); } .vl-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.vl-link i { width: 10px; height: 10px; border-radius: 50%; } .vl-link span { font-weight: 500; } .vl-link small { grid-column: 2; color: var(--text-2); font-size: .84rem; } .vl-link em { grid-column: 3; grid-row: 1 / 3; font-style: normal; pointer-events: none; }
+body.admin .vl-link em { padding: 0; width: 38px; min-height: 38px; display: inline-grid; place-items: center; } .vl-link em > span:not(.pi-wrap) { display: none; }
+.vl-cap { margin: 0 0 -6px; color: var(--text-2); font-size: .92rem; } body.admin .vl > .pf-h { margin-top: 0; } .vl-card header .icon-btn { flex: none; }
+.vl-help { margin-top: 16px; } .vl-help summary { cursor: pointer; font-weight: 600; color: var(--primary); min-height: 44px; display: flex; align-items: center; } .vl-help li { margin: 8px 0; line-height: 1.8; color: var(--text-2); } .vl-help li b { color: var(--text); font-weight: 600; }
+@media (max-width: 720px) {
+  .vl-form { grid-template-columns: 1fr; } .vl-nums { grid-template-columns: 1fr 1fr; } .vl-links { grid-template-columns: 1fr; }
 }

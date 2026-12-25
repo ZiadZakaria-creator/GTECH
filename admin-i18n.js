@@ -11,6 +11,11 @@
     "العملاء": "Customers",
     "سلات متروكة": "Abandoned Carts",
     "الزوار والتقارير": "Visitors & Reports",
+    "لينكات الفيديوهات": "Video Links",
+    "كل فيديو بلينك لوحده، وتشوف أنهي واحد بيبيع": "One link per video, so you can see which one sells",
+    "فيديو جديد": "New video", "اسم الفيديو": "Video name", "اللينك يفتح على": "Link opens", "اعمل اللينك": "Create link", "الفيديوهات": "Videos",
+    "أحط اللينك فين؟": "Where do I put the link?", "زيارات من الفيديوهات": "Visits from videos", "طلبات من الفيديوهات": "Orders from videos",
+    "مبيعات الفيديوهات": "Sales from videos", "أكتر فيديو بيبيع": "Best selling video", "زيارات": "Visits", "داسوا واتساب": "WhatsApp clicks", "نسبة اللي طلبوا": "Order rate", "انسخ اللينك": "Copy link", "لسه بدري": "Too early",
     "الشحن والدفع": "Shipping & Payment",
     "التقييمات": "Reviews",
     "الرئيسية": "Main",
@@ -45,7 +50,7 @@
     "إجمالي المبيعات": "Total Sales",
     "عدد الطلبات": "Orders Count",
     "متوسط قيمة الطلب": "Average Order Value",
-    "مقارنة بالفترة اللي قبلها": "vs. previous period",
+    "مقارنة بالفترة اللي قبلها": "vs. previous period", "عن الفترة اللي قبلها": "vs. previous period",
     "من غير الملغي": "excluding cancelled",
 
     // ---- شارت المبيعات والطلبات ----

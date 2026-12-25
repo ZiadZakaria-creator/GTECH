@@ -37,6 +37,7 @@ function productIssues(p) {
   for (const [re, label] of HL_BANNED) if (re.test(all)) add("red", `مكتوب فيه ${label}`);
   if ((p.stock ?? 1) <= 0) add("orange", "خلصان من المخزون وظاهر في المتجر بعلامة «نفد»", ["hide", "edit"]);
   if (minM && p.price > minM * 1.10) add("orange", `أغلى من أرخص منافس (${num(minM)}) بـ ${num(Math.round(((p.price - minM) / minM) * 100))}%`, ["market"]);
+  if (hasWarranty(p) && !/[^\d\s]/.test(toLatinDigits(String(p.warranty)))) add("orange", `الضمان مكتوب «${escapeHtml(String(p.warranty).trim())}» من غير وحدة، وبيظهر للعميل «${escapeHtml(warrantyText(p))}» — اكتب الوحدة (شهر أو سنة)`);
   if (!warrantyText(p)) add("gray", "الضمان مش مكتوب (اكتب المدة أو «بدون ضمان»)");
   if (!(p.images || []).length) add("gray", "من غير صور", ["img", "edit"]);
   if (String(p.desc || "").trim().length < 40) add("gray", "الوصف فاضي أو قصير أوي");

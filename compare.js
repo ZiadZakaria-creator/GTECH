@@ -40,7 +40,7 @@ function renderCompare() {
     cmpRow("الخصم", items.map((p) => (p.old ? `${num(discount(p))}% (وفّر ${fmt(p.old - p.price)})` : ""))),
     cmpRow("المخزون", items.map((p) => (inStock(p) ? (p.stock <= 5 ? `باقي ${num(p.stock)}` : "متوفر") : "نفد"))),
     cmpRow("الماركة", items.map((p) => p.brand)),
-    cmpRow("الضمان", items.map((p) => (hasWarranty(p) ? warrantyText(p) : "من غير ضمان"))),
+    cmpRow("الضمان", items.map((p) => (hasWarranty(p) ? warrantyText(p) : warrantyText(p) ? "من غير ضمان" : "اسألنا"))),
     cmpRow("القسم", items.map((p) => categoryLabel(p.cat))),
     ...optKeys.map((k) => cmpRow(k, items.map((p) => (p.options[k] || []).join("، ")))),
     ...specKeys.map((k) => cmpRow(k, items.map((p) => p.specs[k]))),

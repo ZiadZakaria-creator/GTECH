@@ -82,7 +82,7 @@ function compareBoxHtml(p) {
   const { q } = t;
   const esc = escapeHtml;
   const rows = t.diffs.slice(0, 4).map((k) => `<tr><th>${esc(k)}</th><td>${esc(p.specs[k])}</td><td>${esc(q.specs[k])}</td></tr>`).join("");
-  const w = (x) => (hasWarranty(x) ? esc(warrantyText(x)) : "بدون ضمان");
+  const w = (x) => (hasWarranty(x) ? esc(warrantyText(x)) : warrantyText(x) ? "بدون ضمان" : "اسألنا");
   const diff = Math.abs(p.price - q.price);
   const cheaper = (x) => (diff && x.price < (x === p ? q : p).price ? `<small class="pd-cmp__tag">أرخص بـ ${fmt(diff)}</small>` : "");
   return `
@@ -260,7 +260,7 @@ function renderDetail(p) {
         <div class="pd__perks">
           <div><span>💵</span><p>${reserve ? `عربون <b>${fmt(reserveDeposit(p))}</b> والباقي عند الاستلام` : "الدفع <b>عند الاستلام</b> — ادفع لما يوصلك"}</p></div>
           <div><span>🚚</span><p><b>${shipText}</b> للقاهرة والجيزة${reserve ? "" : ` · متوقع ${delivery}`}</p></div>
-          <div><span>🛡️</span><p>${hasWarranty(p) ? `ضمان لمدة <b>${esc(warrantyText(p))}</b>` : "المنتج ده <b>من غير ضمان</b>"}</p></div>
+          <div><span>🛡️</span><p>${hasWarranty(p) ? `ضمان لمدة <b>${esc(warrantyText(p))}</b>` : warrantyText(p) ? "المنتج ده <b>من غير ضمان</b>" : `الضمان: <b>${WARRANTY_ASK}</b>`}</p></div>
           <div><span>🔄</span><p><a href="policies.html#returns">استرجاع أو استبدال خلال <b>14 يوم</b></a></p></div>
         </div>
       </div>
@@ -293,7 +293,7 @@ function renderDetail(p) {
         <tr><th>الماركة</th><td>${esc(p.brand)}</td></tr>
         <tr><th>القسم</th><td>${categoryLabel(p.cat)}</td></tr>
         ${Object.entries(p.specs).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
-        <tr><th>الضمان</th><td>${hasWarranty(p) ? `ضمان ${esc(warrantyText(p))}` : "من غير ضمان"}</td></tr>
+        <tr><th>الضمان</th><td>${hasWarranty(p) ? `ضمان ${esc(warrantyText(p))}` : warrantyText(p) ? "من غير ضمان" : WARRANTY_ASK}</td></tr>
       </tbody>
     </table>`;
 

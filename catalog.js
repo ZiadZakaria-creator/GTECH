@@ -357,7 +357,15 @@ refreshCatalog();
 
 // مدة الضمان: اللي صاحب المتجر كتبه للمنتج بس. لو الخانة فاضية مانوعدش بضمان من عندنا
 // (زي صفحات جوجل في build-seo.mjs) — املاها من اللوحة
-const warrantyText = (p) => String(p.warranty || "").trim();
+// بنظبط اللي اتكتب من غير وحدة أو بالمقلوب: «12» ← «12 شهر»، «شهر 18» ← «18 شهر» (رقم أقل من 6 من غير وحدة بيفضل زي ما هو: شهور ولا سنين؟)
+const warrantyMonths = (n) => (n === 1 ? "شهر" : n === 2 ? "شهرين" : n <= 10 ? `${n} شهور` : `${n} شهر`);
+const warrantyText = (p) => {
+  const w = toLatinDigits(String(p.warranty || "")).trim().replace(/\s+/g, " ");
+  const n = +(/^(?:(?:شهر|شهور|أشهر) )?(\d{1,2})$/.exec(w)?.[1] || 0);
+  return n && (n >= 6 || /^[^\d]/.test(w)) ? warrantyMonths(n) : w;
+};
+// الخانة فاضية = مش عارفين، فمانقولش «من غير ضمان»: العميل يسأل
+const WARRANTY_ASK = "اسألنا قبل ما تطلب";
 const hasWarranty = (p) => !!warrantyText(p) && !/^(لا|بدون|مفيش|no|none|0)/i.test(warrantyText(p));
 
 // ============ ألوان الأقسام والصور المقصوصة (كارت المنتج، بوسترات الأقسام، المحفظة...) — الصور في float-images.js ============

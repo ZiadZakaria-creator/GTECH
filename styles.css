@@ -1356,7 +1356,7 @@ img[data-fs].is-loaded { opacity: 1; }
   .fields { grid-template-columns: 1fr; }
   .checkout__form fieldset, .summary { padding: 18px; }
   .steps li + li::before { width: 18px; }
-  .steps { font-size: .85rem; gap: 8px; }
+  .steps { font-size: .82rem; gap: 6px; flex-wrap: nowrap; } .steps li { gap: 6px; white-space: nowrap; } .steps li + li::before { width: 10px; flex: none; } .steps span { width: 28px; height: 28px; flex: none; }
   .head-actions { width: 100%; }
   .head-actions .btn { flex: 1; }
   .success__box { grid-template-columns: 1fr; }
@@ -2956,4 +2956,10 @@ a.pc__reserve { text-decoration: none; }
   .pd-reserve li b { order: 2; }
   .pd-reserve li + li { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--border); padding-top: 10px; }
   .fit-seg button { flex: 1 1 28%; padding: 8px 10px; }
+}
+
+/* الموبايل: صفحة المنتج أول شاشة للمنتج نفسه (واتساب موجود في شريط الشراء وتحت الزرار)، والألعاب بعد المنتجات في الرئيسية */
+@media (max-width: 800px) {
+  .product-page :is(.wa-float, .app-banner) { display: none !important; }
+  .home-v2 main { display: flex; flex-direction: column; } .home-v2 main > * { min-width: 0; } .home-v2 main > .play { order: 1; }
 }

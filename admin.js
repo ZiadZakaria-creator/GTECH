@@ -541,6 +541,7 @@ function openOrder(id, show = true) {
       <p>${escapeHtml(a.gov)} — ${escapeHtml(a.city)}</p>
       <p>${escapeHtml(a.street)}</p>
       ${a.notes ? `<p class="od-note">📝 ${escapeHtml(a.notes)}</p>` : ""}
+      ${o.video && typeof videoLabel === "function" ? `<p class="muted">🎬 جه من فيديو: <b>${escapeHtml(videoLabel(o.video))}</b></p>` : ""}
       ${o.heardFrom ? `<p class="muted">🔎 عرفنا من: <b>${escapeHtml(o.heardFrom)}</b></p>` : ""}
     </section>
 

@@ -260,6 +260,7 @@ function buildOrder(d, t) {
     payment: isTransfer(d.pay) ? { method: d.pay, label: payLabels[d.pay], status: "pending", to: transferTarget(d.pay) } : { method: d.pay, label: payLabels[d.pay] },
     promo: t.app ? APP_FIRST.code : promo,
     source: typeof orderSource === "function" ? orderSource() : "direct",
+    video: typeof orderVideo === "function" ? orderVideo() : "", // لينك الفيديو اللي جه منه (زي "3t")
     // إجابة العميل نفسه (المصدر الأوتوماتيك مش بيعرف الترشيح من صاحب أو ماركت بليس)
     heardFrom: HEARD_FROM.includes(d.heardFrom) ? d.heardFrom : "",
     // الخصم = الباكدج + (أول أوردر أو الكود)، عشان المجموع − الخصم + الشحن = الإجمالي في اللوحة والإيميل

@@ -88,7 +88,7 @@ function renderVisits() {
 
   // ============ المنتجات الأكتر مشاهدة ============
   const views = new Map();
-  viewDocs.filter((v) => v.day >= from).forEach((v) => views.set(Number(v.productId), (views.get(Number(v.productId)) || 0) + (v.count || 0)));
+  viewDocs.filter((v) => v.day >= from && Number(v.productId) < 900000).forEach((v) => views.set(Number(v.productId), (views.get(Number(v.productId)) || 0) + (v.count || 0)));
   const bought = new Map();
   rangeOrders.forEach((o) => o.items.forEach((i) => bought.set(Number(i.id), (bought.get(Number(i.id)) || 0) + 1)));
   const list = alertProducts();
@@ -141,7 +141,7 @@ function renderAnalytics(days, rangeOrders) {
       <div class="funnel__row">
         <div class="funnel__label"><span>${icon} ${label}</span><b>${num(n)}</b></div>
         <div class="funnel__bar"><i style="width:${w}%"></i></div>
-        ${i ? `<small class="muted">${pct(n, prev)} من الخطوة اللي قبلها</small>` : `<small class="muted">${num(100)}%</small>`}
+        ${i ? `<small class="muted">${n > prev ? "اللي داسوا «اطلبه دلوقتي» بيدخلوا الدفع من غير السلة" : `${pct(n, prev)} من الخطوة اللي قبلها`}</small>` : `<small class="muted">${num(100)}%</small>`}
       </div>`;
   }).join("") + sinceNote + (tracked ? "" : `<p class="muted an-note">⏳ خطوات "شافوا منتج / السلة / الدفع" بتتعد من النهارده — بعد ما تحدّث قواعد الأمان في Firebase.</p>`);
 

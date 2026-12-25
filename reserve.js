@@ -116,6 +116,7 @@ rsForm.addEventListener("submit", async (e) => {
     preorder: { deposit: t.deposit, days: p.preorder.days, pct: p.preorder.pct },
     promo: null,
     source: typeof orderSource === "function" ? orderSource() : "direct",
+    video: typeof orderVideo === "function" ? orderVideo() : "",
     heardFrom: "",
     totals: { subtotal: t.sub, shipping: t.ship || 0, discount: 0, total: t.total },
     bundles: [],

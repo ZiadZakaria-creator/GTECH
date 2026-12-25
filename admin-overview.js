@@ -71,9 +71,9 @@ function ovKpis(buckets) {
   const fresh = [...custs].filter((p) => !before.has(p)).length;
   const cancelled = cur.length - cv.length;
   const cards = [
-    { k: "sales", label: "إجمالي المبيعات", value: fmt(sales), delta: ovDelta(sales, pSales), hint: "مقارنة بالفترة اللي قبلها", color: "#3fd4f4", spark: buckets.map((b) => b.sales) },
+    { k: "sales", label: "إجمالي المبيعات", value: fmt(sales), delta: ovDelta(sales, pSales), hint: "عن الفترة اللي قبلها", color: "#3fd4f4", spark: buckets.map((b) => b.sales) },
     { k: "orders", label: "عدد الطلبات", value: num(cv.length), delta: ovDelta(cv.length, pv.length), hint: cancelled ? `${num(cancelled)} ملغي مش محسوب` : "من غير الملغي", color: "#a08bff", spark: buckets.map((b) => b.count) },
-    { k: "avg", label: "متوسط قيمة الطلب", value: fmt(avg), delta: ovDelta(avg, pAvg), hint: "مقارنة بالفترة اللي قبلها", color: "#54d6a8", spark: buckets.map((b) => (b.count ? b.sales / b.count : 0)) },
+    { k: "avg", label: "متوسط قيمة الطلب", value: fmt(avg), delta: ovDelta(avg, pAvg), hint: "عن الفترة اللي قبلها", color: "#54d6a8", spark: buckets.map((b) => (b.count ? b.sales / b.count : 0)) },
     { k: "customers", label: "العملاء", value: num(custs.size), delta: ovDelta(custs.size, pCusts.size), hint: `${num(fresh)} عميل جديد`, color: "#6ea8ff", spark: buckets.map((b) => b.customers) },
   ];
   $("#ovKpis").innerHTML = cards.map((c) => `

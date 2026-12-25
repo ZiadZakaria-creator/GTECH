@@ -5,7 +5,7 @@
 // الصفحة نفسها هي product.html بالظبط، فالعميل بيشوف نفس الصفحة ونفس المميزات.
 //
 // التشغيل: node tools/build-seo.mjs <فولدر الموقع> <رابط الموقع>
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { COMPARISONS, GUIDES } from "./content.mjs";
 
@@ -42,6 +42,13 @@ function fromFirestore(v) {
   if ("mapValue" in v) return Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, x]) => [k, fromFirestore(x)]));
   return null;
 }
+// نفس warrantyText في catalog.js: «12» ← «12 شهر»، «شهر 18» ← «18 شهر»
+const warrantyText = (p) => {
+  const w = String(p.warranty || "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim().replace(/\s+/g, " ");
+  const n = +(/^(?:(?:شهر|شهور|أشهر) )?(\d{1,2})$/.exec(w)?.[1] || 0);
+  if (!n || (n < 6 && /^\d/.test(w))) return w;
+  return n === 1 ? "شهر" : n === 2 ? "شهرين" : n <= 10 ? `${n} شهور` : `${n} شهر`;
+};
 const docToObject = (doc) => fromFirestore({ mapValue: { fields: doc.fields || {} } });
 
 async function getJson(url) {
@@ -53,7 +60,7 @@ async function getJson(url) {
 // الشحن والاسترجاع في بيانات المنتج (جوجل بيعرضهم تحت المنتج في البحث)
 // التوصيل للقاهرة والجيزة بس، وسعر كل محافظة من اللوحة (settings/shipping) ولو مش متظبط بالافتراضي
 const SHIP_GOVS = [["القاهرة", "C"], ["الجيزة", "GZ"]]; // كود المحافظة ISO 3166-2 من غير EG-
-let shipRates = { "القاهرة": 60, "الجيزة": 60 };
+let shipRates = { "القاهرة": 80, "الجيزة": 80 };
 const shippingDetails = () => SHIP_GOVS.filter(([g]) => shipRates[g] != null).map(([g, code]) => ({
   "@type": "OfferShippingDetails",
   shippingRate: { "@type": "MonetaryAmount", value: shipRates[g], currency: "EGP" },
@@ -276,7 +283,7 @@ function productPage(template, p, images, reviews = []) {
         <h1>${esc(p.name)}</h1>
         <p class="seo-pd__price"><b>${price(p.price)} ج.م</b>${p.old ? ` <s>${price(p.old)} ج.م</s>` : ""} — ${inStock ? "متوفر" : "نفد من المخزون"}</p>
         ${p.brand ? `<p>الماركة: ${esc(p.brand)}</p>` : ""}
-        ${p.warranty ? `<p>الضمان: ${esc(p.warranty)}</p>` : ""}
+        ${warrantyText(p) ? `<p>الضمان: ${esc(/^0/.test(warrantyText(p)) ? "بدون ضمان" : warrantyText(p))}</p>` : ""}
         ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}
         ${highlights.length ? `<ul>${highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
         ${specs.length ? `<table>${specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>` : ""}
@@ -417,8 +424,8 @@ function contentPages(pageTemplate, list, imagesById) {
   const byId = Object.fromEntries(list.map((p) => [p.id, p]));
   const live = (id) => (byId[id] && byId[id].price > 0 ? byId[id] : null);
   const warranty = (p) => {
-    const w = String(p.warranty || "").trim();
-    return !w || /^(لا|بدون|مفيش)/.test(w) ? "بدون ضمان" : `ضمان ${w}`;
+    const w = warrantyText(p);
+    return !w ? "الضمان: اسألنا" : /^(لا|بدون|مفيش|0)/.test(w) ? "بدون ضمان" : `ضمان ${w}`;
   };
   const card = (p) => `<a class="cp-card" href="p/${p.id}.html">
       ${imagesById[p.id]?.[0] ? `<img src="${esc(imagesById[p.id][0])}" alt="${esc(p.name)}" width="300" height="300" loading="lazy" />` : ""}
@@ -579,6 +586,13 @@ const entries = [{ url: SITE }, { url: `${SITE}setup.html` }, { url: `${SITE}fit
 try {
   const s = docToObject(await getJson(`${FS}/settings/shipping?key=${apiKey}`));
   for (const [g] of SHIP_GOVS) if (s.rates && g in s.rates) shipRates[g] = s.rates[g] == null ? null : Number(s.rates[g]);
+  // السعر الافتراضي في نسخة المتجر المنشورة = سعر اللوحة دلوقتي (اللي بيظهر لحد ما الإعدادات تتحمّل، أو لو اتأخرت)
+  const shipFile = join(OUT, "shipping.js");
+  if (existsSync(shipFile)) {
+    let js = readFileSync(shipFile, "utf8");
+    for (const [g] of SHIP_GOVS) if (shipRates[g] > 0) js = js.replace(new RegExp(`(\\["${g}", "EG-\\d+", )\\d+`), `$1${shipRates[g]}`);
+    writeFileSync(shipFile, js);
+  }
 } catch (err) {
   console.warn("shipping settings (بنستخدم الافتراضي):", err.message);
 }
