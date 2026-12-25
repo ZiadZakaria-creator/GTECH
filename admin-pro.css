@@ -407,3 +407,12 @@ body.admin .vl-link em { padding: 0; width: 38px; min-height: 38px; display: inl
 @media (max-width: 720px) {
   .vl-form { grid-template-columns: 1fr; } .vl-nums { grid-template-columns: 1fr 1fr; } .vl-links { grid-template-columns: 1fr; }
 }
+
+/* ---------- بيدوّروا على إيه (السيرش الذكي) ---------- */
+.sr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; } .sr-month { margin: 0; min-width: 190px; }
+.sr-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; }
+.sr-list li { position: relative; display: flex; justify-content: space-between; gap: 14px; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 12px; overflow: hidden; background: var(--p-tint); }
+.sr-list b, .sr-list span { position: relative; } .sr-list b { font-weight: 600; overflow-wrap: anywhere; } .sr-list span { font-weight: 700; }
+.sr-list i { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--w); background: rgba(110,168,255,.2); } #srMiss .sr-list i { background: rgba(255,150,80,.24); }
+.sr-empty { margin-top: 12px; line-height: 1.8; }
+@media (max-width: 900px) { .sr-grid { grid-template-columns: 1fr; } .sr-month { min-width: 150px; } }

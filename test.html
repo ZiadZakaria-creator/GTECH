@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="author" content="ZiraTech" />
+  <meta name="copyright" content="© ZiraTech. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://gtechmasr.com/test.html" />
+  <title>اختبار الكيبورد والماوس والدراع والمايك أونلاين | GTECH MASR</title>
+  <meta name="description" content="اختبر زراير الكيبورد، ودبل كليك الماوس وسرعة استجابته، وانحراف أنالوج الدراع، والمايك والسماعة يمين وشمال. من المتصفح ومن غير تنزيل برامج." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("gtech-theme")||"dark"}catch(e){}</script>
+  <script src="i18n.js"></script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0d16" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <link rel="stylesheet" href="styles.css?v=144" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+</head>
+<body class="test-page">
+  <a class="skip-link" href="#main">تخطّى للمحتوى</a>
+
+  <!-- شريط علوي -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <p>🚚 توصيل القاهرة والجيزة<span class="topbar__extra"> — والدفع عند الاستلام</span></p>
+      <div class="topbar__links">
+        <a href="myorders.html">تتبع طلبك</a>
+        <a href="tel:+201555541018">خدمة العملاء: <span dir="ltr">01555541018</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- الهيدر -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="./" class="logo" aria-label="GTECH MASR الرئيسية">
+        <span class="logo__mark">G</span>
+        <span class="logo__text">TECH</span><span class="logo__sub">MASR</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="./#home">الرئيسية</a>
+        <a href="./#categories">الأقسام</a>
+        <a href="./#products">المنتجات</a>
+        <a href="setup.html">جهّز سيتك</a>
+        <a href="arena.html">Arena</a>
+        <a href="./#offers">العروض</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <form class="search" role="search" action="./">
+        <input type="search" name="q" id="searchInput" placeholder="ابحث عن ماوس، كيبورد، هارد، شاشة…" aria-label="بحث" />
+        <button type="submit" aria-label="بحث">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </form>
+
+      <div class="header__actions">
+        <a href="wishlist.html" class="icon-btn" aria-label="المفضلة">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.3 8.2 3.7 4.5 7.4 4.5c2 0 3.4 1 4.6 2.6 1.2-1.6 2.6-2.6 4.6-2.6 3.7 0 6.1 3.7 4.7 7.3C19.5 16.4 12 21 12 21z"/></svg>
+          <span class="badge" id="wishCount">0</span>
+        </a>
+        <button class="icon-btn" id="cartBtn" aria-label="سلة التسوق">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="القائمة">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسار التصفح"><a href="./">الرئيسية</a><span>›</span><b>اختبر جهازك</b></nav>
+    </div>
+    <section class="section section--page">
+      <div class="container tt">
+        <h1 class="rs-title">اختبر جهازك من المتصفح</h1>
+        <p class="tt-lead">من غير تنزيل أي برنامج، ومفيش حاجة بتتسجل أو بتتبعت لأي حد.</p>
+        <div class="tt-tabs" id="ttTabs" role="tablist" aria-label="اختار الاختبار">
+          <button type="button" role="tab" id="tab-keyboard" data-tt="keyboard" aria-controls="ttPanel">الكيبورد</button>
+          <button type="button" role="tab" id="tab-mouse" data-tt="mouse" aria-controls="ttPanel">الماوس</button>
+          <button type="button" role="tab" id="tab-gamepad" data-tt="gamepad" aria-controls="ttPanel">الدراع</button>
+          <button type="button" role="tab" id="tab-audio" data-tt="audio" aria-controls="ttPanel">المايك والسماعة</button>
+        </div>
+        <div class="tt-panel" id="ttPanel" role="tabpanel" tabindex="-1"></div>
+        <div class="tt-fix" id="ttFix" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="footer" id="contact">
+    <div class="container footer__grid">
+      <div class="footer__about">
+        <a href="./" class="logo"><span class="logo__mark">G</span><span class="logo__text">TECH</span><span class="logo__sub">MASR</span></a>
+        <p>GTECH MASR متجر إكسسوارات جيمنج وإلكترونيات أصلية في القاهرة والجيزة. أسعار واضحة، والدفع عند الاستلام، وبنرد عليك على واتساب.</p>
+        <a class="footer__wa" href="https://wa.me/201555541018" target="_blank" rel="noopener">كلمنا على واتساب</a>
+        <div class="socials">
+          <a href="https://www.facebook.com/profile.php?id=61582595856275" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.2V2.2L14.3 2C11.1 2 10.4 4.4 10.4 6v2.5H8v3.7h2.4V22h3.6v-9.8h2.8l.4-3.7z"/></svg></a>
+          <a href="https://www.tiktok.com/@gtech_masr" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a3 3 0 1 1-3-3c.3 0 .6 0 .9.1V9a6.4 6.4 0 1 0 5.5 6.4V8.6a8 8 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></svg></a>
+          <a href="https://www.instagram.com/gtechmasr" target="_blank" rel="noopener" aria-label="إنستجرام"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.youtube.com/@gtechmasr" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+          <a href="https://wa.me/201555541018" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>الأقسام</h4>
+        <ul class="footer__cats"><li><a href="setup.html" data-fi="calc">جهّز سيتك بميزانيتك</a></li><li><a href="fit.html" data-fi="drive">أنهي هارد يركب على جهازك؟</a></li><li><a href="arena.html" data-fi="target">GTECH Arena: اختبر إيدك</a></li><li><a href="./?cat=storage#products" data-fi="drive">هاردات</a></li><li><a href="./?cat=keyboards#products" data-fi="keyboard">كيبوردات</a></li><li><a href="./?cat=mice#products" data-fi="mouse">ماوسات</a></li><li><a href="./?cat=audio#products" data-fi="headphones">سماعات هيدسيت</a></li><li><a href="./?cat=earphones#products" data-fi="music">سماعات سلك وإيربودز</a></li><li><a href="./?cat=speakers#products" data-fi="speaker">سبيكرات بلوتوث</a></li><li><a href="c/pcparts.html" data-fi="cpu">قطع كمبيوتر: بروسيسور ومازربورد</a></li><li><a href="c/consoles.html" data-fi="tv">بلايستيشن وأجهزة ألعاب</a></li><li><a href="./?cat=controllers#products" data-fi="gamepad">دراعات جيمنج</a></li></ul>
+      </div>
+      <div>
+        <h4>خدمة العملاء</h4>
+        <ul><li><a href="myorders.html" data-fi="package">تتبع الطلب</a></li><li><a href="policies.html#returns" data-fi="returns">سياسة الاسترجاع</a></li><li><a href="policies.html#warranty" data-fi="shield">الضمان</a></li><li><a href="policies.html#shipping" data-fi="truck">الشحن والتوصيل</a></li><li><a href="policies.html#privacy" data-fi="lock">سياسة الخصوصية</a></li><li><a href="policies.html#faq" data-fi="help">الأسئلة الشائعة</a></li></ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul class="contact-list">
+          <li data-fi="pin">القاهرة، مصر</li>
+          <li data-fi="phone"><a href="tel:+201555541018" dir="ltr">01555541018</a></li>
+          <li data-fi="chat"><a href="https://wa.me/201555541018" target="_blank" rel="noopener" dir="ltr">01555541018</a></li>
+          <li data-fi="mail"><a href="mailto:ziadzakaria966@gmail.com" dir="ltr">ziadzakaria966@gmail.com</a></li>
+          <li data-fi="clock">يومياً 11 ص – 11 م</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> GTECH MASR. جميع الحقوق محفوظة.</p>
+      <p class="owner" dir="ltr">Designed, developed &amp; owned by <b>ZiraTech</b> — under the supervision of Eng. Ziad Zakaria Ebrahim &amp; Eng. Ramy Tarek Hafez</p>
+      <div class="payments" aria-label="طرق الدفع"><span data-fi="cash">كاش عند الاستلام</span><span data-fi="zap">InstaPay</span><span data-fi="mobile">Vodafone Cash</span></div>
+    </div>
+  </footer>
+
+  <!-- سلة التسوق -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="سلة التسوق">
+    <div class="cart__head">
+      <h3>سلة التسوق</h3>
+      <button class="icon-btn" id="cartClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="cart__items" id="cartItems"></div>
+    <div class="cart__foot">
+      <div class="cart__total"><span>الإجمالي</span><b id="cartTotal">0 ج.م</b></div>
+      <button class="btn btn--primary btn--block" id="checkoutBtn">إتمام الشراء</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="analytics.js"></script>
+  <script src="core.js"></script>
+  <script src="logo-fx.js" defer></script>
+  <script src="float-images.js"></script>
+  <script src="catalog.js"></script>
+  <script src="shipping.js"></script>
+  <script src="common.js"></script>
+  <script src="reviews.js"></script>
+  <script src="visits.js"></script>
+  <script src="api.js"></script>
+  <script src="test.js"></script>
+</body>
+</html>

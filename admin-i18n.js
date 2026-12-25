@@ -11,7 +11,7 @@
     "العملاء": "Customers",
     "سلات متروكة": "Abandoned Carts",
     "الزوار والتقارير": "Visitors & Reports",
-    "لينكات الفيديوهات": "Video Links",
+    "لينكات الفيديوهات": "Video Links", "بيدوّروا على إيه": "What People Search", "اللي الناس كتبته في السيرش الذكي، واللي مالقتهوش عندك": "Smart search queries, including what they could not find", "الشهر": "Month", "مرات البحث": "Searches", "مالقوش طلبهم": "Not found", "أكتر حاجة ناقصاك": "Most wanted",
     "كل فيديو بلينك لوحده، وتشوف أنهي واحد بيبيع": "One link per video, so you can see which one sells",
     "فيديو جديد": "New video", "اسم الفيديو": "Video name", "اللينك يفتح على": "Link opens", "اعمل اللينك": "Create link", "الفيديوهات": "Videos",
     "أحط اللينك فين؟": "Where do I put the link?", "زيارات من الفيديوهات": "Visits from videos", "طلبات من الفيديوهات": "Orders from videos",

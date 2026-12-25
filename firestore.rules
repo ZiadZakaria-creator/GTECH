@@ -183,6 +183,22 @@ service cloud.firestore {
         && request.resource.data.count == resource.data.count + 1;
     }
 
+    // السيرش الذكي: عدّاد لكل كلمة الناس دوّرت عليها في الشهر، من غير أي بيانات عن العميل (ask.js). القراية للأدمن بس
+    match /searches/{sid} {
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(["month", "q", "kind", "count"])
+        && request.resource.data.month is string
+        && request.resource.data.month.matches("^20[0-9]{2}-[0-9]{2}$")
+        && request.resource.data.q is string
+        && request.resource.data.q.size() >= 2 && request.resource.data.q.size() <= 40
+        && request.resource.data.kind in ["hit", "miss"]
+        && sid == request.resource.data.month + "_" + request.resource.data.q
+        && request.resource.data.count == 1;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(["count", "kind"])
+        && request.resource.data.kind in ["hit", "miss"]
+        && request.resource.data.count == resource.data.count + 1;
+    }
+
     // تقييمات العملاء: أي حد يشوفها، واللي استلم طلبه بس يكتب/يعدّل تقييمه هو (تقييم واحد لكل منتج)،
     // والأدمن يقدر يمسح أي تقييم
     match /reviews/{reviewId} {
