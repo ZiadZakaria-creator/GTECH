@@ -35,7 +35,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GTECH MASR" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <link rel="stylesheet" href="styles.css?v=144" />
+  <link rel="stylesheet" href="styles.css?v=145" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 </head>
@@ -131,14 +131,15 @@
       <div class="container">
         <div class="ask__box">
           <h2 id="askTitle">عايز تعرف إيه؟</h2>
-          <p>اكتب موديل جهازك، أو اسم منتج، أو ميزانيتك، وهنرد عليك على طول</p>
+          <p>اسأل أي سؤال تيكنيكال، أو اكتب مشكلة في جهازك، أو موديل، أو ميزانيتك</p>
           <form class="ask__form" id="askForm" role="search" action="./">
-            <input type="search" id="askInput" name="ask" autocomplete="off" enterkeyhint="search" maxlength="80" aria-label="اسأل عن جهاز أو منتج" placeholder="مثلاً: لينوفو ليجون 5" />
+            <input type="search" id="askInput" name="ask" autocomplete="off" enterkeyhint="search" maxlength="80" aria-label="اسأل سؤال تيكنيكال أو عن جهاز أو منتج" placeholder="مثلاً: الألعاب بتقطّع عندي" />
             <button type="submit">اسأل</button>
           </form>
           <div class="ask__chips" id="askChips" role="group" aria-label="أمثلة">
+            <button type="button" data-ask="الألعاب بتقطّع عندي">الألعاب بتقطّع عندي</button>
+            <button type="button" data-ask="إيه الفرق بين SATA وNVMe؟">إيه الفرق بين SATA وNVMe؟</button>
             <button type="button" data-ask="لينوفو ليجون 5">لينوفو ليجون 5</button>
-            <button type="button" data-ask="هارد للبلايستيشن 5">هارد للبلايستيشن 5</button>
             <button type="button" data-ask="ماوس لاسلكي تحت 1500">ماوس لاسلكي تحت 1500</button>
             <button type="button" data-ask="G305 ولا G309">G305 ولا G309</button>
           </div>

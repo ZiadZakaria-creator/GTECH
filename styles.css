@@ -2998,6 +2998,12 @@ a.pc__reserve { text-decoration: none; }
 .ask-facts dt { font-size: .84rem; color: var(--muted); font-weight: 600; }
 .ask-facts dd { margin: 0; font-weight: 700; line-height: 1.6; text-align: right; }
 .ask-note, .ask-desc { margin: 12px 0 0; line-height: 1.8; color: var(--text-2); max-width: 68ch; }
+.ask-steps { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; max-width: 72ch; }
+.ask-steps li { position: relative; padding-inline-start: 42px; line-height: 1.8; color: var(--text-2); counter-increment: s; }
+.ask-steps li::before { content: counter(s, arabic-indic); position: absolute; inset-inline-start: 0; top: 1px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--primary); color: #fff; font-weight: 800; font-size: .95rem; }
+.ask-path { font-weight: 700; color: var(--text); }
+.ask-near { display: flex; flex-wrap: wrap; gap: 8px; } .ask-near button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--soft); color: var(--text); font: 700 .92rem/1.5 "Cairo", system-ui, sans-serif; text-align: start; cursor: pointer; }
+.ask-near button:hover { border-color: var(--primary); } .ask-near button:focus-visible { outline: 2px solid var(--primary-2); outline-offset: 2px; }
 .ask-src { margin: 10px 0 0; font-size: .82rem; line-height: 1.7; color: var(--muted); }
 .ask-desc a, .ask-more { color: var(--primary-2); font-weight: 700; }
 .ask-more { display: inline-block; padding: 12px 0 2px; }

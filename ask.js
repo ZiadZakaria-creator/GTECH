@@ -1,6 +1,6 @@
 // ============ السيرش الذكي: «عايز تعرف إيه؟» ============
-// بيفهم السؤال ويرد من بياناتنا بس (المنتجات، ومواصفات اللابتوبات في fit-data.js، وGAME_PICKS). مفيش ذكاء اصطناعي ولا معلومات من بره،
-// فمابيخترعش مواصفة. أنواع الرد: لابتوب/جهاز، مقارنة، منتج واحد، ترشيح بميزانية، سؤال خدمة، أو «مش عندنا» ومعاه بديل.
+// بيفهم السؤال ويرد من بياناتنا بس (المنتجات، ومواصفات اللابتوبات في fit-data.js، وGAME_PICKS). وإجابات تيكنيكال مكتوبة ومتراجعة في tech-data.js.
+// مفيش ذكاء اصطناعي، فمابيخترعش معلومة. أنواع الرد: لابتوب/جهاز، مقارنة، منتج واحد، ترشيح بميزانية، سؤال خدمة، سؤال تيكنيكال، أو «مش عندنا» ومعاه بديل.
 const ASK_CATS = [
   ["pad", /ماوس ?باد|mouse ?pad/, "ماوس باد", (p) => /ماوس باد/.test(p.name)],
   ["mic", /مايك|ميكروفون|microphone/, "مايك", (p) => /^مايك/.test(p.name)],
@@ -36,7 +36,7 @@ const ASK_FAQ = [
   [/^(ال)?ضمان|مده الضمان/, "الضمان", () => `الضمان مختلف من منتج للتاني، ومكتوب في صفحة كل منتج. اكتب اسم المنتج هنا وهقولك ضمانه.`],
   [/تقسيط|قسط/, "التقسيط", () => `مفيش تقسيط على الموقع دلوقتي. الدفع كاش عند الاستلام أو تحويل.`],
 ];
-const ASK_STOP = new Set("انا عايز عاوز عايزه عاوزه محتاج محتاجه نفسي في مثلا ممكن لو سمحت حاجه بتاع بتاعه بتاعت اي ايه هو هي ده دي كل تفاصيل التفاصيل مواصفات سعر بكام كام عندكم عندك فيه من على ل عن الي اللي يكون تكون كويس كويسه حلو حلوه احسن افضل ارخص اغلي رشحلي ترشيح مناسب مناسبه لعبه العاب جيمنج gaming للجيمنج the a for best price تحت لحد اقل في حدود ميزانيه ميزانيتي معايا جنيه جم ج م الف و او ولا يركب ينفع جهاز جهازي لابتوب لاب توب laptop".split(" "));
+const ASK_STOP = new Set("انا عايز عاوز عايزه عاوزه محتاج محتاجه نفسي في مثلا ممكن لو سمحت حاجه بتاع بتاعه بتاعت اي ايه هو هي ده دي كل تفاصيل التفاصيل مواصفات سعر بكام كام عندكم عندك فيه من على ل عن الي اللي يكون تكون كويس كويسه حلو حلوه احسن افضل ارخص اغلي رشحلي ترشيح مناسب مناسبه لعبه العاب جيمنج gaming للجيمنج the a for best price تحت لحد اقل في حدود ميزانيه ميزانيتي معايا جنيه جم ج م الف و او ولا يركب بيركب بيقبل يقبل بياخد ينفع جهاز جهازي لابتوب لاب توب laptop".split(" "));
 
 // أسماء بتتكتب بالعربي أو بأرقام رومانية: بنوحّدها في السؤال وفي اسم المنتج
 const ASK_WORDS = { "كلاود": "cloud", "ستينجر": "stinger", "ستنجر": "stinger", "هيرو": "hero", "برو": "pro", "ليبرتي": "liberty", "اولا": "aula", "كليب": "clip", "سليم": "slim", "باسبورت": "passport", "سامسونج": "samsung", "كروشيال": "crucial", "كروشال": "crucial", "سيجيت": "seagate", "iii": "3", "ii": "2" };
@@ -75,11 +75,29 @@ function askProducts(q) {
     words.forEach((w) => {
       const exact = parts.includes(w), inc = !exact && (w.length > 1 && !/^\d+$/.test(w) && hay.includes(w));
       const fuzzy = !exact && !inc && w.length > 4 && /^[a-z]+$/.test(w) && parts.some((x) => x.length > 3 && askEdit(w, x));
-      if (exact || inc || fuzzy) { s += W(w) * (exact ? 1 : inc ? .8 : .65); if ((/\d/.test(w) && w.length > 1) || (/[a-z]/.test(w) && w.length > 3 && w !== (p.brand || "").toLowerCase())) strong = true; }
+      if (exact || inc || fuzzy) { s += W(w) * (exact ? 1 : inc ? .8 : .65); if ((/\d/.test(w) && w.length > (/^\d+%?$/.test(w) ? 3 - !/%/.test(w) : 1)) || (/[a-z]/.test(w) && w.length > 3 && w !== (p.brand || "").toLowerCase())) strong = true; }
     });
     return { p, s: s / all, strong };
   }).filter((x) => x.s >= .45).sort((a, b) => b.s - a.s || inStock(b.p) - inStock(a.p) || a.p.price - b.p.price);
   return { hits, words };
+}
+
+// سؤال تيكنيكال: كل شروط الإجابة لازم تتحقق، واللي بيغطي كلام أكتر من السؤال بيكسب
+// مسار إعدادات بالإنجليزي وسط العربي: «Settings ← Sound» بيتقلب ترتيبه، فبنثبّته من الشمال لليمين
+const askPath = (s) => s.replace(/[A-Za-z][\w &+().-]*(?: ← [A-Za-z][\w &+().-]*)+/g, (m) => { const t = m.trimEnd(); return `<bdi dir="ltr" class="ask-path">${t.replace(/&(?!amp;)/g, "&amp;").replace(/ ← /g, " › ")}</bdi>${m.slice(t.length)}`; });
+const askTechNorm = (raw) => askNorm(raw).replace(/%/g, " % ").replace(/(^|\s)ال (?=[a-z0-9])/g, "$1").replace(/\s+/g, " ");
+const ASK_ISSUE = /مش |ما ?بي|مبي|مشكل|عطل|بيفصل|بيقطع|بيهنج|بيسخن|بيعلق|بطيء|بطي(\s|$)|بتخلص|اختفي|بايظ|خرب|مرتين|لوحده|وقع|بيطفي|بتوجع|بياخر|تاخير/;
+const ASK_QUES = /يعني ايه|ايه الفرق|الفرق بين|^فرق|ازاي|(^|\s)(ليه|لماذا|امتي)(\s|$)|ايه (هو|هي)|اعمل ايه|ينفع|يستاهل|محتاج|قد ايه|اعرف|ايه فايد|بيفرق|بتفرق|يفرق|(^|\s)ولا(\s|$)|تكفي|يكفي|كفايه|يشتغل|تشتغل|بيشغل|يشغل|بيحمل|\sبس$|انهي|احسن/;
+function askTechFind(raw, all) {
+  if (typeof TECH === "undefined") return null;
+  const q = askTechNorm(raw), hits = [];
+  TECH.forEach((t) => {
+    let len = 0;
+    for (const re of t[2]) { const m = q.match(re); if (!m) return; if (m[0]) len += Math.min(m[0].length, 20) + 2; }
+    hits.push({ t, len: len + (t[2].length === 1 ? 3 : 0), full: t[2].length === 1 && q.match(t[2][0])[0].length >= q.length - 2 });
+  });
+  hits.sort((a, b) => b.len - a.len);
+  return all ? hits.map((h) => h.t) : hits[0] || null;
 }
 
 // ============ الفهم ============
@@ -98,6 +116,9 @@ function askAnswer(raw) {
     const [a, b] = sides.map((x) => askProducts(x.replace(/^.*(مقارنه|فرق)\S*\s(بين\s)?/, "")).hits.find((h) => h.strong)?.p);
     if (a && b && a.id !== b.id) return { type: "compare", a, b };
   }
+  // سؤال تيكنيكال: مشكلة أو «يعني إيه/إزاي»، أو مصطلح لوحده زي «DPI»
+  const tech = askBudget(q, !!cat) ? null : askTechFind(raw);
+  if (tech && (tech.full || ASK_ISSUE.test(q) || ASK_QUES.test(q) || (q.split(" ").length <= 5 && !(cat && ASK_ATTRS.some(([, re]) => re.test(q))) && !(top?.strong && top.s > .7) && !/^(ماوس|كيبورد|سماع\S*|هارد|دراع|سبيكر|مايك)\s\S+$/.test(q)))) return { type: "tech", t: tech.t };
   // لابتوب أو جهاز ألعاب (وممكن معاه «هارد لـ…»)
   const fitWords = fitNorm(raw).split(" ").map((w) => w.replace(/^لل|^ل(?=[a-z])/, "")).filter((w) => w && !ASK_STOP.has(searchNorm(w)) && !ASK_CATS.some(([, re]) => re.test(searchNorm(w))));
   const lapHits = fitWords.length ? fitSearch(fitWords.join(" ")) : [];
@@ -107,6 +128,7 @@ function askAnswer(raw) {
   if (faq && !(top?.strong)) return { type: "faq", title: faq[1], html: faq[2]() };
   // منتج بعينه
   const budget = askBudget(q, !!cat);
+  if (!budget && (ASK_ISSUE.test(`${q} `) || /يعني ايه|ازاي|(^|\s)ليه(\s|$)/.test(q))) return { type: "techmiss", q: raw };
   if (top?.strong && top.s >= .5 && !budget) return { type: "product", p: top.p, more: hits.slice(1, 5).filter((h) => h.s > top.s - .25).map((h) => h.p) };
   if (ASK_LAPTOP.test(q) || ASK_LAPTOP.test(fitNorm(raw))) return { type: "nolaptop", q: raw };
   const none = ASK_NOT_SOLD.find(([re]) => re.test(q));
@@ -213,6 +235,22 @@ const ASK_VIEW = {
       <div class="ask-list">${list.map((p, i) => askRow(p, cardSpecs(p).join(" · "), over ? "" : i === 0 ? "ترشيحنا" : p.id === cheap ? "الأوفر" : "")).join("")}</div>
       ${all > list.length ? `<a class="ask-more" href="./?${find ? `q=${encodeURIComponent(find)}` : cat && categories[cat[0]] ? `cat=${cat[0]}` : ""}${budget && !over ? `&max=${budget}` : ""}#products">شوف الباقي (${num(all)})</a>` : ""}`;
   },
+  tech({ t }) {
+    const [, title, , ans, o = {}] = t, A = typeof ans === "string" ? { t: ans } : ans;
+    const cat = o.c && categories[o.c], base = o.c ? shopProducts().filter((p) => p.cat === o.c && inStock(p) && p.brand !== "GTECH" && (!o.f || o.f.test(`${p.name} ${Object.values(p.specs || {}).join(" ")}`))) : [];
+    const score = (p) => (REVIEW_VIDEOS[p.id] ? .5 : 0) + (typeof viewsOf === "function" ? Math.min(1, viewsOf(p) / 100) : 0);
+    const list = [...base].sort((a, b) => score(b) - score(a) || a.price - b.price).slice(0, 2);
+    const near = (o.r || []).map((id) => TECH.find((x) => x[0] === id)).filter(Boolean);
+    return `<header><span class="ask-kind">سؤال تيكنيكال</span><h3>${title}</h3></header>
+      ${A.t ? `<p class="ask-desc">${askPath(A.t)}</p>` : ""}${A.s ? `<ol class="ask-steps">${A.s.map((x) => `<li>${askPath(x)}</li>`).join("")}</ol>` : ""}${A.e ? `<p class="ask-desc">${askPath(A.e)}</p>` : ""}
+      ${o.l ? `<div class="ask-act"><a class="btn btn--primary btn--sm" href="${o.l[0]}">${o.l[1]}</a></div>` : ""}
+      ${near.length ? `<h4>أسئلة قريبة</h4><div class="ask-near">${near.map((x) => `<button type="button" data-ask-tech="${x[0]}">${x[1]}</button>`).join("")}</div>` : ""}
+      ${list.length ? `<h4>من عندنا في نفس الموضوع</h4><div class="ask-list">${list.map((p) => askRow(p, cardSpecs(p).join(" · "))).join("")}</div>` : ""}
+      ${A.s ? askWa(`أهلاً GTECH، عندي مشكلة: ${title}`, "لسه المشكلة موجودة؟ كلّمنا") : ""}`;
+  },
+  techmiss: ({ q }) => `<header><span class="ask-kind">سؤال تيكنيكال</span><h3>السؤال ده لسه ماكتبناش إجابته</h3></header>
+      <p class="ask-desc">مش هنقولك حاجة مش متأكدين منها. ابعته على واتساب وحد فاهم هيرد عليك، وهنضيف الإجابة هنا.</p>${askWa(`أهلاً GTECH، عندي سؤال: ${q}`, "اسأله على واتساب")}
+      <h4>أو جرّب</h4><div class="ask-near">${["fps", "hot", "nvme", "hsmic", "drift", "ping"].map((id) => TECH.find((x) => x[0] === id)).filter(Boolean).map((x) => `<button type="button" data-ask-tech="${x[0]}">${x[1]}</button>`).join("")}</div>`,
   faq: ({ title, html }) => `<header><span class="ask-kind">سؤال</span><h3>${title}</h3></header><p class="ask-desc">${html}</p>${askWa("أهلاً GTECH، عندي سؤال")}`,
   nolaptop: ({ q }) => `<header><span class="ask-kind">لابتوب</span><h3>الموديل ده لسه مش في القايمة عندنا</h3></header>
       <p class="ask-desc">مش هنديك مواصفة مش متأكدين منها. ابعتلنا الموديل ونقولك اللي يركب عليه بالظبط، أو اكتب رقم الموديل كامل زي <bdi>Legion 5 15ACH6H</bdi>.</p>
@@ -234,7 +272,7 @@ function askLog(raw, type) {
     const list = seen?.day === day ? seen.q : [];
     if (list.includes(q) || list.length >= 15) return;
     store.set("gtech-ask-log", { day, q: [...list, q] });
-    const root = `projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents`, kind = ["none", "nolaptop"].includes(type) ? "miss" : "hit";
+    const root = `projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents`, kind = ["none", "nolaptop", "techmiss"].includes(type) ? "miss" : "hit";
     fetch(`https://firestore.googleapis.com/v1/${root}:commit?key=${FIREBASE_CONFIG.apiKey}`, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ writes: [{ update: { name: `${root}/searches/${month}_${q}`, fields: { month: { stringValue: month }, q: { stringValue: q }, kind: { stringValue: kind } } }, updateMask: { fieldPaths: ["month", "q", "kind"] }, updateTransforms: [{ fieldPath: "count", increment: { integerValue: "1" } }] }] }) }).catch(() => {});
   } catch (err) { console.warn("ask", err); }
@@ -246,10 +284,16 @@ function askLog(raw, type) {
   if (!form) return;
   let last = null, shown = "";
   const draw = () => { out.hidden = !last; out.innerHTML = last ? `<div class="ask-card ask-card--${last.type}">${ASK_VIEW[last.type](last)}<button type="button" class="ask-x" data-ask-x aria-label="اقفل الإجابة">${askIco.no}</button></div>` : ""; };
-  const run = (text) => {
+  // بنك الإجابات بيتحمّل أول ما العميل يقرّب من الخانة، مش مع الصفحة
+  let bank = null;
+  const loadBank = () => (bank ||= new Promise((ok) => { const s = document.createElement("script"); s.src = "tech-data.js"; s.onload = s.onerror = ok; document.head.append(s); }));
+  ["focus", "pointerenter", "touchstart"].forEach((e) => form.addEventListener(e, loadBank, { once: true, capture: true, passive: true }));
+  const run = async (text) => {
     text = String(text || "").trim();
     if (text.length < 2) return input.focus();
     input.value = shown = text;
+    await loadBank();
+    if (shown !== text) return;
     last = askAnswer(text);
     draw();
     if (last) askLog(text, last.type);
@@ -259,13 +303,15 @@ function askLog(raw, type) {
   $("#askChips")?.addEventListener("click", (e) => { const b = e.target.closest("[data-ask]"); if (b) run(b.dataset.ask); });
   out.addEventListener("click", (e) => {
     if (e.target.closest("[data-ask-x]")) { last = null; input.value = ""; return draw(); }
+    const n = e.target.closest("[data-ask-tech]");
+    if (n) { const t = TECH.find((x) => x[0] === n.dataset.askTech); last = { type: "tech", t }; input.value = shown = t[1]; draw(); return form.scrollIntoView({ behavior: "smooth", block: "start" }); }
     const v = e.target.closest("[data-ask-lap]");
     if (v && last?.type === "laptop") { last.at = +v.dataset.askLap; draw(); out.querySelector(`[data-ask-lap="${last.at}"]`)?.focus(); }
   });
   // المنتجات اتحمّلت أو السعر اتغير بعد ما الإجابة ظهرت: نعيدها بالبيانات الجديدة
-  document.addEventListener("productschange", () => { if (last && shown) { const at = last.at; last = askAnswer(shown); if (last && at) last.at = at; draw(); } });
+  document.addEventListener("productschange", () => { if (last && shown && last.type !== "tech") { const at = last.at; last = askAnswer(shown); if (last && at) last.at = at; draw(); } });
   // أمثلة بتتبدّل في الخانة طول ما العميل ماكتبش
-  const EX = ["لينوفو ليجون 5", "ماوس لاسلكي تحت 1500", "G305 ولا G309", "هارد للبلايستيشن 5", "سماعة لفالورانت"];
+  const EX = ["الألعاب بتقطّع عندي", "ماوس لاسلكي تحت 1500", "إيه الفرق بين SATA وNVMe؟", "لينوفو ليجون 5", "المايك مش شغال", "G305 ولا G309"];
   let k = 0;
   input.placeholder = `مثلاً: ${EX[0]}`;
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!input.value && document.activeElement !== input && !document.hidden) input.placeholder = `مثلاً: ${EX[++k % EX.length]}`; }, 2800);
