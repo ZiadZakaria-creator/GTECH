@@ -823,8 +823,58 @@ const headerSpace = () => header.offsetHeight + (header.classList.contains("head
 }
 $("#menuToggle").addEventListener("click", () => nav.classList.toggle("open"));
 nav.addEventListener("click", (e) => {
-  if (e.target.tagName === "A") nav.classList.remove("open");
+  if (e.target.closest("a")) nav.classList.remove("open");
 });
+
+// ============ عروض Epic المجانية (p/epic.json بيتبني مع كل نشر — tools/free-games.mjs) ============
+// العرض بيختفي لوحده أول ما ميعاده يخلص، ولو اللعبة اللي بعدها بدأت والملف لسه ماتحدّثش بتبقى mystery
+let epicList = null;
+async function epicOffers() {
+  epicList ||= fetch("p/epic.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d) => d?.games || []).catch(() => []);
+  const list = await epicList, now = Date.now(), T = (s) => Date.parse(s);
+  const day = (s) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date(s));
+  const live = list.filter((g) => T(g.start) <= now && T(g.end) > now);
+  return {
+    live, known: live.filter((g) => !g.mystery),
+    next: list.filter((g) => T(g.start) > now).sort((a, b) => T(a.start) - T(b.start))[0],
+    when(s) {
+      const d = new Date(s), time = new Intl.DateTimeFormat(LOCALE, { timeZone: "Africa/Cairo", hour: "numeric", minute: d.getMinutes() ? "2-digit" : undefined }).format(d);
+      const diff = Math.round((Date.parse(day(s)) - Date.parse(day(now))) / 86400000);
+      return `${diff === 0 ? "النهارده" : diff === 1 ? "بكرة" : `يوم ${new Intl.DateTimeFormat(LOCALE, { timeZone: "Africa/Cairo", weekday: "long", day: "numeric", month: "long" }).format(d)}`} الساعة ${time}`;
+    },
+    left(s) {
+      const m = Math.max(0, Math.floor((T(s) - now) / 60000)), d = Math.floor(m / 1440), h = Math.floor(m / 60) % 24;
+      return d ? `${num(d)} يوم و${num(h)} ساعة` : h ? `${num(h)} ساعة و${num(m % 60)} دقيقة` : `${num(m)} دقيقة`;
+    },
+  };
+}
+
+// ============ قايمة «أدوات وألعاب» في الهيدر: اختبر جهازك + لعبة Epic المجانية ============
+(() => {
+  if (typeof IS_EN !== "undefined" && IS_EN) return; // الصفحتين بالعربي بس
+  const arena = nav.querySelector('a[href="arena.html"]');
+  if (!arena) return;
+  const TESTS = [["keyboard", "keyboards", "الكيبورد", "زرار مابيكتبش أو بيكتب مرتين؟"], ["mouse", "mice", "الماوس", "بيدوس دبل كليك لوحده؟"], ["gamepad", "controllers", "الدراع", "الأنالوج بيتحرك لوحده؟"], ["audio", "audio", "المايك والسماعة", "صوتك واصل؟"]];
+  arena.insertAdjacentHTML("afterend", `<div class="navm" id="navMore">
+    <button type="button" class="navm__btn" aria-expanded="false" aria-controls="navMorePanel">أدوات وألعاب <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="navm__panel" id="navMorePanel" hidden>
+      <div class="navm__col"><b class="navm__h">اختبر جهازك</b>${TESTS.map(([hash, cat, name, q]) => `<a href="test.html#${hash}" style="--cc:${CATEGORY_COLORS[cat]}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${CATEGORY_SVG[cat][1]}</svg></i><span><b>${name}</b><small>${q}</small></span></a>`).join("")}</div>
+      <div class="navm__col navm__game"><b class="navm__h">لعبة ببلاش</b><a href="free-games.html" class="navm__card"><span><b>ألعاب Epic المجانية</b><small>شوف اللعبة الشغالة دلوقتي</small></span></a></div>
+    </div>
+  </div>`);
+  const box = $("#navMore"), btn = $(".navm__btn"), panel = $(".navm__panel");
+  const set = (on) => { panel.hidden = !on; btn.setAttribute("aria-expanded", String(on)); if (on) game(); };
+  async function game() {
+    const { live, known, left } = await epicOffers(), g = known[0] || live[0];
+    if (!g) return;
+    $(".navm__card").innerHTML = `${g.img ? `<img src="${escapeHtml(g.img)}" alt="" width="1280" height="720">` : ""}<span><b dir="auto">${g.mystery ? "لعبة جديدة نزلت دلوقتي" : escapeHtml(g.title)}</b><small>ببلاش، وفاضل ${left(g.end)}</small></span>`;
+  }
+  btn.addEventListener("click", () => set(panel.hidden));
+  document.addEventListener("click", (e) => { if (!panel.hidden && (!box.contains(e.target) || e.target.closest(".navm a"))) set(false); });
+  box.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
+  addEventListener("scroll", () => { if (header.classList.contains("header--slim")) set(false); }, { passive: true });
+  if (/\/(test|free-games)\.html$/.test(location.pathname)) btn.classList.add("is-on");
+})();
 
 // ============ شريط الأقسام والبحث السريع في الهيدر ============
 (() => {

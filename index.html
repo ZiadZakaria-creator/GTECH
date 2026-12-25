@@ -181,8 +181,6 @@
       </div>
     </section>
 
-    <!-- ألعاب ببلاش من Epic Games: من p/epic.json (بيتحدّث مع كل نشر — tools/free-games.mjs)، ومستخبي لو مفيش عرض شغال (home-extras.js) -->
-    <section class="fg" id="freeGames" hidden aria-labelledby="freeGamesTitle"></section>
 
     <!-- الأكتر مشاهدة: ترتيب بعدد المشاهدات الحقيقي (p/views.json) — home-extras.js -->
     <section class="mv" id="mostViewed" hidden aria-labelledby="mostViewedTitle">
@@ -215,18 +213,6 @@
       </div>
     </section>
 
-    <!-- اختبر جهازك: 4 اختبارات من المتصفح (test.html) -->
-    <section class="tst" id="testTiles" aria-labelledby="testTilesTitle">
-      <div class="container">
-        <div class="tst__head"><h2 id="testTilesTitle">جهازك شغال تمام؟ اختبره</h2><p>من المتصفح، من غير تنزيل أي برنامج</p></div>
-        <div class="tst__row">
-          <a class="tst__t" href="test.html#keyboard" style="--ta:#5f9bff;--tb:#1f4fc4"><svg viewBox="0 0 120 84" aria-hidden="true"><g class="tst-k"><rect x="6" y="8" width="24" height="24" rx="6"/><rect x="35" y="8" width="24" height="24" rx="6"/><rect x="64" y="8" width="24" height="24" rx="6"/><rect x="93" y="8" width="21" height="24" rx="6"/><rect x="6" y="37" width="32" height="24" rx="6"/><rect x="43" y="37" width="24" height="24" rx="6"/><rect x="72" y="37" width="42" height="24" rx="6"/></g><rect class="tst-hot" x="43" y="37" width="24" height="24" rx="6"/></svg><b>الكيبورد</b><small>زرار مابيكتبش أو بيكتب مرتين؟</small></a>
-          <a class="tst__t" href="test.html#mouse" style="--ta:#2cc98a;--tb:#0b7a4f"><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="38" y="4" width="44" height="74" rx="22" class="tst-b"/><path class="tst-hot" d="M59 4a21 21 0 0 0-21 21v9h21z"/><rect x="57" y="16" width="6" height="16" rx="3" class="tst-w"/></svg><b>الماوس</b><small>بيدوس دبل كليك لوحده؟</small></a>
-          <a class="tst__t" href="test.html#gamepad" style="--ta:#ffab4d;--tb:#c25505"><svg viewBox="0 0 120 84" aria-hidden="true"><path class="tst-b" d="M34 16h52c14 0 22 12 25 30 2 13 1 26-8 28-8 1-13-9-20-15H37c-7 6-12 16-20 15-9-2-10-15-8-28 3-18 11-30 25-30z"/><circle cx="44" cy="46" r="10" class="tst-w"/><circle cx="76" cy="46" r="10" class="tst-w"/><circle cx="80" cy="43" r="6" class="tst-hot"/></svg><b>الدراع</b><small>الأنالوج بيتحرك لوحده؟</small></a>
-          <a class="tst__t" href="test.html#audio" style="--ta:#a284ff;--tb:#5b35d6"><svg viewBox="0 0 120 84" aria-hidden="true"><g class="tst-bars"><rect x="10" y="34" width="9" height="16" rx="4.5"/><rect x="25" y="22" width="9" height="40" rx="4.5"/><rect x="40" y="10" width="9" height="64" rx="4.5"/><rect x="55" y="26" width="9" height="32" rx="4.5"/><rect x="70" y="14" width="9" height="56" rx="4.5"/><rect x="85" y="28" width="9" height="28" rx="4.5"/><rect x="100" y="36" width="9" height="12" rx="4.5"/></g></svg><b>المايك والسماعة</b><small>صوتك واصل؟ واليمين شمال؟</small></a>
-        </div>
-      </div>
-    </section>
 
     <!-- عوالم الألعاب: كل لعبة لوحة مرسومة بتتفرد لما تختارها (GAME_PICKS في data.js) — home-extras.js -->
     <section class="gws" id="gamePicks" hidden aria-labelledby="gamePicksTitle">
@@ -378,7 +364,7 @@
       </div>
       <div>
         <h4>الأقسام</h4>
-        <ul class="footer__cats"><li><a href="setup.html" data-fi="calc">جهّز سيتك بميزانيتك</a></li><li><a href="test.html" data-fi="calc">اختبر جهازك</a></li><li><a href="fit.html" data-fi="drive">أنهي هارد يركب على جهازك؟</a></li><li><a href="arena.html" data-fi="target">GTECH Arena: اختبر إيدك</a></li><li><a href="c/keyboards.html" data-fi="keyboard">كيبوردات جيمنج وميكانيكال</a></li><li><a href="c/mice.html" data-fi="mouse">ماوسات جيمنج ولاسلكي</a></li><li><a href="c/audio.html" data-fi="headphones">سماعات هيدسيت جيمنج</a></li><li><a href="c/earphones.html" data-fi="music">إيربودز وسماعات سلك</a></li><li><a href="c/speakers.html" data-fi="speaker">سبيكرات بلوتوث</a></li><li><a href="c/controllers.html" data-fi="gamepad">دراعات جيمنج</a></li><li><a href="c/storage.html" data-fi="drive">هاردات خارجية وSSD</a></li><li><a href="c/pcparts.html" data-fi="cpu">قطع كمبيوتر: بروسيسور ومازربورد</a></li><li><a href="c/consoles.html" data-fi="tv">بلايستيشن وأجهزة ألعاب</a></li></ul>
+        <ul class="footer__cats"><li><a href="setup.html" data-fi="calc">جهّز سيتك بميزانيتك</a></li><li><a href="test.html" data-fi="calc">اختبر جهازك</a></li><li><a href="free-games.html" data-fi="calc">ألعاب ببلاش</a></li><li><a href="fit.html" data-fi="drive">أنهي هارد يركب على جهازك؟</a></li><li><a href="arena.html" data-fi="target">GTECH Arena: اختبر إيدك</a></li><li><a href="c/keyboards.html" data-fi="keyboard">كيبوردات جيمنج وميكانيكال</a></li><li><a href="c/mice.html" data-fi="mouse">ماوسات جيمنج ولاسلكي</a></li><li><a href="c/audio.html" data-fi="headphones">سماعات هيدسيت جيمنج</a></li><li><a href="c/earphones.html" data-fi="music">إيربودز وسماعات سلك</a></li><li><a href="c/speakers.html" data-fi="speaker">سبيكرات بلوتوث</a></li><li><a href="c/controllers.html" data-fi="gamepad">دراعات جيمنج</a></li><li><a href="c/storage.html" data-fi="drive">هاردات خارجية وSSD</a></li><li><a href="c/pcparts.html" data-fi="cpu">قطع كمبيوتر: بروسيسور ومازربورد</a></li><li><a href="c/consoles.html" data-fi="tv">بلايستيشن وأجهزة ألعاب</a></li></ul>
       </div>
       <div>
         <h4>خدمة العملاء</h4>
