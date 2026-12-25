@@ -78,7 +78,7 @@ function renderSummary() {
   const s = shippingSettings;
   // الشحن السريع بيظهر بس للمحافظات اللي صاحب المتجر مفعّله ليها
   const express = hasExpress(gov);
-  $("#expressChoice").hidden = !!gov && !express;
+  $("#expressChoice").hidden = !EXPRESS_ON || !(s.express.price > 0) || (!!gov && !express);
   $("#expressNote").textContent = `خلال 24 ساعة (${s.express.govs.join(" و") || "محافظات محددة"})`;
   if (!express && form.ship.value === "express") form.ship.value = "standard";
   const std = shipCost(gov, "standard", t.sub) ?? (gov ? null : defaultShipCost(t.sub));
