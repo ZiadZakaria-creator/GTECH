@@ -3175,3 +3175,38 @@ a.pc__reserve { text-decoration: none; }
   .og-brand { padding: 20px 18px; } .og-brand:has(.og-shop > *) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 .navm__row { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--border); }
+
+/* ============ اختبار سرعة الكتابة (typing.html) ============ */
+.ty-head { display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: end; justify-content: space-between; margin-bottom: 18px; }
+.ty-head .fit-lead { margin-bottom: 0; } .ty-opts button { white-space: nowrap; } .ty-opts { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.ty-vs { width: fit-content; margin-bottom: 14px; padding: 10px 18px; border-radius: 14px; background: #ffd23f; color: #1a1307; font-weight: 800; } .ty-vs[hidden], .ty [hidden] { display: none; }
+.ty-stage, .ty-res { scroll-margin-top: 92px; }
+.ty-stage { padding: 24px 28px 30px; border: 1px solid var(--border); border-radius: 26px; background: var(--surface); }
+.ty-bar { display: flex; gap: 34px; } .ty-bar > div { display: flex; align-items: baseline; gap: 8px; } .ty-bar b { min-width: 2ch; font: 900 1.9rem/1.3 "Outfit", "Alexandria", system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ty-bar span { color: var(--muted); }
+.ty-text { height: 10.4rem; margin: 14px 0 16px; overflow: hidden; cursor: text; }
+#tyWords { display: flex; flex-wrap: wrap; gap: .5rem .55rem; font: 700 1.75rem/1.75 "Cairo", system-ui, sans-serif; color: var(--muted); transition: transform .18s; }
+#tyWords span { padding: 0 .25em; border-radius: 10px; }
+#tyWords .is-ok { color: var(--text); } #tyWords .is-bad { color: var(--danger-text); text-decoration: line-through; text-decoration-thickness: 2px; }
+#tyWords .is-now { background: var(--primary); color: #fff; } #tyWords .is-off { background: #c53b4e; }
+.ty-in input { width: 100%; min-height: 62px; padding: 8px 20px; border: 2px solid var(--primary); border-radius: 16px; background: var(--bg); color: var(--text); font: 700 1.5rem/1.6 "Cairo", system-ui, sans-serif; } .ty-in input:focus { outline: none; box-shadow: 0 0 0 5px rgba(39, 104, 216, .22); }
+.ty-hint { min-height: 1.7em; margin: 8px 0 0; color: var(--warn); font-weight: 700; }
+.ty-kb { display: grid; justify-content: center; gap: 8px; margin-top: 8px; } .ty-kb > div { display: flex; gap: 8px; justify-content: center; } .ty-kb > div:nth-child(2) { margin-left: 20px; } .ty-kb > div:nth-child(3) { margin-left: -14px; }
+.ty-kb i { display: grid; place-items: center; width: 54px; height: 50px; border-radius: 11px; background: var(--surface-2); box-shadow: 0 4px 0 var(--border); color: var(--text-2); font: 700 1.15rem/1 "Cairo", system-ui, sans-serif; transition: transform .06s, background .1s; } .ty-kb .ty-sp { width: 330px; }
+.ty-kb .is-next { background: #ffd23f; color: #1a1307; box-shadow: 0 4px 0 #b98d12; } .ty-kb .is-down { transform: translateY(4px); box-shadow: none; }
+.ty-res { padding: 30px; border: 1px solid var(--border); border-radius: 26px; background: var(--surface); }
+.ty-res__top { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; } .ty-res h2 { font: 900 1.8rem/1.45 "Alexandria", "Cairo", system-ui, sans-serif; } .ty-res h3 { margin: 30px 0 12px; font-size: 1.1rem; font-weight: 800; }
+.ty-score { display: grid; justify-items: center; min-width: 250px; padding: 22px 30px 26px; border-radius: 24px; background: #fff; color: #101a33; box-shadow: inset 0 -12px 0 #c9d4f3; } .ty-score b { font: 900 6rem/1.05 "Outfit", "Alexandria", system-ui, sans-serif; } .ty-score span { font-weight: 700; }
+#rNote { color: var(--muted); line-height: 1.8; } .ty-res__vs { width: fit-content; margin-top: 8px; padding: 8px 16px; border-radius: 12px; background: #ffd23f; color: #1a1307; font-weight: 800; }
+.ty-facts { display: flex; flex-wrap: wrap; gap: 8px 34px; margin: 14px 0 0; } .ty-facts dt { color: var(--muted); font-size: .92rem; } .ty-facts dd { margin: 0; font-size: 1.25rem; font-weight: 800; }
+.ty-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.ty-hist > div { display: flex; gap: 10px; align-items: end; } .ty-hist span { display: grid; justify-items: center; gap: 4px; flex: 0 1 52px; font-size: .95rem; } .ty-hist i { width: 100%; border-radius: 8px 8px 3px 3px; background: var(--soft-3); } .ty-hist .is-last i { background: var(--primary); }
+.is-typing .wa-float { display: none; }
+:root[data-theme="light"] .ty-score { background: #1f4fe0; color: #fff; box-shadow: inset 0 -12px 0 #1a3fb4; } :root[data-theme="light"] .ty-score * { color: #fff; }
+@media (max-width: 1080px) { .ty-kb i { width: 46px; height: 44px; } }
+@media (max-width: 760px) {
+  .ty-stage, .ty-res { padding: 18px 16px 20px; } .ty-kb { display: none; } .ty-bar { gap: 18px; justify-content: space-between; } .ty-bar > div { display: grid; gap: 0; } .ty-bar span { font-size: .84rem; } .ty-bar b { font-size: 1.6rem; }
+  #tyWords { font-size: 1.4rem; } .ty-text { height: 8.5rem; } .ty.container { margin-top: -26px; } .ty-res { scroll-margin-top: 136px; } .ty-stage { scroll-margin-top: 76px; }
+  .is-typing .header .search { display: none; } /* المساحة كلها للكلام والكيبورد */ .ty-vs { font-size: .92rem; padding: 8px 14px; } .ty-res__top { grid-template-columns: 1fr; gap: 18px; } .ty-score { min-width: 0; } .ty-act .btn { flex: 1 1 45%; }
+}
+@media (prefers-reduced-motion: reduce) { #tyWords, .ty-kb i { transition: none; } }
+.navm__row { display: grid; gap: 2px; } @media (min-width: 901px) { .navm__row { grid-template-columns: 1fr 1fr; } }

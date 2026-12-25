@@ -860,7 +860,7 @@ async function epicOffers() {
     <div class="navm__panel" id="navMorePanel" hidden>
       <div class="navm__col"><b class="navm__h">اختبر جهازك</b>${TESTS.map(([hash, cat, name, q]) => `<a href="test.html#${hash}" style="--cc:${CATEGORY_COLORS[cat]}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${CATEGORY_SVG[cat][1]}</svg></i><span><b>${name}</b><small>${q}</small></span></a>`).join("")}</div>
       <div class="navm__col navm__game"><b class="navm__h">لعبة ببلاش</b><a href="free-games.html" class="navm__card"><span><b>ألعاب Epic المجانية</b><small>شوف اللعبة الشغالة دلوقتي</small></span></a></div>
-      <div class="navm__col navm__row"><a href="original.html" style="--cc:#1b9a5b"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.9 8.2 7 10 4.1-1.8 7-5.4 7-10V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></i><span><b>أصلي ولا مضروب؟</b><small>اتأكد من أي منتج بطريقة الشركة نفسها</small></span></a></div>
+      <div class="navm__col navm__row"><a href="typing.html" style="--cc:${CATEGORY_COLORS.keyboards}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${CATEGORY_SVG.keyboards[1]}</svg></i><span><b>اختبار سرعة الكتابة</b><small>بتكتب كام كلمة في الدقيقة؟</small></span></a><a href="original.html" style="--cc:#1b9a5b"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.9 8.2 7 10 4.1-1.8 7-5.4 7-10V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></i><span><b>أصلي ولا مضروب؟</b><small>اتأكد من أي منتج بطريقة الشركة نفسها</small></span></a></div>
     </div>
   </div>`);
   const box = $("#navMore"), btn = $(".navm__btn"), panel = $(".navm__panel");
@@ -874,7 +874,7 @@ async function epicOffers() {
   document.addEventListener("click", (e) => { if (!panel.hidden && (!box.contains(e.target) || e.target.closest(".navm a"))) set(false); });
   box.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
   addEventListener("scroll", () => { if (header.classList.contains("header--slim")) set(false); }, { passive: true });
-  if (/\/(test|free-games|original)\.html$/.test(location.pathname)) btn.classList.add("is-on");
+  if (/\/(test|free-games|original|typing)\.html$/.test(location.pathname)) btn.classList.add("is-on");
 })();
 
 // ============ شريط الأقسام والبحث السريع في الهيدر ============
@@ -1113,7 +1113,7 @@ function openLeadPopup() {
   });
 }
 (() => {
-  if (store.get(LEAD_KEY, null) || user || activeRef() || isStandalone() || $("#checkoutForm") || /myorders/.test(location.pathname)) return;
+  if (store.get(LEAD_KEY, null) || user || activeRef() || isStandalone() || $("#checkoutForm") || /myorders|typing/.test(location.pathname)) return;
   let done = false;
   const show = () => {
     if (done) return;
@@ -1138,6 +1138,7 @@ if (typeof loadShippingSettings === "function") {
 // فقاعة "عندك سؤال؟" بتظهر مرة واحدة في الزيارة بعد شوية
 (() => {
   const wa = $(".wa-float");
+  if (/typing/.test(location.pathname)) return; // ماتغطّيش على الكيبورد وهو بيكتب
   try { if (sessionStorage.getItem("gtech-wa-tip")) return; sessionStorage.setItem("gtech-wa-tip", "1"); } catch { return; }
   setTimeout(() => wa.classList.add("tip"), 9000);
   setTimeout(() => wa.classList.remove("tip"), 16000);

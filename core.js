@@ -254,7 +254,7 @@ const NY_POPUP_END = Date.parse("2027-01-08T00:00:00+02:00");
 (() => {
   if (!NY_POPUP_ON || Date.now() >= NY_POPUP_END) return;
   if (!document.getElementById("nav")) return;                  // صفحات المتجر بس (مش لوحة التحكم)
-  if (/checkout|reserve|myorders|policies/.test(location.pathname)) return; // ماتقاطعش الطلب ولا الصفحات دي
+  if (/checkout|reserve|myorders|policies|typing/.test(location.pathname)) return; // ماتقاطعش الطلب ولا الصفحات دي
   if (!matchMedia("(max-width: 760px)").matches) return;
   const KEY = "gtech-ny-popup";
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
