@@ -3132,3 +3132,46 @@ a.pc__reserve { text-decoration: none; }
   .gp-sticks { gap: 18px; } .gp-stick { width: 126px; height: 126px; } .gp-trig { width: 100%; } .au { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .ask-card, .gp svg { animation: none; } }
+
+/* ============ «أصلي ولا مضروب؟» (original.html) ============ */
+.og-hero { display: grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: center; margin-bottom: 30px; }
+.og-hero .fit-lead { margin-bottom: 0; font-size: 1.05rem; }
+.og-label { display: grid; gap: 10px; padding: 18px; border-radius: 16px; background: #f4f5f8; color: #141b2b; transform: rotate(-1.5deg); box-shadow: var(--shadow-soft); user-select: none; -webkit-user-select: none; }
+.og-label__t { font: 800 1rem/1.5 "Alexandria", "Cairo", system-ui, sans-serif; }
+.og-label__bars { height: 34px; background: repeating-linear-gradient(90deg, #141b2b 0 2px, transparent 2px 5px, #141b2b 5px 9px, transparent 9px 11px, #141b2b 11px 12px, transparent 12px 17px); }
+.og-scratch { position: relative; min-height: 84px; display: grid; place-items: center; border-radius: 10px; background: #dfe8fb; text-align: center; overflow: hidden; }
+.og-scratch p { line-height: 1.7; font-weight: 600; } .og-scratch b { font-weight: 900; font-size: 1.12rem; }
+.og-scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .35s; }
+.og-label.is-open canvas { opacity: 0; pointer-events: none; }
+.og-label__btn { min-height: 44px; border: 0; background: none; color: #1d4fb0; font: 700 .92rem/1.5 "Cairo", system-ui, sans-serif; cursor: pointer; }
+.og-label__btn:focus-visible { outline: 2px solid #1d4fb0; border-radius: 8px; }
+.og-label__btn[hidden], .og-chips[hidden], .og-brand[hidden] { display: none; }
+.og-chips { margin-bottom: 16px; }
+.og-brand { padding: 26px 28px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); scroll-margin-top: 120px; }
+.og-brand + .og-brand { margin-top: 16px; }
+.og-brand h2, .og-sec h2 { font: 900 1.4rem/1.5 "Alexandria", "Cairo", system-ui, sans-serif; text-wrap: balance; }
+.og-st { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: .92rem; font-weight: 700; color: var(--text-2); }
+.og-st::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+.og-st--ok::before { background: var(--success); } .og-st--mid::before { background: var(--primary-2); } .og-st--sign::before { background: var(--warn); }
+.og-note { max-width: 70ch; margin: 18px 0; line-height: 1.85; color: var(--muted); }
+.og-src { display: block; margin-top: 12px; color: var(--muted); } .og-src a, .og-sec a:not(.btn) { color: var(--primary-2); font-weight: 700; }
+.og-shop h3 { margin: 0 0 12px; font-size: 1.1rem; font-weight: 800; }
+.og-brand:has(.og-shop > *) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; } .og-brand[hidden] { display: none !important; }
+.og-shop .products { grid-template-columns: 1fr; }
+.og-sec { margin-top: 48px; } .og-sec h2 { margin-bottom: 14px; }
+.og-myth { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.og-myth > div { padding: 16px 0; border-top: 1px solid var(--border); }
+.og-myth dt { font-weight: 800; font-size: 1.05rem; } .og-myth dd { margin: 4px 0 0; line-height: 1.85; color: var(--muted); }
+.og-kinds { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 14px; }
+.og-kinds > div { padding: 18px 20px; } .og-kinds > div + div { border-inline-start: 1px solid var(--border); }
+.og-kinds b { font-size: 1.08rem; font-weight: 800; } .og-kinds p { margin-top: 4px; line-height: 1.8; color: var(--muted); }
+.og-msg { display: grid; justify-items: start; gap: 14px; max-width: 640px; margin-bottom: 14px; padding: 20px 22px; border-radius: 18px 18px 4px 18px; background: var(--surface-2); }
+.og-msg p { white-space: pre-line; line-height: 1.9; }
+.og-date { margin-top: 40px; color: var(--muted); font-size: .92rem; }
+@media (max-width: 900px) {
+  .og-hero { grid-template-columns: 1fr; gap: 24px; } .og-label { max-width: 380px; width: 100%; justify-self: center; }
+  .og-myth, .og-kinds { grid-template-columns: 1fr; } .og-myth { gap: 0; }
+  .og-kinds > div + div { border-inline-start: 0; border-top: 1px solid var(--border); }
+  .og-brand { padding: 20px 18px; } .og-brand:has(.og-shop > *) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+.navm__row { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--border); }

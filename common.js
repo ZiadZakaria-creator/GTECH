@@ -849,7 +849,7 @@ async function epicOffers() {
   };
 }
 
-// ============ قايمة «أدوات وألعاب» في الهيدر: اختبر جهازك + لعبة Epic المجانية ============
+// ============ قايمة «أدوات وألعاب» في الهيدر: اختبر جهازك + لعبة Epic المجانية + أصلي ولا مضروب ============
 (() => {
   if (typeof IS_EN !== "undefined" && IS_EN) return; // الصفحتين بالعربي بس
   const arena = nav.querySelector('a[href="arena.html"]');
@@ -860,6 +860,7 @@ async function epicOffers() {
     <div class="navm__panel" id="navMorePanel" hidden>
       <div class="navm__col"><b class="navm__h">اختبر جهازك</b>${TESTS.map(([hash, cat, name, q]) => `<a href="test.html#${hash}" style="--cc:${CATEGORY_COLORS[cat]}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${CATEGORY_SVG[cat][1]}</svg></i><span><b>${name}</b><small>${q}</small></span></a>`).join("")}</div>
       <div class="navm__col navm__game"><b class="navm__h">لعبة ببلاش</b><a href="free-games.html" class="navm__card"><span><b>ألعاب Epic المجانية</b><small>شوف اللعبة الشغالة دلوقتي</small></span></a></div>
+      <div class="navm__col navm__row"><a href="original.html" style="--cc:#1b9a5b"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.9 8.2 7 10 4.1-1.8 7-5.4 7-10V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></i><span><b>أصلي ولا مضروب؟</b><small>اتأكد من أي منتج بطريقة الشركة نفسها</small></span></a></div>
     </div>
   </div>`);
   const box = $("#navMore"), btn = $(".navm__btn"), panel = $(".navm__panel");
@@ -873,7 +874,7 @@ async function epicOffers() {
   document.addEventListener("click", (e) => { if (!panel.hidden && (!box.contains(e.target) || e.target.closest(".navm a"))) set(false); });
   box.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
   addEventListener("scroll", () => { if (header.classList.contains("header--slim")) set(false); }, { passive: true });
-  if (/\/(test|free-games)\.html$/.test(location.pathname)) btn.classList.add("is-on");
+  if (/\/(test|free-games|original)\.html$/.test(location.pathname)) btn.classList.add("is-on");
 })();
 
 // ============ شريط الأقسام والبحث السريع في الهيدر ============
