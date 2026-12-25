@@ -1373,6 +1373,7 @@ img[data-fs].is-loaded { opacity: 1; }
 .success__email { color: var(--muted); font-size: .9rem; }
 .success__email[hidden] { display: none; }
 .pd-tabs { scroll-margin-top: 96px; }
+#products { scroll-margin-top: 44px; } /* عنوان القسم مايستخباش ورا الهيدر الثابت */
 
 /* ============ زرار اللغة + الإنجليزي (من الشمال لليمين) ============ */
 .lang-toggle { font-family: inherit; font-size: .95rem; font-weight: 800; letter-spacing: .5px; }

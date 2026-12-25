@@ -259,6 +259,7 @@ const NY_POPUP_END = Date.parse("2027-01-08T00:00:00+02:00");
   const KEY = "gtech-ny-popup";
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
   if (store.get(KEY, "") === today || location.hash === "#offers") return;
+  if (/[?&]v=\d/.test(location.search)) return store.set(KEY, today); // جاي من لينك فيديو: يشوف المنتج على طول، والبوب أب من بكرة
   const en = typeof IS_EN !== "undefined" && IS_EN;
   const t = en
     ? { title: "🎉 New Year offers", body: "Lots of products are discounted right now. The offers run until January 7.", note: "Cash on delivery · Cairo & Giza", go: "See the offers", later: "Later", close: "Close" }

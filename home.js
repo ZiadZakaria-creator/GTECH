@@ -597,6 +597,22 @@ if (query) {
   requestAnimationFrame(() => $("#products").scrollIntoView());
 }
 
+// لينك داخل على المنتجات (زي c/mice.html#products أو لينك فيديو): الأقسام اللي فوقها بتترسم بعد التحميل وبتزقّها لتحت،
+// فبنفضل واقفين عند المنتجات لحد ما الصفحة تثبت أو العميل يحرّكها بنفسه
+if (location.hash === "#products" && "ResizeObserver" in window) {
+  const target = $("#products");
+  const hold = new ResizeObserver(() => target.scrollIntoView({ behavior: "instant", block: "start" }));
+  const EVENTS = ["touchstart", "pointerdown", "wheel", "keydown"];
+  const stop = (e) => {
+    if (e?.target?.closest?.(".modal") && !e.target.closest("a")) return; // بيقفل بوب أب، لسه مادخلش الصفحة
+    hold.disconnect();
+    EVENTS.forEach((n) => removeEventListener(n, stop, true));
+  };
+  EVENTS.forEach((n) => addEventListener(n, stop, { capture: true, passive: true }));
+  hold.observe(document.querySelector("main"));
+  setTimeout(stop, 8000);
+}
+
 document.addEventListener("productschange", renderProducts);
 
 reveal(".section__head, .offer, .mini-offer, .newsletter, .feature");
