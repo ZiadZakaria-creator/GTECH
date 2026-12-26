@@ -257,7 +257,7 @@ async function pushStoreOfCancel(o) {
   if (typeof ORDER_PUSH_TOPIC === "undefined" || !ORDER_PUSH_TOPIC) return;
   await fetch("https://ntfy.sh/", {
     method: "POST",
-    body: JSON.stringify({ topic: ORDER_PUSH_TOPIC, title: `✖ عميل لغى الطلب ${o.id}`, message: `الإجمالي كان ${fmt(o.totals.total)} · ${o.address.gov}`, tags: ["x"], priority: 4 }),
+    body: JSON.stringify({ topic: ORDER_PUSH_TOPIC, title: `✖ عميل لغى الطلب ${o.id}`, message: "افتح اللوحة تشوف التفاصيل", tags: ["x"], priority: 4 }),
   });
 }
 

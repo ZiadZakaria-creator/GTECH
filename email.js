@@ -105,18 +105,15 @@ async function sendOrderEmail(order, status = order.status) {
 }
 
 // إشعار فوري على موبايل صاحب المتجر بكل طلب جديد (تطبيق ntfy — ORDER_PUSH_TOPIC في firebase-config.js)
-// من غير اسم العميل ولا رقمه، لأن أي حد يعرف اسم القناة يقدر يقراها
+// اسم القناة باين في كود الموقع، فأي حد يقدر يقراها: رقم الطلب بس، من غير منتجات ولا مبلغ ولا محافظة ولا بيانات العميل
 async function pushStoreOfOrder(order) {
   if (typeof ORDER_PUSH_TOPIC === "undefined" || !ORDER_PUSH_TOPIC) return false;
-  const clip = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
-  const lines = order.items.map((i) => `• ${clip(i.name, 70)} × ${i.qty}`);
-  lines.push("", `📍 ${order.address.gov} · ${order.payment.label} · ${order.shipping.label}`, `رقم الطلب: ${order.id}`);
   const res = await fetch("https://ntfy.sh/", {
     method: "POST",
     body: JSON.stringify({
       topic: ORDER_PUSH_TOPIC,
-      title: order.preorder ? `📦 حجز مسبق — عربون ${egp(transferAmount(order))} من ${egp(order.totals.total)}` : `🛒 طلب جديد — ${egp(order.totals.total)}`,
-      message: lines.join("\n"),
+      title: order.preorder ? "📦 حجز مسبق جديد" : "🛒 طلب جديد",
+      message: `رقم الطلب: ${order.id}\nدوس هنا تشوفه في اللوحة`,
       priority: 5,
       tags: ["moneybag"],
       click: siteUrl("admin/"),

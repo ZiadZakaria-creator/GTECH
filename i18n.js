@@ -1133,10 +1133,12 @@ function tr(s) {
     if (parts.some((g) => AR_RE.test(g)) && !/"\{\d\}"|^(?:Hi|✔ Number verified|Name:)/.test(en)) continue;
     return en.replace(/\{(\d)\}/g, (_, i) => parts[i - 1]);
   }
-  return s;
+  return (typeof enName === "function" && enName(key)) || s; // أسماء المنتجات (i18n-en.js)
 }
 
 if (IS_EN) {
+  // الترجمة الإضافية (صفحات الأدوات وأسماء المنتجات) للإنجليزي بس. document.write عشان تتحمّل قبل ما الصفحة تترسم
+  document.write('<script src="i18n-en.js"><\/script>');
   const html = document.documentElement;
   html.lang = "en";
   html.dir = "ltr";

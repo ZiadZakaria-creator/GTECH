@@ -21,7 +21,8 @@
   const ev = (name, p) => { if (typeof gtag === "function") gtag("event", name, p); };
   const params = new URLSearchParams(location.search);
   const vs = Math.min(250, Math.max(0, parseInt(params.get("vs"), 10) || 0));
-  let lang = params.get("l") === "en" ? "en" : "ar", secs = params.get("s") === "30" ? 30 : 60;
+  const T = (ar, en) => (IS_EN ? en : ar);
+  let lang = params.get("l") === "en" || (IS_EN && !vs) ? "en" : "ar", secs = params.get("s") === "30" ? 30 : 60;
   let words, at, t0, timer, keys, bad, okChars, okWords, missed, prev, last;
 
   const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -172,14 +173,14 @@
 
   const duelUrl = () => `${new URL("typing.html", location.href).href}?vs=${last.wpm}&s=${secs}${lang === "en" ? "&l=en" : ""}&utm_source=duel`;
   $("#rDuel").addEventListener("click", async () => {
-    const text = `أنا كتبت ${last.wpm} كلمة في الدقيقة ⌨️ تقدر تكسرها؟`, url = duelUrl();
+    const text = T(`أنا كتبت ${last.wpm} كلمة في الدقيقة ⌨️ تقدر تكسرها؟`, `I typed ${last.wpm} words per minute ⌨️ Can you beat it?`), url = duelUrl();
     ev("typing_duel", { wpm: last.wpm });
     if (navigator.share) { try { return await navigator.share({ text, url }); } catch (e) { if (e?.name === "AbortError") return; } }
     try { await navigator.clipboard.writeText(`${text}\n${url}`); toast("لينك التحدي اتنسخ، ابعته لصاحبك"); } catch { open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, "_blank", "noopener"); }
   });
   $("#rAgain").addEventListener("click", () => reset(true));
   $("#rShare").addEventListener("click", async () => {
-    const blob = await card(), file = new File([blob], "gtech-typing.png", { type: "image/png" }), text = `كتبت ${last.wpm} كلمة في الدقيقة ⌨️ تقدر تكسرها؟\n${duelUrl()}`;
+    const blob = await card(), file = new File([blob], "gtech-typing.png", { type: "image/png" }), text = `${T(`كتبت ${last.wpm} كلمة في الدقيقة ⌨️ تقدر تكسرها؟`, `I typed ${last.wpm} words per minute ⌨️ Can you beat it?`)}\n${duelUrl()}`;
     ev("typing_share", { wpm: last.wpm });
     try { if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text }); } catch (e) { if (e?.name === "AbortError") return; }
     const a = document.createElement("a");
@@ -201,13 +202,13 @@
       x.fillStyle = ink; x.font = `900 ${size}px Alexandria, Cairo, sans-serif`; x.textBaseline = "alphabetic";
       const m = x.measureText(t); x.fillText(t, cx, cy - 8 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
     };
-    x.textAlign = "center"; x.direction = "rtl";
-    x.fillStyle = "#fff"; x.font = "900 66px Alexandria, Cairo, sans-serif"; x.fillText("بكتب كام كلمة", W / 2, 160); x.fillText("في الدقيقة؟", W / 2, 262);
+    x.textAlign = "center"; x.direction = T("rtl", "ltr");
+    x.fillStyle = "#fff"; x.font = "900 66px Alexandria, Cairo, sans-serif"; x.fillText(T("بكتب كام كلمة", "How many words"), W / 2, 160); x.fillText(T("في الدقيقة؟", "per minute?"), W / 2, 262);
     const d = String(last.wpm), w = 260, gap = 24, x0 = W / 2 - ((d.length - 1) * (w + gap)) / 2;
     [...d].forEach((ch, i) => cap(x0 + i * (w + gap), 520, w, 300, ch, 190, "#ffffff", "#c9d4f3", "#101a33"));
-    x.fillStyle = "#ffd23f"; x.font = "900 60px Alexandria, Cairo, sans-serif"; x.fillText(last.tier, W / 2, 820);
-    x.fillStyle = "#fff"; x.font = "700 42px Cairo, sans-serif"; x.fillText(`دقة ${last.acc}%، ${secs === 60 ? "في دقيقة" : "في 30 ثانية"}${phone ? "، على الموبايل" : ""}`, W / 2, 905);
-    cap(W / 2, 1070, 760, 150, "تقدر تكسرها؟", 62, "#ffd23f", "#c9981d", "#1a1307");
+    x.fillStyle = "#ffd23f"; x.font = "900 60px Alexandria, Cairo, sans-serif"; x.fillText(tr(last.tier), W / 2, 820);
+    x.fillStyle = "#fff"; x.font = "700 42px Cairo, sans-serif"; x.fillText(T(`دقة ${last.acc}%، ${secs === 60 ? "في دقيقة" : "في 30 ثانية"}${phone ? "، على الموبايل" : ""}`, `${last.acc}% accuracy, ${secs} seconds${phone ? ", on a phone" : ""}`), W / 2, 905);
+    cap(W / 2, 1070, 760, 150, T("تقدر تكسرها؟", "Can you beat it?"), 62, "#ffd23f", "#c9981d", "#1a1307");
     x.direction = "ltr"; x.fillStyle = "#fff"; x.font = "800 44px Cairo, sans-serif"; x.fillText("gtechmasr.com/typing.html", W / 2, 1255);
     return new Promise((ok) => c.toBlob(ok, "image/png"));
   }

@@ -1,10 +1,10 @@
 // ============ Service Worker: بيخلّي المتجر يتسطب كتطبيق ويفتح من غير نت ============
 // الصفحات والملفات: من النت الأول (عشان التحديثات توصل على طول)، ولو مفيش نت من النسخة المحفوظة.
 // الصور: من المحفوظ الأول عشان السرعة.
-const VERSION = "gtech-v213";
+const VERSION = "gtech-v214";
 const CORE = [
   "./", "index.html", "policies.html", "product.html", "reserve.html", "fit.html", "test.html", "original.html", "typing.html", "free-games.html", "wishlist.html", "checkout.html", "compare.html", "myorders.html",
-  "styles.css", "i18n.js", "data.js", "firebase-config.js", "analytics.js", "core.js", "logo-fx.js", "float-images.js", "catalog.js", "common.js", "visits.js",
+  "styles.css", "i18n.js", "i18n-en.js", "data.js", "firebase-config.js", "analytics.js", "core.js", "logo-fx.js", "float-images.js", "catalog.js", "common.js", "visits.js",
   "api.js", "tracking.js", "shipping.js", "reviews.js", "payment.js", "email.js", "alerts.js", "home.js", "home-extras.js", "free-games.js", "product.js", "fit-data.js", "fit.js", "ask.js", "tech-data.js", "test.js", "original.js", "typing.js", "reserve.js", "wishlist.js",
   "checkout.js", "compare.js", "myorders.js", "icons/icon-192.png", "manifest.webmanifest",
 ];

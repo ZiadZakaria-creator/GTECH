@@ -851,7 +851,6 @@ async function epicOffers() {
 
 // ============ قايمة «أدوات وألعاب» في الهيدر: اختبر جهازك + لعبة Epic المجانية + أصلي ولا مضروب ============
 (() => {
-  if (typeof IS_EN !== "undefined" && IS_EN) return; // الصفحتين بالعربي بس
   const arena = nav.querySelector('a[href="arena.html"]');
   if (!arena) return;
   const TESTS = [["keyboard", "keyboards", "الكيبورد", "زرار مابيكتبش أو بيكتب مرتين؟"], ["mouse", "mice", "الماوس", "بيدوس دبل كليك لوحده؟"], ["gamepad", "controllers", "الدراع", "الأنالوج بيتحرك لوحده؟"], ["audio", "audio", "المايك والسماعة", "صوتك واصل؟"]];
@@ -893,7 +892,7 @@ async function epicOffers() {
   const current = document.documentElement.dataset.cat;
   if (current) $(`#hcats [data-jump="${current}"]`)?.classList.add("is-on");
 
-  search.insertAdjacentHTML("afterbegin", `<button type="button" class="search__cats" aria-expanded="false" aria-controls="searchPanel" data-no-i18n><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>${t("كل الأقسام", "All categories")}</span></button>`);
+  search.insertAdjacentHTML("afterbegin", `<button type="button" class="search__cats" aria-label="${t("كل الأقسام", "All categories")}" aria-expanded="false" aria-controls="searchPanel" data-no-i18n><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>${t("كل الأقسام", "All categories")}</span></button>`);
   search.insertAdjacentHTML("beforeend", '<div class="search__panel" id="searchPanel" hidden data-no-i18n></div>');
   const input = $("#searchInput"), panel = $("#searchPanel"), catsBtn = $(".search__cats");
   input.setAttribute("autocomplete", "off");

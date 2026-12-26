@@ -31,7 +31,7 @@ function ttKeyboard() {
   const block = (rows) => `<div class="kb__b">${rows.map((r) => `<div class="kb__r">${r.split("|").filter(Boolean).map((k) => { const m = k.match(/^(\w+)(?::(.+?))?(?::([\d.]+))?$/); if (m[1] === "_") return `<i style="--w:${m[2]}"></i>`; const w = m[3] || 1; return `<kbd data-k="${m[1]}" style="--w:${w}">${escapeHtml(m[2] || m[1])}</kbd>`; }).join("")}</div>`).join("")}</div>`;
   ttPanel.innerHTML = `
     <div class="tt-top"><p id="kbHint">دوس على كل زرار في الكيبورد. اللي يشتغل بينوّر أزرق.</p><button type="button" class="btn btn--ghost btn--sm" id="kbReset">ابدأ من الأول</button></div>
-    <div class="kb" dir="ltr" id="kb">${block(KB)}${block(KB2)}${block(KB3)}</div>
+    <div class="kb" dir="ltr" id="kb" tabindex="0" role="group" aria-label="رسمة الكيبورد">${block(KB)}${block(KB2)}${block(KB3)}</div>
     <dl class="tt-nums"><div><dt>زراير اتجربت</dt><dd id="kbN">0</dd></div><div><dt>أكتر عدد مع بعض</dt><dd id="kbMax">0</dd></div><div><dt>آخر زرار</dt><dd id="kbLast" dir="ltr">—</dd></div></dl>
     <div id="kbOut" aria-live="polite"></div>
     ${matchMedia("(pointer: coarse)").matches ? `<p class="tt-note">إنت على موبايل. وصّل كيبورد بلوتوث أو OTG، أو افتح الصفحة دي من الكمبيوتر.</p>` : ""}
