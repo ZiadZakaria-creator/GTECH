@@ -192,7 +192,7 @@ function ovRecent() {
   $("#ovPendingChip").hidden = !pending;
   $("#ovPendingChip").textContent = `${num(pending)} محتاج تأكيد`;
   $("#ovRecentEmpty").hidden = list.length > 0;
-  const payPill = (o) => o.payment?.status === "paid" ? '<span class="ov-pp ov-pp--ok">اتدفع</span>'
+  const payPill = (o) => o.payment?.status === "paid" ? `<span class="ov-pp ov-pp--ok">${hasDeposit(o) ? "العربون وصل" : "اتدفع"}</span>`
     : o.payment?.status === "pending" ? '<span class="ov-pp ov-pp--wait">مستني التحويل</span>'
     : `<span class="ov-pp">${escapeHtml(payShort(o.payment?.label))}</span>`;
   $("#ovRecent").innerHTML = list.map((o) => {

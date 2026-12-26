@@ -336,6 +336,9 @@ async function markConfirmSent(o) {
 // طلب متسجّل من اللوحة مربوط بحساب الأدمن، فالعميل مش هيلاقيه في «طلباتي» ولا يقدر يقيّم من هناك ← مانبعتلوش اللينك
 const canTrack = (o) => o.enteredBy !== "admin" && !(USE_FIREBASE && o.customer.uid && o.customer.uid === firebase.auth().currentUser?.uid);
 
+// طلب واتساب متسجّل من حسابك إنت: السعر المتفق عليه فيه مقصود. أي حد تاني كاتب enteredBy بإيده مش بيتصدّق
+const isMyEntry = (o) => o.enteredBy === "admin" && (!USE_FIREBASE || o.customer.uid === firebase.auth().currentUser?.uid);
+
 // المتاح من منتج في طلب لسه ماحجزش من المخزون، وكام طلب جديد تاني عايزه
 function itemStock(o, i) {
   if (o.preorder || o.status !== "new" || typeof productsLoaded === "undefined" || !productsLoaded) return "";
@@ -346,15 +349,20 @@ function itemStock(o, i) {
   return `<small class="od-stock ${need > have ? "is-short" : ""}">${need > have ? "⚠️ " : ""}المتاح ${num(have)}${others ? ` · ${others === 1 ? "طلب جديد تاني عايزه" : `${num(others)} طلبات جديدة تانية عايزاه`}` : ""}</small>`;
 }
 
-function openOrder(id, show = true) {
-  const o = orders.find((x) => x.id === id);
-  if (!o) return closeOrder();
-  openId = id;
+const egpTxt = (n) => `${Number(n).toLocaleString("en-US")} ج.م`;
+const payTail = (o) => (o.payment?.label && !(o.payment.deposit > 0) ? ` — ${o.payment.label}` : "");
+// العربون أو التحويل في الطلب المتسجّل من واتساب (الحجز المسبق له كلامه لوحده)
+function depositLines(o) {
+  const p = o.payment || {}, part = p.deposit > 0;
+  if (o.preorder || !isTransfer(p.method) || (!part && o.enteredBy !== "admin")) return [];
+  const what = part ? "العربون" : "المبلغ", rest = part ? `، والباقي ${egpTxt(o.totals.total - transferAmount(o))} تدفعه للمندوب عند الاستلام.` : ".";
+  return [p.status === "paid" ? `✅ ${what} ${egpTxt(transferAmount(o))} وصل${rest}`
+    : `💳 ${what}: ${egpTxt(transferAmount(o))} بـ${p.label}${p.to ? ` على ${p.to}` : ""}، وابعتلنا صورة التحويل هنا${rest}`];
+}
+// رسالة واتساب جاهزة لتأكيد الطلب: المنتجات والسعر والعنوان وميعاد الإرسال
+function confirmMessage(o) {
   const c = o.customer, a = o.address, t = o.totals;
-  const intlPhone = "2" + c.phone;
-  // رسالة واتساب جاهزة لتأكيد الطلب: المنتجات والسعر والعنوان وميعاد الإرسال
-  const egpTxt = (n) => `${Number(n).toLocaleString("en-US")} ج.م`;
-  const greet = [
+  return [
     `أهلاً ${c.name} 👋`,
     `معاك GTECH MASR، بنأكد طلبك رقم ${o.id} ✅`,
     ``,
@@ -362,7 +370,7 @@ function openOrder(id, show = true) {
     ...o.items.map((i) => `• ${i.name}${i.options ? ` (${i.options})` : ""}${i.qty > 1 ? ` × ${i.qty}` : ""} — ${egpTxt(i.price * i.qty)}`),
     t.discount ? `🎁 الخصم: − ${egpTxt(t.discount)}` : null,
     `🚚 الشحن: ${t.shipping ? egpTxt(t.shipping) : "مجاناً"}`,
-    `💰 الإجمالي: ${egpTxt(t.total)}${o.payment?.label ? ` — ${o.payment.label}` : ""}`,
+    `💰 الإجمالي: ${egpTxt(t.total)}${payTail(o)}`,
     ``,
     `📍 العنوان: ${[a.street, a.city, a.gov].filter(Boolean).join("، ")}`,
     ``,
@@ -372,12 +380,21 @@ function openOrder(id, show = true) {
         ? `✅ العربون ${egpTxt(transferAmount(o))} وصل، والباقي ${egpTxt(dueAtDoor(o))} تدفعه للمندوب عند الاستلام.`
         : `💳 العربون: ${egpTxt(transferAmount(o))}${o.payment?.to ? ` على ${o.payment.label}: ${o.payment.to}` : ""}، وابعتلنا صورة التحويل هنا. والباقي ${egpTxt(t.total - transferAmount(o))} عند الاستلام.`,
       `↩️ لو اتأخرنا عن الميعاد أو ماقدرناش نجيبه، العربون بيرجعلك كامل.`,
-    ] : [`📦 طلبك هيتم إرساله خلال 4 أيام عمل.`]),
+    ] : [...depositLines(o), `📦 طلبك هيتم إرساله خلال 4 أيام عمل.`]),
     canTrack(o) ? `🔎 تابع حالة طلبك من هنا: ${siteUrl("myorders.html")}` : `🔎 لو حبيت تعرف طلبك وصل لفين، ابعتلنا هنا في أي وقت.`,
     o.status === "new"
       ? `📲 ردّ علينا بكلمة «تمام» عشان نأكد الطلب ونجهّزه، ولو في أي تعديل في الطلب أو العنوان قولنا 🙏`
       : `لو في أي تعديل في الطلب أو العنوان رد علينا هنا 🙏`,
   ].filter((l) => l !== null).join("\n");
+}
+
+function openOrder(id, show = true) {
+  const o = orders.find((x) => x.id === id);
+  if (!o) return closeOrder();
+  openId = id;
+  const c = o.customer, a = o.address, t = o.totals;
+  const intlPhone = "2" + c.phone;
+  const greet = confirmMessage(o);
   // تأكيد الطلب: بنبعت مرتين بالكتير، ولو العميل مارّدش الطلب يتلغي بدل ما يتشحن على الفاضي
   const sends = confirmSends(o);
   const waiting = o.status === "new" && sends.length > 0;
@@ -386,7 +403,7 @@ function openOrder(id, show = true) {
     `معاك GTECH MASR تاني بخصوص طلبك رقم ${o.id}`,
     ``,
     ...o.items.map((i) => `• ${i.name}${i.qty > 1 ? ` × ${i.qty}` : ""}`),
-    `💰 الإجمالي: ${egpTxt(t.total)}${o.payment?.label ? ` — ${o.payment.label}` : ""}`,
+    `💰 الإجمالي: ${egpTxt(t.total)}${payTail(o)}`,
     ``,
     `بعتنالك رسالة تأكيد قبل كده ولسه ماوصلناش ردك.`,
     `محتاجين نتأكد إنك لسه عايز الطلب قبل ما نجهّزه ونبعته 📦`,
@@ -414,7 +431,7 @@ function openOrder(id, show = true) {
     `رقم التتبع: ${sh.trackingNumber}`,
     shipmentTrackUrl(sh) ? `تتبع الشحنة: ${shipmentTrackUrl(sh)}` : null,
     ``,
-    o.payment?.status === "paid" && !dueAtDoor(o) ? `✅ الطلب مدفوع، مش هتدفع حاجة للمندوب.` : `💵 جهّز ${egpTxt(o.preorder ? dueAtDoor(o) : t.total)} للمندوب عند الاستلام${o.preorder && o.payment?.status === "paid" ? " (بعد خصم العربون)" : ""}.`,
+    o.payment?.status === "paid" && !dueAtDoor(o) ? `✅ الطلب مدفوع، مش هتدفع حاجة للمندوب.` : `💵 جهّز ${egpTxt(hasDeposit(o) ? dueAtDoor(o) : t.total)} للمندوب عند الاستلام${hasDeposit(o) && o.payment?.status === "paid" ? " (بعد خصم العربون)" : ""}.`,
     `المندوب هيكلمك قبل ما يوصل، ولو في أي حاجة كلمنا هنا 🙏`,
   ].filter((l) => l !== null).join("\n") : "";
   const rateMsg = o.status === "delivered" ? rateMessage(o) : "";
@@ -431,14 +448,14 @@ function openOrder(id, show = true) {
     `1️⃣ نعيد التوصيل: هنبعتلك الطلب تاني خلال 4 أيام عمل، ويا ريت تقولنا أنسب وقت المندوب يكلمك فيه، أو رقم تاني نتواصل عليه.`,
     `2️⃣ إلغاء الطلب.`,
     ``,
-    paid && !dueAtDoor(o) ? null : `💵 المبلغ المطلوب عند الاستلام: ${egpTxt(o.preorder ? dueAtDoor(o) : t.total)}.`,
+    paid && !dueAtDoor(o) ? null : `💵 المبلغ المطلوب عند الاستلام: ${egpTxt(hasDeposit(o) ? dueAtDoor(o) : t.total)}.`,
     `رد علينا هنا برقم الاختيار، وشكراً لتفهّم حضرتك 🙏`,
   ].filter((l) => l !== null).join("\n");
   // العميل اختار يلغي (بعد رسالة "مابيردش" أو في أي وقت قبل التسليم)
   const cancelMsg = [
     `أهلاً ${c.name} 👋`,
     `معاك GTECH MASR. تم إلغاء طلبك رقم ${o.id} بناءً على طلب حضرتك ✅`,
-    paid ? `وهنرجّعلك ${o.preorder ? `العربون (${egpTxt(transferAmount(o))})` : "المبلغ"} كامل خلال 3 لـ 7 أيام عمل.` : `ومفيش أي مصاريف على حضرتك.`,
+    paid ? `وهنرجّعلك ${hasDeposit(o) ? `العربون (${egpTxt(transferAmount(o))})` : "المبلغ"} كامل خلال 3 لـ 7 أيام عمل.` : `ومفيش أي مصاريف على حضرتك.`,
     ``,
     `لو حبيت تطلب تاني في أي وقت، كل المنتجات على ${siteUrl("")}`,
     `شكراً لحضرتك، ونتمنى نخدمك قريب 🙏`,
@@ -566,7 +583,7 @@ function openOrder(id, show = true) {
         <div class="od-item">
           <div>${Number.isInteger(+i.id) && +i.id > 0
             ? `<a class="od-item__link" href="product.html?id=${+i.id}" target="_blank" rel="noopener" title="افتح صفحة المنتج في المتجر"><b>${escapeHtml(i.name)}</b> ↗</a>`
-            : `<b>${escapeHtml(i.name)}</b>`}${i.options ? `<small>${escapeHtml(i.options)}</small>` : ""}${itemStock(o, i)}</div>
+            : `<b>${escapeHtml(i.name)}</b>`}${i.options ? `<small>${escapeHtml(i.options)}</small>` : ""}${i.listPrice > 0 && isMyEntry(o) ? `<small>سعر متفق عليه · سعر الموقع ${fmt(i.listPrice)}</small>` : ""}${itemStock(o, i)}</div>
           <span>${num(i.qty)} × ${fmt(i.price)}</span>
           <strong>${fmt(i.qty * i.price)}</strong>
         </div>`).join("")}
@@ -634,10 +651,10 @@ function paymentBlock(o) {
   return `
     <div class="od-paybox ${paid ? "is-paid" : ""}">
       <p class="od-pay">💳 ${escapeHtml(p.label)}${p.to ? ` على <b class="mono" dir="ltr">${escapeHtml(p.to)}</b>` : ""}</p>
-      ${o.preorder ? `<p>حجز مسبق: العربون <b>${fmt(transferAmount(o))}</b> والباقي عند الاستلام <b>${fmt(o.totals.total - transferAmount(o))}</b></p>` : ""}
-      <p><b>${paid ? (o.preorder ? "✅ العربون وصل" : "✅ الفلوس وصلت") : (o.preorder ? "⏳ مستني العربون" : "⏳ مستني التحويل")}</b>${paid && p.paidAt ? ` <small class="muted">${shortDate(p.paidAt)}</small>` : ""}</p>
+      ${hasDeposit(o) ? `<p>${o.preorder ? "حجز مسبق: " : ""}العربون <b>${fmt(transferAmount(o))}</b> والباقي عند الاستلام <b>${fmt(o.totals.total - transferAmount(o))}</b></p>` : ""}
+      <p><b>${paid ? (hasDeposit(o) ? "✅ العربون وصل" : "✅ الفلوس وصلت") : (hasDeposit(o) ? "⏳ مستني العربون" : "⏳ مستني التحويل")}</b>${paid && p.paidAt ? ` <small class="muted">${shortDate(p.paidAt)}</small>` : ""}</p>
       <div class="od-proof" id="odProof"><small class="muted">بندوّر على صورة التحويل...</small></div>
-      <button class="btn ${paid ? "btn--ghost" : "btn--primary"} btn--sm" data-pay="${paid ? "pending" : "paid"}">${paid ? "↩️ لسه موصلتش" : o.preorder ? "✅ العربون وصل" : "✅ الفلوس وصلت"}</button>
+      <button class="btn ${paid ? "btn--ghost" : "btn--primary"} btn--sm" data-pay="${paid ? "pending" : "paid"}">${paid ? "↩️ لسه موصلتش" : hasDeposit(o) ? "✅ العربون وصل" : "✅ الفلوس وصلت"}</button>
     </div>`;
 }
 

@@ -18,12 +18,13 @@ const ORDER_STATUSES = {
 };
 
 // ============ فلوس الطلب: المطلوب تحويله دلوقتي، والباقي عند الاستلام ============
-// الحجز المسبق (order.preorder): العميل بيحوّل العربون بس، والباقي كاش للمندوب. باقي الطلبات زي ما هي.
-const transferAmount = (o) => (o.preorder ? Number(o.preorder.deposit) || 0 : Number(o.totals?.total) || 0);
+// الحجز المسبق (order.preorder) وطلب واتساب بعربون (payment.deposit): العميل بيحوّل العربون بس، والباقي كاش للمندوب.
+const hasDeposit = (o) => !!o.preorder || Number(o.payment?.deposit) > 0;
+const transferAmount = (o) => (o.preorder ? Number(o.preorder.deposit) || 0 : Number(o.payment?.deposit) || Number(o.totals?.total) || 0);
 function dueAtDoor(o) {
   const total = Number(o.totals?.total) || 0;
   const paid = o.payment?.status === "paid";
-  if (o.preorder) return Math.max(0, total - (paid ? transferAmount(o) : 0));
+  if (hasDeposit(o)) return Math.max(0, total - (paid ? transferAmount(o) : 0));
   if (paid) return 0;
   return o.payment?.method === "cod" || /الاستلام/.test(o.payment?.label || "") ? total : 0;
 }

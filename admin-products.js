@@ -573,7 +573,7 @@ function stockShort(order) {
   order.items.forEach((i) => (need[i.id] = (need[i.id] || 0) + i.qty));
   return Object.entries(need).map(([id, qty]) => {
     const p = adminProducts.find((x) => x.id === +id);
-    return p && { name: p.name, need: qty, have: p.stock ?? 0 };
+    return p && { id: p.id, name: p.name, need: qty, have: p.stock ?? 0 };
   }).filter((x) => x && x.need > x.have);
 }
 const shortLines = (list) => list.map((s) => `• ${s.name}\n   مطلوب ${s.need}، والمتاح ${Math.max(0, s.have)}`).join("\n");
