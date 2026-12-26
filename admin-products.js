@@ -93,6 +93,7 @@ const isLowStock = (p) => p.active !== false && (p.stock ?? 99) < LOW_STOCK;
 
 // ============ الحالة ============
 let adminProducts = [];
+let edStock0 = null; // الكمية وقت ما المنتج اتفتح للتعديل
 let productsLoaded = false;
 let editing = null;      // المنتج اللي بيتعدّل (null = جديد)
 let edImages = [];       // الصور في المحرر: نص (صورة محفوظة) أو { data } (صورة جديدة لسه هتترفع)
@@ -271,6 +272,7 @@ const splitList = (s) => s.split(/[،,]/).map((x) => x.trim()).filter(Boolean);
 
 function openEditor(p = null) {
   editing = p;
+  edStock0 = p ? p.stock : null;
   edImages = [...(p?.images || [])];
   removedImages = [];
   const f = $("#productForm");
@@ -473,7 +475,9 @@ function parseForm() {
   const price = int(f.price), old = f.old.value === "" ? null : int(f.old), stock = int(f.stock);
   mark(f.price, !(Number.isInteger(price) && price > 0 && price <= MAX_PRICE) && "السعر لازم يكون رقم صحيح بين 1 و 100 مليون");
   mark(f.old, old !== null && !(Number.isInteger(old) && old > price && old <= MAX_PRICE) && "لازم يكون أكبر من السعر الحالي (وأقل من 100 مليون)، أو سيبه فاضي");
-  mark(f.stock, !(Number.isInteger(stock) && stock >= 0 && stock <= MAX_STOCK) && "الكمية لازم تكون من صفر لـ مليون");
+  // الكمية اللي ماتلمستش مابتتراجعش: ممكن تكون بالسالب لو طلب اتأكد وهو مش متوفر
+  const stockTouched = !editing || stock !== edStock0;
+  mark(f.stock, stockTouched && !(Number.isInteger(stock) && stock >= 0 && stock <= MAX_STOCK) && "الكمية لازم تكون من صفر لـ مليون");
   if (errors.length) {
     errors[0].focus();
     return null;
@@ -495,7 +499,7 @@ function parseForm() {
     name: f.name.value.trim(),
     brand: f.brand.value.trim().toUpperCase(),
     cat: f.cat.value,
-    price, old, stock,
+    price, old, stock, stockTouched,
     tag: f.tag.value.trim(),
     warranty: f.warranty.value.trim(),
     active: f.active.checked,
@@ -507,8 +511,14 @@ function parseForm() {
 
 $("#productForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const data = parseForm();
-  if (!data) return toast("⚠️ راجع البيانات المطلوبة");
+  const form = parseForm();
+  if (!form) return toast("⚠️ راجع البيانات المطلوبة");
+  const { stockTouched, ...data } = form;
+  // نسخة المنتج دلوقتي مش وقت ما اتفتح: ممكن طلب يكون اتأكد وخصم من المخزون وإنت بتعدّل
+  const live = editing && (adminProducts.find((x) => x.id === editing.id) || editing);
+  if (live && !stockTouched) data.stock = live.stock;
+  else if (live && live.stock !== edStock0
+    && !confirm(`المخزون اتغيّر وإنت فاتح المنتج: كان ${edStock0} وبقى ${live.stock}.\nتحفظ الكمية اللي كتبتها (${data.stock})؟`)) return;
   const btn = $("#saveProductBtn");
   btn.disabled = true;
   btn.textContent = "جاري الحفظ…";
@@ -516,7 +526,7 @@ $("#productForm").addEventListener("submit", async (e) => {
     const images = [];
     for (const img of edImages) images.push(typeof img === "string" ? img : await productsStore.saveImage(img.data, img.bg));
     const allIds = [...adminProducts, ...DEFAULT_PRODUCTS].map((p) => p.id);
-    const base = editing || { id: Math.max(0, ...allIds) + 1, rating: 5, reviews: 0 };
+    const base = live || { id: Math.max(0, ...allIds) + 1, rating: 5, reviews: 0 };
     // الإيموجي واللون بيتحسبوا من القسم، إلا لو المنتج قديم وقسمه متغيرش
     const keepLook = editing && editing.cat === data.cat;
     const product = {
@@ -524,7 +534,10 @@ $("#productForm").addEventListener("submit", async (e) => {
       updatedAt: new Date().toISOString(),
     };
     const wasEditing = !!editing, toRemove = [...removedImages];
-    await productsStore.save(product);
+    if (wasEditing) {
+      const { stock, ...rest } = product; // الكمية بتتكتب بس لو إنت غيّرتها، عشان ماتمسحش خصم الطلبات
+      await productsStore.update(product.id, stockTouched ? product : rest);
+    } else await productsStore.save(product);
     await Promise.all(toRemove.map((k) => productsStore.removeImage(k.slice(3)).catch(() => {})));
     toast(wasEditing ? "✅ اتحفظت التعديلات" : `✅ اتضاف "${product.name}" للمتجر`);
     closeEditor();
@@ -553,6 +566,24 @@ $("#deleteProductBtn").addEventListener("click", async () => {
 // ============ المخزون مع حالة الطلب ============
 // الطلب بيحجز من المخزون لما يتأكد (أو يتشحن/يتوصّل)، وبيرجّعه لو اتلغى أو رجع "جديد"
 const HOLDS_STOCK = (s) => ["confirmed", "shipped", "delivered"].includes(s);
+// كمية كل منتج في الطلب قصاد المتاح دلوقتي ← [{ name, need, have }] للناقص بس
+function stockShort(order) {
+  if (order.preorder) return [];
+  const need = {};
+  order.items.forEach((i) => (need[i.id] = (need[i.id] || 0) + i.qty));
+  return Object.entries(need).map(([id, qty]) => {
+    const p = adminProducts.find((x) => x.id === +id);
+    return p && { name: p.name, need: qty, have: p.stock ?? 0 };
+  }).filter((x) => x && x.need > x.have);
+}
+const shortLines = (list) => list.map((s) => `• ${s.name}\n   مطلوب ${s.need}، والمتاح ${Math.max(0, s.have)}`).join("\n");
+// قبل ما الطلب يحجز من المخزون: لو الكمية مش مكفّية نسأل الأول
+function confirmStock(order, from, to) {
+  if (order.preorder || !HOLDS_STOCK(to) || HOLDS_STOCK(from)) return true;
+  if (!productsLoaded) return confirm("المنتجات لسه بتتحمّل، فمش قادرين نتأكد من المخزون.\nتكمّل برضه؟");
+  const short = stockShort(order);
+  return !short.length || confirm(`⚠️ المخزون مش مكفّي للطلب ${order.id}:\n\n${shortLines(short)}\n\nكمّل بس لو إنت متأكد إنك هتجيب الناقص. المخزون هيظهر بالسالب لحد ما تزوّده.`);
+}
 async function syncStockForStatus(order, from, to) {
   if (order.preorder) return; // حجز مسبق: القطعة جاية من المورد للعميل ده، فالمخزون مايتلمسش (كان هينزل بالسالب)
   if (HOLDS_STOCK(from) === HOLDS_STOCK(to)) return;
@@ -590,7 +621,7 @@ $("#rowImgFiles").addEventListener("change", async (e) => {
   if (!fresh.length) return toast("❌ الصور مااترفعتش، جرّب تاني");
   try {
     const current = adminProducts.find((x) => x.id === p.id) || p;
-    await productsStore.save({ ...current, images: [...current.images, ...fresh].slice(0, 6), updatedAt: new Date().toISOString() });
+    await productsStore.update(p.id, { images: [...current.images, ...fresh].slice(0, 6) }); // الصور بس، من غير ما نلمس المخزون
     const extra = files.length - picked.length;
     toast(`✅ اتضافت ${num(fresh.length)} صورة لـ "${p.name}"${extra > 0 ? ` (${num(extra)} مااتضافتش عشان الحد 6 صور)` : ""}`);
     if (lowRes.length) setTimeout(() => toast(lowResWarning(lowRes.length, lowRes[0])), 2600);

@@ -249,6 +249,8 @@ $("#drawerBody").addEventListener("click", async (e) => {
   const o = orders.find((x) => x.id === openId);
   const action = b.dataset.ship;
 
+  // «ابعت لبوسطة» و«رقم التتبع» بيحوّلوا الطلب لـ«تم الشحن»، فبنتأكد من المخزون قبلهم
+  if (action === "bosta" && !confirmStock(o, o.status, "shipped")) return;
   if (action === "bosta") {
     if (!confirm(`هنعمل شحنة عند بوسطة للطلب ${o.id} لـ ${o.customer.name} (${o.address.gov}). متأكد؟`)) return;
     shipSending.add(o.id);
@@ -271,6 +273,7 @@ $("#drawerBody").addEventListener("click", async (e) => {
   if (action === "manual") {
     const trackingNumber = $("#manualTracking").value.trim();
     if (!trackingNumber) return toast("اكتب رقم التتبع الأول");
+    if (!confirmStock(o, o.status, "shipped")) return;
     const carrier = $("#manualCarrier").value;
     try {
       await saveShipment(o, { carrier, trackingNumber, at: new Date().toISOString() }, true);

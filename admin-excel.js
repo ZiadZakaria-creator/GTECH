@@ -16,6 +16,7 @@ const EXCEL_COLUMNS = [
   { key: "price", head: "السعر", alt: ["price"] },
   { key: "old", head: "السعر قبل الخصم", alt: ["old", "old price", "compare price"] },
   { key: "stock", head: "المخزون", alt: ["stock", "الكمية", "qty"] },
+  { key: "stock0", head: "المخزون وقت التصدير", alt: [] }, // للمقارنة بس: لو «المخزون» زيه يبقى ماعدّلتوش، وبنسيب الكمية الحالية
   { key: "tag", head: "الشارة", alt: ["tag", "badge"] },
   { key: "warranty", head: "الضمان", alt: ["warranty", "guarantee"] },
   { key: "active", head: "ظاهر", alt: ["active", "visible", "الحالة"] },
@@ -58,6 +59,7 @@ function productToRow(p) {
     "السعر": p.price,
     "السعر قبل الخصم": p.old || "",
     "المخزون": p.stock,
+    "المخزون وقت التصدير": p.stock,
     "الشارة": p.tag || "",
     "الضمان": p.warranty || "",
     "ظاهر": p.active ? "نعم" : "لا",
@@ -82,6 +84,7 @@ $("#excelExportBtn").addEventListener("click", async () => {
       ["طريقة الاستخدام"],
       ["• عدّل أي خانة في شيت المنتجات، أو ضيف صف جديد لمنتج جديد (سيب خانة الرقم فاضية)."],
       ["• الخانات الفاضية في منتج موجود بتفضل زي ما هي."],
+      ["• لو عايز تغيّر الكمية عدّل «المخزون» بس، وسيب «المخزون وقت التصدير» زي ما هو (بيعرّفنا إنت غيّرت إيه)."],
       ["• القسم: " + Object.values(categories).join("، ")],
       ["• ظاهر: نعم أو لا"],
       ["• الضمان: مثلاً سنة، سنتين، 6 شهور، أو بدون ضمان. لو فاضي: سنة للإكسسوارات وسنتين للباقي"],
@@ -137,7 +140,9 @@ function buildFromRow(row, existing, nextId) {
   }
   if (has("price")) p.price = toNum(row.price);
   if (has("old")) p.old = toNum(row.old) || null;
-  if (has("stock")) p.stock = toNum(row.stock);
+  // الكمية اللي زي وقت التصدير ماتعدلتش: نسيب المخزون الحالي (ممكن طلبات تكون اتأكدت بعد التصدير)
+  const keepStock = !!existing && (!has("stock") || (has("stock0") && toNum(row.stock) === toNum(row.stock0)));
+  if (has("stock") && !keepStock) p.stock = toNum(row.stock);
   if (has("tag")) p.tag = clean(row.tag);
   if (has("warranty")) p.warranty = clean(row.warranty).slice(0, 40);
   if (has("active")) p.active = !/^(لا|no|false|0|مخفي|hidden)$/i.test(clean(row.active));
@@ -151,10 +156,10 @@ function buildFromRow(row, existing, nextId) {
   if (!p.cat && !has("cat")) errors.push("القسم ناقص");
   if (!(Number.isInteger(p.price) && p.price > 0 && p.price <= MAX_PRICE)) errors.push("السعر لازم يكون رقم صحيح بين 1 و 100 مليون");
   if (p.old !== null && p.old !== undefined && !(Number.isInteger(p.old) && p.old > p.price && p.old <= MAX_PRICE)) errors.push("السعر قبل الخصم لازم يكون أكبر من السعر وأقل من 100 مليون");
-  if (!(Number.isInteger(p.stock) && p.stock >= 0 && p.stock <= MAX_STOCK)) errors.push("المخزون لازم يكون من صفر لـ مليون");
+  if (!keepStock && !(Number.isInteger(p.stock) && p.stock >= 0 && p.stock <= MAX_STOCK)) errors.push("المخزون لازم يكون من صفر لـ مليون");
   const badImg = (p.images || []).find((s) => !/^(https?:\/\/|images\/|fs:)/.test(s));
   if (badImg) errors.push(`رابط صورة مش صحيح: ${badImg.slice(0, 40)}`);
-  return { product: p, errors };
+  return { product: p, errors, keepStock };
 }
 
 $("#excelFile").addEventListener("change", async (e) => {
@@ -175,7 +180,7 @@ $("#excelFile").addEventListener("change", async (e) => {
     const byId = new Map(adminProducts.map((p) => [p.id, p]));
     const byName = new Map(adminProducts.map((p) => [p.name.trim(), p]));
     let nextId = Math.max(0, ...adminProducts.map((p) => p.id), ...DEFAULT_PRODUCTS.map((p) => p.id)) + 1;
-    const result = { created: [], updated: [], unchanged: 0, errors: [] };
+    const result = { created: [], updated: [], unchanged: 0, errors: [], stock: [], keep: new Set() };
     const seen = new Set();
 
     rows.forEach((raw, i) => {
@@ -184,7 +189,7 @@ $("#excelFile").addEventListener("change", async (e) => {
       const line = i + 2; // رقم الصف في Excel (الصف 1 هو العناوين)
       const id = toNum(row.id);
       const existing = id ? byId.get(id) : byName.get(clean(row.name));
-      const { product, errors } = buildFromRow(row, existing, id && !existing ? id : nextId);
+      const { product, errors, keepStock } = buildFromRow(row, existing, id && !existing ? id : nextId);
       if (seen.has(product.id)) errors.push(`الرقم ${product.id} متكرر في الملف`);
       if (errors.length) return result.errors.push({ line, name: clean(row.name) || "—", errors });
       seen.add(product.id);
@@ -193,6 +198,8 @@ $("#excelFile").addEventListener("change", async (e) => {
         result.created.push(product);
       } else if (JSON.stringify(normalizeProduct(product)) !== JSON.stringify(normalizeProduct(existing))) {
         result.updated.push(product);
+        if (keepStock) result.keep.add(product.id);
+        else if (product.stock !== existing.stock) result.stock.push({ name: product.name, from: existing.stock, to: product.stock });
       } else {
         result.unchanged++;
       }
@@ -219,6 +226,8 @@ function showExcelSummary(r, fileName) {
     </div>
     ${r.created.length ? `<h4>➕ منتجات جديدة</h4><ul class="excel-list">${list(r.created)}</ul>` : ""}
     ${r.updated.length ? `<h4>✏️ هيتحدّث</h4><ul class="excel-list">${list(r.updated)}</ul>` : ""}
+    ${r.stock.length ? `<h4>📦 المخزون هيتغير في ${num(r.stock.length)} منتج</h4><ul class="excel-list">${r.stock.slice(0, 8).map((s) =>
+      `<li>${escapeHtml(s.name)} <small>· ${num(s.from)} ← ${num(s.to)}</small></li>`).join("")}${r.stock.length > 8 ? `<li class="muted">و ${num(r.stock.length - 8)} كمان...</li>` : ""}</ul>` : ""}
     ${r.errors.length ? `<h4>⚠️ صفوف مش هتتحفظ</h4><ul class="excel-list excel-list--err">${r.errors.slice(0, 10).map((e) =>
       `<li><b>صف ${num(e.line)}</b> (${escapeHtml(e.name)}): ${e.errors.map(escapeHtml).join("، ")}</li>`).join("")}</ul>` : ""}`;
   const count = r.created.length + r.updated.length;
@@ -241,7 +250,10 @@ $("#excelApply").addEventListener("click", async () => {
   btn.disabled = true;
   btn.textContent = "جاري الحفظ…";
   const now = new Date().toISOString();
-  const list = [...pendingImport.created, ...pendingImport.updated].map((p) => ({ ...normalizeProduct(p), updatedAt: now }));
+  const list = [...pendingImport.created, ...pendingImport.updated].map((p) => {
+    const live = pendingImport.keep.has(p.id) && adminProducts.find((x) => x.id === p.id);
+    return { ...normalizeProduct(live ? { ...p, stock: live.stock } : p), updatedAt: now };
+  });
   try {
     await productsStore.importAll(list);
     toast(`✅ اتحفظ ${num(list.length)} منتج (${num(pendingImport.created.length)} جديد، ${num(pendingImport.updated.length)} متحدّث)`);

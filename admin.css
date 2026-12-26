@@ -89,6 +89,7 @@
 .od-item__link b { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
 .od-item__link:hover b, .od-item__link:focus-visible b { color: var(--accent, #00d4ff); text-decoration-style: solid; }
 .od-item small { display: block; color: var(--muted); font-size: .8rem; }
+.od-item .od-stock.is-short { color: #f7c46c; font-weight: 700; }
 .od-item span { color: var(--muted); font-size: .85rem; }
 .od-item strong { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 .od-sec .totals { border-top: 0; padding-top: 0; }
@@ -930,6 +931,8 @@ body.admin .btn:focus-visible, body.admin .icon-btn:focus-visible, body.admin .o
 .mo-box .fields { grid-template-columns: 1fr 1fr; gap: 12px; }
 .mo-items { display: grid; gap: 8px; }
 .mo-item { display: grid; grid-template-columns: 1fr 76px 36px; gap: 8px; align-items: center; }
+.mo-note { grid-column: 1 / -1; color: #f7c46c; font-size: .8rem; }
+:root[data-theme="light"] .mo-note, :root[data-theme="light"] .od-item .od-stock.is-short { color: #a3480a; }
 .mo-item select, .mo-item input { width: 100%; font: inherit; padding: 10px; border-radius: 12px; background: var(--bg-2); color: inherit; border: 1px solid var(--border); }
 .mo-sum { display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--border); font-size: .92rem; }
 .mo-sum div { display: flex; justify-content: space-between; gap: 10px; }

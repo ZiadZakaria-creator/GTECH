@@ -333,6 +333,19 @@ async function markConfirmSent(o) {
   if (openId === o.id) openOrder(o.id, false);
 }
 
+// طلب متسجّل من اللوحة مربوط بحساب الأدمن، فالعميل مش هيلاقيه في «طلباتي» ولا يقدر يقيّم من هناك ← مانبعتلوش اللينك
+const canTrack = (o) => o.enteredBy !== "admin" && !(USE_FIREBASE && o.customer.uid && o.customer.uid === firebase.auth().currentUser?.uid);
+
+// المتاح من منتج في طلب لسه ماحجزش من المخزون، وكام طلب جديد تاني عايزه
+function itemStock(o, i) {
+  if (o.preorder || o.status !== "new" || typeof productsLoaded === "undefined" || !productsLoaded) return "";
+  const p = adminProducts.find((x) => x.id === +i.id);
+  if (!p) return "";
+  const have = Math.max(0, p.stock ?? 0), others = orders.filter((x) => x.id !== o.id && x.status === "new" && !x.preorder && x.items.some((k) => +k.id === p.id)).length;
+  const need = o.items.reduce((s, k) => s + (+k.id === p.id ? k.qty : 0), 0);
+  return `<small class="od-stock ${need > have ? "is-short" : ""}">${need > have ? "⚠️ " : ""}المتاح ${num(have)}${others ? ` · ${others === 1 ? "طلب جديد تاني عايزه" : `${num(others)} طلبات جديدة تانية عايزاه`}` : ""}</small>`;
+}
+
 function openOrder(id, show = true) {
   const o = orders.find((x) => x.id === id);
   if (!o) return closeOrder();
@@ -360,7 +373,7 @@ function openOrder(id, show = true) {
         : `💳 العربون: ${egpTxt(transferAmount(o))}${o.payment?.to ? ` على ${o.payment.label}: ${o.payment.to}` : ""}، وابعتلنا صورة التحويل هنا. والباقي ${egpTxt(t.total - transferAmount(o))} عند الاستلام.`,
       `↩️ لو اتأخرنا عن الميعاد أو ماقدرناش نجيبه، العربون بيرجعلك كامل.`,
     ] : [`📦 طلبك هيتم إرساله خلال 4 أيام عمل.`]),
-    `🔎 تابع حالة طلبك من هنا: ${siteUrl("myorders.html")}`,
+    canTrack(o) ? `🔎 تابع حالة طلبك من هنا: ${siteUrl("myorders.html")}` : `🔎 لو حبيت تعرف طلبك وصل لفين، ابعتلنا هنا في أي وقت.`,
     o.status === "new"
       ? `📲 ردّ علينا بكلمة «تمام» عشان نأكد الطلب ونجهّزه، ولو في أي تعديل في الطلب أو العنوان قولنا 🙏`
       : `لو في أي تعديل في الطلب أو العنوان رد علينا هنا 🙏`,
@@ -523,7 +536,7 @@ function openOrder(id, show = true) {
         <a class="btn ${waiting ? "btn--ghost" : "btn--primary"} btn--sm" href="${waLink(greet, intlPhone)}" target="_blank" rel="noopener" ${o.status === "new" ? "data-confirm-send" : ""} title="رسالة جاهزة فيها المنتجات والإجمالي والعنوان ولينك التتبع">✅ ${waiting ? "تأكيد الطلب (الرسالة الأولى)" : "ابعت تأكيد الطلب"}</a>
         ${["new", "confirmed", "shipped"].includes(o.status) ? `<a class="btn btn--ghost btn--sm" href="${waLink(addrMsg, intlPhone)}" target="_blank" rel="noopener" title="رسالة للعميل يأكد فيها العنوان أو يصححه ويبعت اللوكيشن بتاعه">📍 تأكيد العنوان واللوكيشن</a>` : ""}
         ${shipMsg ? `<a class="btn btn--ghost btn--sm" href="${waLink(shipMsg, intlPhone)}" target="_blank" rel="noopener">🚚 ابعت إنه اتشحن</a>` : ""}
-        ${rateMsg ? `<a class="btn btn--ghost btn--sm" href="${waLink(rateMsg, intlPhone)}" target="_blank" rel="noopener" title="رسالة للعميل فيها لينك يقيّم المنتج بالنجوم">⭐ اطلب رأيه</a>` : ""}
+        ${rateMsg ? `<a class="btn btn--ghost btn--sm" href="${waLink(rateMsg, intlPhone)}" target="_blank" rel="noopener" title="رسالة للعميل يقول رأيه في المنتج">⭐ اطلب رأيه</a>` : ""}
         <a class="btn btn--sm btn--warn" href="${waLink(zoneMsg, intlPhone)}" target="_blank" rel="noopener" title="ابعت للعميل إن منطقته خارج نطاق التوصيل">⚠️ مشكلة توصيل</a>
         ${isExpress && ["new", "confirmed"].includes(o.status) ? `<a class="btn btn--sm btn--warn" href="${waLink(expressMsg, intlPhone)}" target="_blank" rel="noopener" title="ابعت للعميل إن الشحن السريع مش متاح والمتاح العادي بسعره والإجمالي الجديد. لو وافق، دوس «✏️ تعديل» جنب الشحن تحت">⏱️ السريع مش متاح</a>` : ""}
         ${["new", "confirmed"].includes(o.status) && !o.preorder ? `<a class="btn btn--sm btn--warn" href="${waLink(outMsg, intlPhone)}" target="_blank" rel="noopener" title="ابعت للعميل إن المنتج نفد، ويختار: بديل، يستنى، أو إلغاء${multi ? " — امسح من الرسالة المنتجات المتوفرة" : ""}">🚫 الكمية نفدت</a>` : ""}
@@ -553,7 +566,7 @@ function openOrder(id, show = true) {
         <div class="od-item">
           <div>${Number.isInteger(+i.id) && +i.id > 0
             ? `<a class="od-item__link" href="product.html?id=${+i.id}" target="_blank" rel="noopener" title="افتح صفحة المنتج في المتجر"><b>${escapeHtml(i.name)}</b> ↗</a>`
-            : `<b>${escapeHtml(i.name)}</b>`}${i.options ? `<small>${escapeHtml(i.options)}</small>` : ""}</div>
+            : `<b>${escapeHtml(i.name)}</b>`}${i.options ? `<small>${escapeHtml(i.options)}</small>` : ""}${itemStock(o, i)}</div>
           <span>${num(i.qty)} × ${fmt(i.price)}</span>
           <strong>${fmt(i.qty * i.price)}</strong>
         </div>`).join("")}
@@ -586,6 +599,14 @@ function openOrder(id, show = true) {
 // بعد التسليم: نطلب رأي العميل الحقيقي (اللينك بيفتح نافذة "شاركنا رأيك" في طلباتي على الطلب ده)
 // (بتتبعت من تفاصيل الطلب، أو من قسم "متابعات" بعد التسليم بكام يوم)
 function rateMessage(o) {
+  if (!canTrack(o)) return [
+    `أهلاً ${o.customer.name} 👋`,
+    `معاك GTECH MASR، طلبك رقم ${o.id} وصلك؟ نتمنى يكون عجبك 💙`,
+    ``,
+    `لو عندك دقيقة، رد علينا هنا برأيك في المنتج وتقييمك من 5 نجوم ⭐`,
+    ``,
+    `ولو في أي مشكلة في الطلب قولنا وهنحلها 🙏`,
+  ].join("\n");
   return [
     `أهلاً ${o.customer.name} 👋`,
     `معاك GTECH MASR، طلبك رقم ${o.id} وصلك؟ نتمنى يكون عجبك 💙`,
@@ -724,6 +745,7 @@ async function editShipping(o) {
 
 // تغيير حالة الطلب: المخزون، ومكافآت "صاحبك عليا"، وإيميل العميل
 async function setOrderStatus(o, status) {
+  if (!confirmStock(o, o.status, status)) return false;
   try {
     const from = o.status;
     await updateOrder(o.id, { status });

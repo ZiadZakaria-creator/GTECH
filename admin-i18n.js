@@ -334,5 +334,11 @@
     ["^صباح الخير(?: يا .+?)?، ده ملخص متجرك وأهم الحاجات اللي محتاجة منك\\.$", "Good morning. Here is your store summary and what needs you."],
     ["^مساء الخير(?: يا .+?)?، ده ملخص متجرك وأهم الحاجات اللي محتاجة منك\\.$", "Good evening. Here is your store summary and what needs you."],
     ["^عميل جديد (.+)$", "New customer {1}"],
+    ["^المتاح (\\d+)$", "{1} available"],
+    ["^المتاح (\\d+) · طلب جديد تاني عايزه$", "{1} available · another new order wants it"],
+    ["^المتاح (\\d+) · (\\d+) طلبات جديدة تانية عايزاه$", "{1} available · {2} other new orders want it"],
+    ["^⚠️ المتاح (\\d+)$", "⚠️ Only {1} available"],
+    ["^⚠️ المتاح (\\d+) · طلب جديد تاني عايزه$", "⚠️ Only {1} available · another new order wants it"],
+    ["^المتاح (\\d+) بس، والمطلوب (\\d+)$", "Only {1} available, {2} requested"],
   ].map(([rx, en]) => [new RegExp(rx), en]));
 })();

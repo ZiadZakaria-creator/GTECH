@@ -174,7 +174,7 @@ $("#bulkApply").addEventListener("click", async () => {
       const current = adminProducts.find((x) => x.id === g.p.id) || g.p;
       const oldImages = current.images || [];
       const images = [...(replace ? [] : oldImages), ...fresh].slice(0, MAX_PRODUCT_IMAGES);
-      await productsStore.save({ ...current, images, updatedAt: new Date().toISOString() });
+      await productsStore.update(current.id, { images }); // الصور بس، من غير ما نلمس المخزون
       if (replace) {
         await Promise.all(oldImages.filter((k) => String(k).startsWith("fs:"))
           .map((k) => productsStore.removeImage(k.slice(3)).catch(() => {})));
