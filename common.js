@@ -1114,7 +1114,7 @@ function openLeadPopup() {
   });
 }
 (() => {
-  if (store.get(LEAD_KEY, null) || user || activeRef() || isStandalone() || $("#checkoutForm") || /myorders|typing/.test(location.pathname)) return;
+  if (store.get(LEAD_KEY, null) || user || activeRef() || isStandalone() || $("#checkoutForm") || /myorders|typing|business/.test(location.pathname)) return;
   let done = false;
   const show = () => {
     if (done) return;

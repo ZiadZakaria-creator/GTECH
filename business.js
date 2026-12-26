@@ -28,7 +28,7 @@
   function room() {
     const on = PARTS.map(([k]) => state.on[k]), w = innerWidth <= 980 ? 2.6 : 1.9;
     $("#bzRoom").style.setProperty("--cols", Math.max(3, Math.ceil(Math.sqrt(state.n * w))));
-    $("#bzRoom").innerHTML = Array.from({ length: state.n }, (_, i) => `<svg viewBox="0 0 60 52" style="--i:${i}"><rect class="d" x="2" y="6" width="56" height="34" rx="5"/><rect class="s" x="13" y="9" width="34" height="13" rx="2.5"/>${on[3] ? '<rect class="p" x="10" y="25" width="42" height="13" rx="2.5"/>' : ""}${on[0] ? '<rect class="k" x="13" y="28" width="24" height="7" rx="2"/>' : ""}${on[1] ? '<rect class="m" x="42" y="27.5" width="6" height="8" rx="3"/>' : ""}${on[2] ? '<path class="h" d="M50 20v-3a4 4 0 0 1 0-8" /><circle class="hc" cx="51" cy="14" r="3.4"/>' : ""}<circle class="c" cx="30" cy="46" r="5"/></svg>`).join("");
+    $("#bzRoom").innerHTML = Array.from({ length: state.n }, (_, i) => `<svg viewBox="0 0 60 52"><rect class="s" x="8" y="2" width="44" height="27" rx="3.5"/><path class="st" d="M30 29v5M21 35h18"/>${on[2] ? '<path class="h" d="M22 19v-3a8 8 0 0 1 16 0v3"/><rect class="hc" x="19" y="16" width="5" height="8" rx="2.5"/><rect class="hc" x="36" y="16" width="5" height="8" rx="2.5"/>' : ""}${on[3] ? '<rect class="p" x="4" y="38" width="52" height="12" rx="2.5"/>' : ""}${on[0] ? '<rect class="k" x="8" y="40.5" width="31" height="7" rx="2"/>' : ""}${on[1] ? '<rect class="m" x="44.5" y="40" width="6" height="8" rx="3"/>' : ""}</svg>`).join("");
   }
   function rows() {
     $("#bzRows").innerHTML = PARTS.map(([k, label, test]) => {
