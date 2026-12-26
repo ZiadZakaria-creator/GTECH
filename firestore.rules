@@ -23,6 +23,16 @@ service cloud.firestore {
         && n.total == n.subtotal - n.get("discount", 0) + n.shipping;
     }
 
+    // طلب جاي من الموقع: مايوصلش مكتوب عليه «مدفوع» ولا فيه خانات بتتكتب من اللوحة بس
+    // (الدفع، والسعر المتفق عليه، والشحنة). اللوحة هي اللي بتعلّم إن الفلوس وصلت بعد ما صاحب المتجر يتأكد
+    function customerOrderClean() {
+      let d = request.resource.data;
+      return !d.keys().hasAny(["enteredBy", "agreedPrice", "shipment", "stockReleased", "confirmSent", "cancelledBy", "cancelledFrom"])
+        && d.payment is map
+        && d.payment.get("status", "pending") == "pending"
+        && !d.payment.keys().hasAny(["paidAt", "deposit"]);
+    }
+
     match /orders/{orderId} {
       // العميل لازم يكون له حساب Firebase (Google أو مجهول) والطلب مربوط بيه
       allow create: if request.auth != null
@@ -33,7 +43,8 @@ service cloud.firestore {
         && request.resource.data.customer.phone.matches("^01[0125][0-9]{8}$")
         && request.resource.data.items is list
         && request.resource.data.items.size() > 0
-        && request.resource.data.totals.total is number;
+        && request.resource.data.totals.total is number
+        && (customerOrderClean() || isAdmin()); // طلب واتساب بيتسجّل من اللوحة بعربون أو سعر متفق عليه
 
       // الأدمن يشوف كل الطلبات، والعميل يشوف طلباته هو بس
       allow read: if isAdmin()
