@@ -247,6 +247,8 @@ function renderCart() {
       }).join("") + setupRecsHtml([...new Set(cart.map((i) => i.id))].map(findProduct))
     : `<div class="cart__empty"><span>🛒</span>سلتك فاضية.. يلا نملاها!</div>`;
 
+  if (cart.some((i) => i.qty >= 5)) $("#cartItems").insertAdjacentHTML("beforeend", '<p class="cart-bulk">بتطلب كمية؟ <a href="business.html">ابعتلنا القايمة ونرد عليك بسعر الكمية</a></p>');
+
   store.set("gtech-cart", cart);
   document.dispatchEvent(new Event("cartchange"));
 }

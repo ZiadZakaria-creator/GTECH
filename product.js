@@ -108,6 +108,78 @@ function compareBoxHtml(p) {
     </div>`;
 }
 
+// ============ المنتج خلص؟ أقرب حاجة ليه ومتوفرة ============
+// بنقارن من الاسم والمواصفات المكتوبة بس، وبنقول للعميل إيه الزيّ وإيه المختلف بصراحة.
+const ALT_TB = (n) => { const m = n.match(/([\d.]+)\s*(تيرا|جيجا)/); return m ? +m[1] * (m[2] === "تيرا" ? 1000 : 1) : 0; };
+function altTraits(p) {
+  const n = p.name, all = `${n} ${Object.values(p.specs || {}).join(" ")}`;
+  const kind = p.cat === "storage" ? (/خارجي/.test(n) ? "هارد خارجي" : /NVMe/i.test(n) ? "NVMe" : "SATA")
+    : p.cat === "accessories" ? (/ماوس باد/.test(n) ? "pad" : /مايك/.test(n) ? "mic" : "bundle")
+    : p.cat === "controllers" ? (/DualSense/.test(n) ? "ps5" : "pad")
+    : p.cat === "earphones" ? (/إيربودز/.test(n) ? "tws" : "wire") : "";
+  const size = `${n} ${p.specs?.["المقاس"] || ""} ${p.specs?.["الحجم"] || ""}`.match(/\b(60|65|75|98)%/)?.[0] || (/TKL/.test(all) ? "TKL" : /فول سايز|مقاس كامل|كامل بالأرقام/.test(all) ? "مقاس كامل" : "");
+  return { kind, wireless: /لاسلكي|إيربودز|بلوتوث/.test(n), size: p.cat === "keyboards" ? size : "",
+    key: p.cat !== "keyboards" ? "" : /مغناطيسي/.test(n) ? "مغناطيسي" : /ميكانيكال/.test(n) ? "ميكانيكال" : "عادي",
+    sw: (n.match(/(Red|Blue|Brown) Switch/) || [])[1] || "", cap: p.cat === "storage" || p.cat === "consoles" ? ALT_TB(n) : 0,
+    plug: p.cat === "audio" && !/لاسلكي/.test(n) ? (/3\.5/.test(p.specs?.["التوصيل"] || "") ? "3.5 مم" : "USB") : "",
+    hall: /Hall Effect/i.test(n), anc: /عزل ضوضاء/.test(n), modes: /3 أوضاع/.test(all) || /Bluetooth.*سلك|بلوتوث.*سلك/.test(p.specs?.["التوصيل"] || "") };
+}
+const capTxt = (c) => (c >= 1000 ? `${num(c / 1000)} تيرا` : `${num(c)} جيجا`);
+function altProducts(p) {
+  if (!p.price) return [];
+  const a = altTraits(p);
+  return shopProducts().filter((q) => q.id !== p.id && q.cat === p.cat && inStock(q) && q.price).map((q) => {
+    const b = altTraits(q), r = q.price / p.price, twin = baseName(q.name) === baseName(p.name);
+    if (a.kind !== b.kind || r < .4 || r > 2.2) return null;
+    let score = -3 * Math.abs(Math.log(r)) + (twin ? 9 : 0);
+    const same = [], diff = [];
+    if (twin) same.push("نفس الموديل بلون تاني");
+    if (a.kind !== "" && p.cat === "storage") same.push(a.kind === "هارد خارجي" ? "هارد خارجي زيه" : `${a.kind} زيه`);
+    if (!["storage", "speakers", "consoles", "accessories"].includes(p.cat) && a.kind !== "tws") {
+      if (a.wireless === b.wireless) same.push(a.wireless ? "لاسلكي زيه" : "سلكي زيه"); else { score -= 3; diff.push(b.wireless ? "لاسلكي" : "سلكي مش لاسلكي"); }
+    }
+    if (a.key) { if (a.key === b.key) { if (a.key !== "عادي") same.push(`${a.key} زيه`); } else { score -= a.key === "مغناطيسي" && b.key === "ميكانيكال" ? 1.2 : 3; diff.push(b.key === "عادي" ? "مش ميكانيكال" : `${b.key} مش ${a.key}`); } }
+    if (a.sw && b.sw) { if (a.sw === b.sw) { score += .8; same.push(`نفس السويتش ${a.sw}`); } else { score -= .5; diff.push(`سويتش ${b.sw} بدل ${a.sw}`); } }
+    if (a.size && b.size) { if (a.size === b.size) { score += .8; same.push(a.size === "مقاس كامل" ? "مقاس كامل زيه" : `نفس الحجم ${a.size}`); } else { score -= .5; diff.push(b.size === "مقاس كامل" ? "حجمه أكبر" : `حجم ${b.size}`); } }
+    if (a.cap && b.cap) { if (a.cap === b.cap) { score += 2; same.push(`نفس السعة ${capTxt(a.cap)}`); } else { score -= b.cap < a.cap ? 2 : .6; diff.push(`${capTxt(b.cap)} بدل ${capTxt(a.cap)}`); } }
+    if (a.plug && b.plug) { if (a.plug === b.plug) { score += .4; same.push(a.plug === "USB" ? "فيشة USB زيه" : "فيشة 3.5 مم زيه"); } else { score -= .6; diff.push(`فيشة ${b.plug} بدل ${a.plug}`); } }
+    if (/كيبورد وماوس/.test(q.name) && !/كيبورد وماوس/.test(p.name)) diff.push("ومعاه ماوس");
+    if (p.cat === "consoles") { if (/ديجيتال/.test(p.name) && /ديجيتال/.test(q.name)) same.push("ديجيتال زيه"); if (/ Pro /.test(p.name) && / Slim /.test(q.name)) diff.unshift("Slim مش Pro"); }
+    if (a.hall && b.hall) { score += .8; same.push("Hall Effect زيه"); } else if (a.hall) { score -= 1; diff.push("من غير Hall Effect"); }
+    if (a.anc && b.anc) { score += .8; same.push("عزل ضوضاء زيه"); } else if (a.anc) { score -= 1; diff.push("من غير عزل ضوضاء"); }
+    if (a.modes && b.modes && p.cat !== "earphones") { score += .6; same.push("لاسلكي وبلوتوث وسلك"); }
+    if (p.brand && q.brand === p.brand) { score += .7; if (!twin) same.push("نفس الماركة"); }
+    return score < -5.6 ? null : { q, score, same, diff, gap: q.price - p.price };
+  }).filter(Boolean).sort((x, y) => y.score - x.score)
+    .filter((x, i, l) => x.score > l[0].score - 3.6 && l.findIndex((z) => baseName(z.q.name) === baseName(x.q.name)) === i).slice(0, 3);
+}
+const gapTxt = (g) => (g ? `${g > 0 ? "أغلى" : "أوفر"} بـ ${fmt(Math.abs(g))}` : "بنفس السعر");
+function altHtml(p, reserve) {
+  const list = altProducts(p);
+  if (!list.length) return "";
+  const [m, ...rest] = list, esc = escapeHtml, cut = cutout(m.q);
+  return `
+    <div class="container">
+      <section class="pd-alt" aria-labelledby="pdAltT" style="${posterColors(m.q)}">
+        <div class="pd-alt__head"><h2 id="pdAltT">${reserve ? "مش عايز تستنى الحجز؟" : "خلص، وده أقرب بديل متوفر"}</h2><p>بدل ${esc(baseName(p.name))}</p></div>
+        <div class="pd-alt__main">
+          <a class="pd-alt__img" href="${productUrl(m.q.id)}" tabindex="-1" aria-hidden="true">${cut ? `<img src="${cut}" alt="">` : productVisual(m.q)}</a>
+          <div class="pd-alt__txt">
+            <h3><a href="${productUrl(m.q.id)}">${esc(m.q.name)}</a></h3>
+            <ul class="pd-alt__why">${m.same.slice(0, 4).map((x) => `<li>${esc(x)}</li>`).join("")}${m.diff.slice(0, 2).map((x) => `<li class="is-diff">${esc(x)}</li>`).join("")}</ul>
+            <p class="pd-alt__price"><b>${fmt(m.q.price)}</b> <span>${gapTxt(m.gap)}</span></p>
+          </div>
+          <div class="pd-alt__act">
+            <button class="btn btn--primary" data-add="${m.q.id}">${cartPlusIcon} أضف للسلة</button>
+            <a class="btn btn--ghost" href="${productUrl(m.q.id)}">شوف تفاصيله</a>
+            <a class="link-btn" href="compare.html?ids=${p.id},${m.q.id}">قارنهم ببعض</a>
+          </div>
+        </div>
+        ${rest.length ? `<div class="pd-alt__more">${rest.map((x) => `<a href="${productUrl(x.q.id)}"><span>${productVisual(x.q)}</span><b>${esc(x.q.name)}</b><small>${fmt(x.q.price)} · ${esc(x.diff[0] || gapTxt(x.gap))}</small></a>`).join("")}</div>` : ""}
+      </section>
+    </div>`;
+}
+
 // «رأيي بصراحة»: فيديو تجربة حقيقية (REVIEW_VIDEOS في data.js) فوق الوصف والمواصفات
 function reviewVideoHtml(p) {
   const v = typeof REVIEW_VIDEOS !== "undefined" && REVIEW_VIDEOS[p.id];
@@ -170,7 +242,9 @@ function renderDetail(p) {
       </div>
     </div>`).join("");
 
+  const alt = soldOut ? altHtml(p, reserve) : "";
   $("#productDetail").innerHTML = `
+    ${alt}
     <div class="container pd__grid">
       <div class="gallery">
         <div class="gallery__stage" id="stage" style="--tint:${p.tint}">
@@ -237,6 +311,8 @@ function renderDetail(p) {
           </button>
         </div>
 
+        <p class="pd__bulk" id="pdBulk" hidden>محتاج 5 أو أكتر؟ <a href="business.html">اطلب سعر الكمية</a></p>
+
         ${soldOut ? "" : `<ul class="pd__assure">
           <li>💵 الدفع عند الاستلام</li>
           <li>🔄 مش عاجبك؟ رجّعه خلال 14 يوم</li>
@@ -273,7 +349,8 @@ function renderDetail(p) {
     <div class="buybar" id="buybar">
       <div class="buybar__info">${productVisual(p)}<div><small>${esc(p.name)}</small><b>${fmt(p.price)}</b></div></div>
       ${soldOut ? "" : `<a class="buybar__wa" id="waBar" href="#" target="_blank" rel="noopener" aria-label="اطلب على واتساب">${WA_ICON}</a>`}
-      <button class="btn btn--primary" id="addBar" ${soldOut && !reserve ? "disabled" : ""}>${reserve ? "احجزه" : soldOut ? "خلص 😕" : "اطلبه"}</button>
+      ${alt && !reserve ? '<a class="btn btn--primary" href="#pdAltT" data-goalt>شوف البديل</a>' : ""}
+      <button class="btn btn--primary" id="addBar" ${alt && !reserve ? "hidden" : ""} ${soldOut && !reserve ? "disabled" : ""}>${reserve ? "احجزه" : soldOut ? "خلص 😕" : "اطلبه"}</button>
     </div>`;
 
   $("#panel-desc").innerHTML = `
@@ -451,7 +528,7 @@ function bindDetail(p) {
 
   // الكمية
   const maxQty = canReserve(p) ? RESERVE_MAX : p.stock;
-  const setQty = (n) => { qty = Math.max(1, Math.min(Math.max(maxQty, 1), n)); $("#qtyVal").textContent = num(qty); };
+  const setQty = (n) => { qty = Math.max(1, Math.min(Math.max(maxQty, 1), n)); $("#qtyVal").textContent = num(qty); $("#pdBulk").hidden = qty < 5; };
   $("#qtyPlus").addEventListener("click", () => {
     if (qty >= maxQty) toast(`أقصى كمية متاحة ${num(maxQty)}`);
     setQty(qty + 1);
@@ -512,6 +589,11 @@ function showPanel(name) {
   $$(".pd-tab").forEach((t) => t.classList.toggle("active", t.dataset.panel === name));
   $$(".pd-panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
 }
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-goalt]")) return;
+  e.preventDefault(); // <base> في صفحات p/
+  $(".pd-alt").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 // "قيّم المنتج" / "(٣ تقييم)" تحت اسم المنتج ← تاب التقييمات في نفس الصفحة
 document.addEventListener("click", (e) => {
   const go = e.target.closest("[data-goto]");
