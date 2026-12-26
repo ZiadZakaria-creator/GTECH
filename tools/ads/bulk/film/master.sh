@@ -1,0 +1,3 @@
+J=$(ffmpeg -hide_banner -i mix.wav -af loudnorm=I=-14:TP=-2:LRA=11:print_format=json -f null - 2>&1 | sed -n '/{/,/}/p'); eval $(echo "$J" | python3 -c "
+import json,sys;j=json.load(sys.stdin);print(f\"A={j['input_i']} B={j['input_tp']} C={j['input_lra']} D={j['input_thresh']} O={j['target_offset']}\")")
+ffmpeg -v error -y -i mix.wav -af "loudnorm=I=-14:TP=-2:LRA=11:measured_I=$A:measured_TP=$B:measured_LRA=$C:measured_thresh=$D:offset=$O:linear=true,aresample=48000" -c:a pcm_s24le master.wav; ffmpeg -v error -y -i master.wav -c:a aac -b:a 320k master.m4a
