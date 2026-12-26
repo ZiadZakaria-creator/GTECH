@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:A;font-weight:900;src:url(pk_fontsource-alexandria/files/alexandria-arabic-900-normal.woff2);unicode-range:U+0600-06FF}@font-face{font-family:A;font-weight:900;src:url(pk_fontsource-alexandria/files/alexandria-latin-900-normal.woff2);unicode-range:U+0-24F}
+@font-face{font-family:A;font-weight:600;src:url(pk_fontsource-alexandria/files/alexandria-arabic-600-normal.woff2);unicode-range:U+0600-06FF}@font-face{font-family:A;font-weight:600;src:url(pk_fontsource-alexandria/files/alexandria-latin-600-normal.woff2);unicode-range:U+0-24F}
+@font-face{font-family:O;font-weight:900;src:url(pk_fontsource-outfit/files/outfit-latin-900-normal.woff2)}</style><canvas id=c></canvas><script>
+const c=document.getElementById('c');let g;const IM={};const isAr=s=>/[\u0600-\u06FF]/.test(s);
+const img=n=>new Promise((r,j)=>{const m=new Image();m.onload=r;m.onerror=j;m.src=n+'.png';IM[n]=m});
+const ready=Promise.all(['kb','hs','ms','pad'].map(img).concat(['900 40px A','600 40px A','900 40px O'].map(f=>document.fonts.load(f,'سعر G5'))));
+let BOX=[];
+function text(s,x,top,size,col,o={}){const F=z=>{g.font=`${o.w||900} ${z}px ${isAr(s)||o.a?'A':'O'}`;g.direction=isAr(s)?'rtl':'ltr';g.textAlign=o.al||'center';g.textBaseline='alphabetic';return g.measureText(s)};let m=F(size);if(m.width>(o.mw||920)){size*=(o.mw||920)/m.width;m=F(size)}const b=top+m.actualBoundingBoxAscent;g.fillStyle=col;g.fillText(s,x,b);const end=b+m.actualBoundingBoxDescent;BOX.push([s,Math.round(top),Math.round(end),Math.round(x-m.actualBoundingBoxLeft),Math.round(x+m.actualBoundingBoxRight)]);return end}
+function pic(n,x,y,h,rot=0){const m=IM[n],w=h*m.width/m.height;g.save();g.translate(x,y);g.rotate(rot);g.shadowColor='rgba(8,12,40,.42)';g.shadowBlur=h*.09;g.shadowOffsetY=h*.05;g.drawImage(m,-w/2,-h/2,w,h);g.restore()}
+const VI='#6D3FE8',BL='#1F5BE0',GR='#0F9A63',NV='#0C1430',LT='#EEF1F8',INK='#0C1430',YE='#FFC62E';
+function draw(W,H,L){c.width=W;c.height=H;g=c.getContext('2d');g.imageSmoothingQuality='high';BOX=[];
+ g.fillStyle=LT;g.fillRect(0,0,W,H);
+ const e2=L.one?text('بتجهّز سايبر أو مكتب؟',540,L.t,L.s1,INK):text('سايبر أو مكتب؟',540,text('بتجهّز',540,L.t,L.s1,INK)+L.g,L.s2,BL);
+ const rows=[[VI,'hs',L.hs],[BL,'kb',L.kb],[GR,'ms',L.ms]];let y=L.y;const F=[];
+ for(const[col,n,q]of rows){g.fillStyle=col;g.fillRect(0,y,W,q.h);F.push([n,q,y+q.h/2]);y+=q.h}
+ g.fillStyle=NV;g.fillRect(0,y,W,H-y);
+ for(const[n,q,cy]of F)for(let i=0;i<q.n;i++)pic(n,q.x+i*q.dx,cy+(q.dy||0),q.p,q.r||0);
+ let b=y+L.b0;b=text('كيبورد + ماوس + سماعة + ماوس باد',540,b,L.s3,'#fff',{w:600})+L.g2;
+ // السعر على سطر واحد: الرقم كبير والكلام جنبه
+ g.font=`900 ${L.s4}px O`;g.direction='ltr';const pw=g.measureText('1,957').width;g.font=`900 ${L.s4*.46}px A`;g.direction='rtl';const tw=g.measureText('ج.م للجهاز الواحد').width,T=pw+tw+24,x0=540+T/2;
+ const pe=text('1,957',x0-pw/2,b,L.s4,YE);g.font=`900 ${L.s4*.46}px A`;g.direction='rtl';g.textAlign='right';g.fillStyle='#fff';const m=g.measureText('ج.م للجهاز الواحد');g.fillText('ج.م للجهاز الواحد',x0-pw-24,pe-L.s4*.19);BOX.push(['unit',Math.round(pe-L.s4*.19-m.actualBoundingBoxAscent),Math.round(pe-L.s4*.19+m.actualBoundingBoxDescent),Math.round(x0-pw-24-m.width),Math.round(x0-pw-24)]);
+ const n1=Math.max(pe,pe-L.s4*.19+m.actualBoundingBoxDescent);const e=text(L.last||'وسعر الكمية بنرد بيه على واتساب',540,n1+L.g2,L.s3,'#C9D3F2',{w:600});
+ const ph=L.ph,py=e+L.g3;g.fillStyle='#fff';g.beginPath();g.roundRect(120,py,840,ph,ph*.34);g.fill();g.font=`900 ${ph*.42}px O`;const pm=g.measureText('gtechmasr.com/business');text('gtechmasr.com/business',540,py+(ph-(pm.actualBoundingBoxAscent+pm.actualBoundingBoxDescent))/2,ph*.42,INK,{mw:760});
+ return{BOX,bandsTop:L.y,bandsEnd:y,headEnd:Math.round(e2),pill:[Math.round(py),Math.round(py+ph)],H}}
+const LS={story:[1080,1920,{t:128,g:38,s1:124,s2:118,y:530,hs:{h:276,p:308,n:5,x:20,dx:262,dy:-14},kb:{h:216,p:228,n:4,x:-30,dx:384},ms:{h:206,p:214,n:7,x:30,dx:172,r:.12},b0:56,s3:50,s4:124,g2:36,g3:46,ph:116}],
+post:[1080,1350,{one:1,t:62,s1:100,y:262,hs:{h:232,p:260,n:6,x:10,dx:212,dy:-10},kb:{h:180,p:192,n:5,x:-20,dx:318},ms:{h:176,p:184,n:8,x:20,dx:150,r:.12},b0:44,s3:43,s4:104,g2:30,g3:38,ph:100}],
+square:[1080,1080,{one:1,t:48,s1:90,y:224,hs:{h:182,p:208,n:7,x:10,dx:178,dy:-9},kb:{h:142,p:152,n:5,x:20,dx:262},ms:{h:136,p:144,n:9,x:20,dx:131,r:.12},b0:32,s3:36,s4:82,g2:22,g3:28,ph:80}]};
+window.og=async()=>{await ready;c.width=1200;c.height=630;g=c.getContext('2d');g.imageSmoothingQuality='high';BOX=[];g.fillStyle=LT;g.fillRect(0,0,1200,630);const e=text('بتجهّز سايبر أو مكتب؟',600,40,88,INK);let y=196;for(const[col,h]of[[VI,170],[BL,134]]){g.fillStyle=col;g.fillRect(0,y,1200,h);y+=h}g.fillStyle=NV;g.fillRect(0,y,1200,630-y);for(let i=0;i<8;i++)pic('hs',i*176,196+78,194);for(let i=0;i<6;i++)pic('kb',10+i*256,196+170+67,144);text('اختار القايمة وابعتها واتساب',600,528,44,'#fff',{w:600});return[c.toDataURL('image/jpeg',.88).slice(23),Math.round(e),BOX]};
+window.go=async n=>{await ready;const[W,H,L]=LS[n];const r=draw(W,H,L);return[c.toDataURL('image/png').slice(22),r]};
+</script>
