@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-27",
  "note": "سيجما و2B (عن طريق Qarenly) بيتحدّثوا أوتوماتيك مع كل نشر. الباقي من نتايج البحث. افتح اللينك واتأكد قبل ما تطبّق.",
  "trusted": [
   "Games2Egypt",
@@ -82,6 +82,18 @@
     "price": 3959,
     "url": "https://2b.com.eg/en/logitech-lightspeed-g309-wireless-mouse-black.html",
     "checked": "2026-12-09"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 2699,
+    "note": "من نتايج البحث، وفيه ليستة تانية بـ 3,959",
+    "checked": "2026-12-27"
+   },
+   {
+    "store": "Games World",
+    "price": 4199,
+    "url": "https://www.gamesworldegypt.com/logitech-g309-lightspeed-wireless-gaming-mouse-black",
+    "checked": "2026-12-27"
    }
   ],
   "19": [
@@ -126,6 +138,12 @@
     "price": 299,
     "url": "https://www.games2egypt.com/Product/45574/aula-s50-led-backlight-wired-gaming-mouse",
     "checked": "2026-12-13"
+   },
+   {
+    "store": "Noon",
+    "price": 266,
+    "url": "https://www.noon.com/egypt-en/s50-gaming-mouse-2-400-dpi-7-programmable-buttons-with-software/ZC815EC7B4DD80CEF4A03Z/p/",
+    "checked": "2026-12-27"
    }
   ],
   "23": [
@@ -133,7 +151,25 @@
     "store": "Sigma",
     "price": 1499,
     "url": "https://sigma-computer.com/en/item?id=redragon-m690-pro-wireless-gaming-mouse-8000-dpi-wiredwireless-gamer-mouse-w-rapid-fire-key-8-macro-buttons-ergonomic-design-for-pcmaclaptop-8cx45bhpksmg",
-    "checked": "2026-11-11T00:06:35.414Z"
+    "checked": "2026-12-27"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 1399,
+    "url": "https://www.amazon.eg/-/en/Redragon-M690-PRO-Wireless-Ergonomic/dp/B0BQ29B1J7",
+    "checked": "2026-12-27"
+   },
+   {
+    "store": "Noon",
+    "price": 1500,
+    "url": "https://www.noon.com/egypt-en/m690-pro-wireless-gaming-mouse-8000-dpi-wired-wireless-gamer-mouse-w-rapid-fire-key-8-macro-buttons-ergonomic-design-for-pc-mac-laptop/N70008915V/p/",
+    "checked": "2026-12-27"
+   },
+   {
+    "store": "Games World",
+    "price": 1575,
+    "url": "https://www.gamesworldegypt.com/redragon-m690-pro-wireless-gaming-mouse-black-m690-pro",
+    "checked": "2026-12-27"
    }
   ],
   "24": [
@@ -227,14 +263,14 @@
     "store": "Sigma",
     "price": 1599,
     "url": "https://sigma-computer.com/en/item?id=redragon-k608-elite-valheim-mechanical-gaming-keyboard-rainbow-backlight-blue-switch-104-keys-wired-full-rollover-qmlg4quxvwr7",
-    "checked": "2026-11-11T00:06:43.525Z"
+    "checked": "2026-12-27"
    },
    {
     "store": "Amazon.eg",
-    "price": 1590,
+    "price": 1429,
     "url": "https://eg.pricena.com/ar/product/redragon-k608-valheim-mechanical-gaming-keyboard-tactile-and-clicky-blue-switch-104-keys-led-rainbow-backlit-wired-keyboard-full-key-rollover-ergonomic-keyboard-for-office-and-gaming-us-qwerty-price-in-Egypt-27591200",
-    "note": "عن طريق Pricena (K608-R Blue Switch)",
-    "checked": "2026-12-13"
+    "note": "من صفحة K608-R Blue Switch على أمازون",
+    "checked": "2026-12-27"
    }
   ],
   "29": [
@@ -410,6 +446,19 @@
     "price": 7900,
     "url": "https://sigma-computer.com/en/item?id=wd-blue-sn5100-nvme-ssd-1tb-kjxxganaoc9z",
     "checked": "2026-11-11T00:06:59.910Z"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 9498,
+    "url": "https://www.amazon.eg/%D8%B3%D8%A7%D9%86%D8%AF%D9%8A%D8%B3%D9%83-WDS100T5B0E/dp/B0FJ8QFWBQ",
+    "checked": "2026-12-27"
+   },
+   {
+    "store": "Jumia",
+    "price": 9880,
+    "url": "https://www.jumia.com.eg/western-digital-wd-blue-sn5100-nvme-ssd-1tb-pcie-gen4-speed-up-to-7100mbs-134133282.html",
+    "note": "مش واضح لو Jumia Mall",
+    "checked": "2026-12-27"
    }
   ],
   "40": [
@@ -443,10 +492,10 @@
    },
    {
     "store": "Amazon.eg",
-    "price": 5050,
+    "price": 5200,
     "url": "https://eg.pricena.com/en/product/seagate-expansion-price-in-egypt",
-    "note": "السعر من Pricena (فيه ليستة تانية بـ 5,400)",
-    "checked": "2026-12-09"
+    "note": "من نتايج البحث، وفيه ليستات تانية لحد 5,450",
+    "checked": "2026-12-27"
    }
   ],
   "42": [
@@ -517,6 +566,18 @@
     "price": 9999,
     "url": "https://compuscience.com.eg/en/storage/1784-hdd-external-wd-5tb-passport-black.html",
     "checked": "2026-12-20"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 11899,
+    "url": "https://www.amazon.eg/-/en/Passport-Portable-External-Drive-WDBPKJ0050BBK-WECS/dp/B0DZ19T5F1",
+    "checked": "2026-12-27"
+   },
+   {
+    "store": "Noon",
+    "price": 11200,
+    "url": "https://www.noon.com/egypt-en/5tb-my-passport-black-usb-3-2-gen-1-wdbpkj0050bbk-wesn-5-tb/N32571553A/p/",
+    "checked": "2026-12-27"
    }
   ],
   "46": [
@@ -569,7 +630,13 @@
     "store": "Sigma",
     "price": 5500,
     "url": "https://sigma-computer.com/en/item?id=hyperx-cloud-ii-core-wireless-gaming-headset-for-pc-6y2g8aa-ruvlioo6rctp",
-    "checked": "2026-11-11T00:07:14.931Z"
+    "checked": "2026-12-27"
+   },
+   {
+    "store": "Noon",
+    "price": 6249,
+    "url": "https://www.noon.com/egypt-en/cloud-ii-core-wireless-gaming-headset-black/N70051167V/p/",
+    "checked": "2026-12-27"
    }
   ],
   "50": [
@@ -1145,7 +1212,7 @@
     "price": 3299,
     "url": "https://2b.com.eg/en/jbl-clip5-bluetooth-speaker-squad.html",
     "note": "SP216 · عرض Boom Deals خلص",
-    "checked": "2026-12-11"
+    "checked": "2026-12-27"
    }
   ],
   "75": [
@@ -1171,6 +1238,20 @@
     "url": "https://2b.com.eg/en/anker-soundcore-life-u2i-wireless-earphones-a3213h11-black.html",
     "stock": "out",
     "checked": "2026-12-11"
+   },
+   {
+    "store": "Games2Egypt",
+    "price": 799,
+    "url": "https://www.games2egypt.com/Product/36076/anker-soundcore-life-u2i-bluetooth-wireless-headphone-black",
+    "note": "النتيجة من غير تاريخ، افتح اللينك واتأكد",
+    "checked": "2026-12-27"
+   },
+   {
+    "store": "Compu Science",
+    "price": 1429,
+    "url": "https://compuscience.com.eg/en/earphone/3208-best-earphone-anker-soundcore-life-u2i-crystal-clear-calls-22-hours-play-time-black.html",
+    "checked": "2026-12-27",
+    "stock": "out"
    }
   ],
   "77": [
@@ -1180,6 +1261,12 @@
     "url": "https://www.jumia.com.eg/oraimo-spacebuds-hybrid-otw-630-anc-true-wireless-earbuds-4-mic-ai-noise-cancellation-40-hr-long-playtime-type-c-antibacterial-eartips-waterproof-ipx4-134191382.html",
     "note": "مش واضح لو Jumia Mall",
     "checked": "2026-12-11"
+   },
+   {
+    "store": "Noon",
+    "price": 1610,
+    "url": "https://www.noon.com/egypt-en/spacebuds-hybrid-anc-true-wireless-earbuds-customized-voice-prompt-space-space-grey/N70138602V/p/",
+    "checked": "2026-12-27"
    }
   ],
   "111": [
@@ -1377,6 +1464,30 @@
     "url": "https://www.jumia.com.eg/anker-sound-core-liberty-4-pro-white-133601367.html",
     "checked": "2026-12-25"
    }
+  ],
+  "88": [
+   {
+    "store": "Amazon.eg",
+    "price": 2665,
+    "url": "https://www.amazon.eg/-/en/ATTACK-SHARK-Ultralight-Frequency-PAW3395-Black/dp/B0FGXQHB32",
+    "checked": "2026-12-27"
+   }
+  ],
+  "99": [
+   {
+    "store": "Noon",
+    "price": 3499,
+    "url": "https://www.noon.com/egypt-en/aula-hero-75-he-tri-mode-stormrise-magnetic-switch-keyboard-black/Z284E237360A441851303Z/p/",
+    "note": "باقي قطعة واحدة",
+    "checked": "2026-12-27"
+   },
+   {
+    "store": "Games World",
+    "price": 3499,
+    "url": "https://www.gamesworldegypt.com/aula-hero-75-he-tri-mode-(stormrise)-magnetic-switch-keyboard-black",
+    "stock": "out",
+    "checked": "2026-12-27"
+   }
   ]
  },
  "sigmaUpdated": "2026-11-11T00:07:49.192Z",
@@ -1397,37 +1508,37 @@
   "67": "2026-12-25",
   "69": "2026-12-21",
   "47": "2026-12-21",
-  "49": "2026-12-11",
+  "49": "2026-12-27",
   "96": "2026-12-13",
   "54": "2026-12-21",
-  "18": "2026-12-09",
+  "18": "2026-12-27",
   "19": "2026-12-21",
-  "37": "2026-12-11",
-  "39": "2026-12-11",
+  "37": "2026-12-27",
+  "39": "2026-12-27",
   "42": "2026-12-23",
-  "45": "2026-12-11",
-  "88": "2026-12-11",
-  "99": "2026-12-11",
+  "45": "2026-12-27",
+  "88": "2026-12-27",
+  "99": "2026-12-27",
   "73": "2026-12-21",
   "51": "2026-12-21",
   "91": "2026-12-13",
   "109": "2026-12-25",
-  "110": "2026-12-11",
+  "110": "2026-12-27",
   "74": "2026-12-13",
   "71": "2026-12-13",
   "75": "2026-12-23",
   "76": "2026-12-13",
-  "72": "2026-12-11",
-  "77": "2026-12-11",
-  "36": "2026-12-09",
-  "41": "2026-12-09",
+  "72": "2026-12-27",
+  "77": "2026-12-27",
+  "36": "2026-12-27",
+  "41": "2026-12-27",
   "43": "2026-12-13",
   "34": "2026-12-19",
-  "23": "2026-12-13",
+  "23": "2026-12-27",
   "24": "2026-12-23",
   "48": "2026-12-13",
   "103": "2026-12-15",
-  "28": "2026-12-13",
+  "28": "2026-12-27",
   "97": "2026-12-21",
   "53": "2026-12-13",
   "92": "2026-12-15",
@@ -1461,7 +1572,7 @@
   "93": "2026-12-17",
   "16": "2026-12-19",
   "17": "2026-12-19",
-  "22": "2026-12-13",
+  "22": "2026-12-27",
   "25": "2026-12-19",
   "26": "2026-12-19",
   "50": "2026-12-19",
