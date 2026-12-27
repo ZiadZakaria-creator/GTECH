@@ -1,0 +1,58 @@
+import sys,json,re,numpy as np
+from scipy.signal import butter,sosfilt,fftconvolve
+from scipy.io import wavfile
+EP=int(sys.argv[1]);M=json.load(open(f'meta{EP}.json'));SR=48000;DUR=M['dur'];B=.6;N=int(SR*(DUR+1.5));rng=np.random.default_rng(20+EP);T=lambda d:np.arange(int(SR*d))/SR
+bus={k:np.zeros((N,2)) for k in('dr','bass','ch','ld','sf')}
+def add(b,t,x,g=1.,pan=0.):
+    i=int(round(t*SR));x=x[max(0,-i):];i=max(i,0);x=x[:max(0,N-i)];bus[b][i:i+len(x),0]+=x*g*np.cos((pan+1)*np.pi/4)*1.414;bus[b][i:i+len(x),1]+=x*g*np.sin((pan+1)*np.pi/4)*1.414
+f=lambda k,fc,x,o=2:sosfilt(butter(o,fc,k,fs=SR,output='sos'),x);mt=lambda m:440*2**((m-69)/12);nz=lambda t:rng.normal(size=len(t));fade=lambda t,d,a=400,r=60:np.minimum(1,t*a)*np.minimum(1,(d-t)*r)
+# آلات هادية: الشرح هو المهم
+def kick():t=T(.3);return np.tanh(1.8*np.sin(2*np.pi*(48*t+3.4*(1-np.exp(-t*38))))*np.exp(-t*11))
+def snap():t=T(.2);return f('bandpass',[1200,5200],nz(t))*np.exp(-t*34)+.3*np.sin(2*np.pi*190*t)*np.exp(-t*40)
+def hat():t=T(.06);return f('highpass',8200,nz(t))*np.exp(-t*75)
+def rho(ms,d):
+    t=T(d);x=0
+    for m in ms:w=mt(m);x=x+np.sin(2*np.pi*w*t+1.1*np.exp(-t*5)*np.sin(2*np.pi*w*2*t))+.12*np.sin(2*np.pi*4*w*t)*np.exp(-t*14)
+    return x/len(ms)*np.exp(-t*1.5)*(1+.10*np.sin(2*np.pi*4.6*t))*fade(t,d,250,20)
+def bas(m,d):t=T(d);w=mt(m);return np.tanh(1.5*(np.sin(2*np.pi*w*t)+.25*np.sin(4*np.pi*w*t)))*fade(t,d,200,40)*np.exp(-t*1.2)
+def plk(m,d=.6):t=T(d);w=mt(m);return (np.sin(2*np.pi*w*t)+.4*np.sin(2*np.pi*3*w*t)*np.exp(-t*20))*np.exp(-t*7)*fade(t,d,900)
+def s_click(p=1):  # السويتش الأزرق: تكة حادة وبعدها قاع
+    t=T(.16);a=f('highpass',3200,nz(t))*np.exp(-t*420)+.9*np.sin(2*np.pi*4300*p*t)*np.exp(-t*260)+.5*np.sin(2*np.pi*2650*p*t)*np.exp(-t*170);b=np.zeros(len(t));k=int(.024*SR);u=t[:-k];b[k:]=.7*np.sin(2*np.pi*330*u)*np.exp(-u*70)+.5*f('bandpass',[900,4200],nz(u))*np.exp(-u*160);return 1.3*(a+b)
+def s_thock(p=1):t=T(.2);return 1.1*np.sin(2*np.pi*(175*p*t+.7*(1-np.exp(-t*60))))*np.exp(-t*34)+.5*f('bandpass',[350,1700],nz(t))*np.exp(-t*95)
+def s_tick(p=1):t=T(.05);return f('bandpass',[2200,8000],nz(t))*np.exp(-t*170)+.6*np.sin(2*np.pi*1450*p*t)*np.exp(-t*120)
+def s_whoosh(p=1):t=T(.32);return .9*f('bandpass',[500,4200],nz(t))*np.sin(np.pi*t/.32)**2
+def s_rise(p=1):t=T(1.);u=t;return .5*f('bandpass',[900,7000],nz(t))*u**2.5+.22*np.sin(2*np.pi*np.cumsum(260*2**(1.6*u))/SR)*u**2*fade(t,1,100,30)
+def s_pop(p=1):t=T(.14);return np.sin(2*np.pi*np.cumsum(430*(1+1.1*np.minimum(1,t/.05)))/SR)*np.exp(-t*24)*fade(t,.14,900)
+def s_ding(p=1):t=T(1.1);return sum(a*np.sin(2*np.pi*q*t)*np.exp(-t*e) for q,e,a in((1568,5,.5),(2093,6,.45),(3136,9,.2)))*fade(t,1.1,900,10)
+def s_warn(p=1):t=T(.34);return .8*np.sin(2*np.pi*np.cumsum(330-150*t/.34)/SR)*(1+.4*np.sin(2*np.pi*28*t))*np.exp(-t*7)*fade(t,.34,400,40)
+def s_press(p=1):t=T(1.4);return .35*f('bandpass',[180,900],nz(t))*(t/1.4)**1.2*fade(t,1.4,60,40)
+def s_spark(p=1):t=T(.25);return f('highpass',5000,nz(t))*np.exp(-t*30)*(rng.random(len(t))>.7)+.4*np.sin(2*np.pi*2800*t)*np.exp(-t*30)
+def s_rub(p=1):t=T(.75);return .8*f('bandpass',[1300,4800],nz(t))*np.sin(np.pi*t/.75)**1.3*(1+.5*np.sin(2*np.pi*47*t))
+def s_hum(p=1):t=T(2.2);return .3*(np.sin(2*np.pi*196*t)+.6*np.sin(2*np.pi*294.5*t))*np.sin(np.pi*t/2.2)
+PR={1:[(36,(60,64,67,71)),(33,(60,64,67,69)),(38,(60,65,69,72)),(31,(59,65,67,71))],2:[(33,(60,64,67,71)),(29,(60,64,65,69)),(36,(59,64,67,72)),(31,(59,62,67,69))],3:[(38,(60,65,69,72)),(34,(62,65,69,72)),(41,(60,64,69,72)),(36,(60,64,67,70))],4:[(35,(59,62,66,69)),(31,(59,62,66,69)),(38,(57,61,66,69)),(33,(57,61,64,67))],5:[(34,(58,62,65,69)),(31,(58,62,65,70)),(36,(58,63,67,70)),(29,(57,60,63,67))]}[EP]
+nb=int(round(DUR/B));cuts=[c/B for c in M['cuts']];K=[]
+for q in range(nb-2):
+    t=q*B;r,c=PR[(q//4)%4];lite=q<2
+    if q%4==0:add('ch',t,rho(c,4*B),1)
+    if q%4==2:add('ch',t+B/2,rho(c[1:],1.4*B),.45)
+    if not lite:
+        if q%4 in(0,2):add('dr',t,kick(),1);K.append(t)
+        if q%4==2 and q%8==6:add('dr',t+B/2,kick(),.7);K.append(t+B/2)
+        if q%4 in(1,3):add('dr',t,snap(),.55)
+        for s in range(2):add('dr',t+(s+.08*s)*B/2,hat(),.24 if s else .15,.3)
+        if q%4==0:add('bass',t,bas(r,1.6*B),1)
+        if q%4==2:add('bass',t+B/2,bas(r+(7 if q%8==2 else 12),.9*B),.8)
+    if q%8 in(3,6,7):add('ld',t+(B/2 if q%2 else 0),plk(c[(q*3)%4]+12),.5,.35*(-1)**q)
+t=(nb-2)*B;r,c=PR[0];add('ch',t,rho(c,2.2*B),1.1);add('bass',t,bas(r,2*B),1);add('dr',t,kick(),1);K.append(t)
+for i,m in enumerate(c):add('ld',t+i*.07,plk(m+12,1.),.6)
+S0=[]
+for t,n,g in M['sfx']:add('sf',t,globals()['s_'+n](1+.03*rng.normal()),g,.12*rng.normal())
+ir=T(1.2);ir=np.stack([f('lowpass',5200,nz(ir))*np.exp(-ir*5) for _ in(0,1)],1);ir/=np.sqrt((ir**2).sum(0));snd=bus['ld']*.6+bus['ch']*.25+bus['sf']*.08;wet=np.stack([fftconvolve(snd[:,c],ir[:,c])[:N] for c in(0,1)],1)
+sc=np.ones(N)
+for t0 in K:i=int(t0*SR);q=T(.22);sc[i:i+len(q)]=np.minimum(sc[i:i+len(q)],.5+.5*(q/.22)**.8)
+# المزيكا بتوطى لحظة المؤثر عشان يتسمع
+env=np.abs(bus['sf']).max(1);env=np.maximum(f('lowpass',9,env,1),0);duck=1/(1+2.2*np.clip(env/ (np.percentile(env,98)+1e-9),0,1))
+nm=lambda k:float(np.sqrt((bus[k]**2).mean()))+1e-9
+G=dict(dr=.05,bass=.06,ch=.05,ld=.018);mus=sum(bus[k]*(G[k]/nm(k))*(sc[:,None] if k in('bass','ch') else 1) for k in G)+wet*.018/float(np.sqrt((wet**2).mean()))
+mix=mus*duck[:,None]+bus['sf']*.34;mix=np.stack([f('highpass',35,mix[:,c]) for c in(0,1)],1);mix=np.tanh(mix/np.percentile(np.abs(mix),99.85)*.95)
+z=int(DUR*SR);e=np.ones(N);q=int((DUR-.35)*SR);e[q:z]=np.linspace(1,0,z-q)**1.4;mix=(mix*e[:,None])[:z];mix*=.89/np.abs(mix).max();wavfile.write(f'mix{EP}.wav',SR,(mix*32767).astype(np.int16))
