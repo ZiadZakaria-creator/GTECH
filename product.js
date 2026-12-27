@@ -302,8 +302,7 @@ function renderDetail(p) {
             <span id="qtyVal">${num(qty)}</span>
             <button id="qtyMinus" aria-label="نقص">−</button>
           </div>
-          <button class="btn btn--primary pd__buynow" id="buyNow" ${soldOut && !reserve ? "disabled" : ""}>${reserve ? "احجزه دلوقتي" : soldOut ? "خلص 😕" : "اطلبه دلوقتي"}</button>
-          <button ${reserve ? "hidden" : ""} class="btn btn--ghost pd__addcart" id="addMain" ${soldOut ? "disabled" : ""}>${cartPlusIcon} ${soldOut ? "مش متاح" : "أضف للسلة"}</button>
+          <button class="btn btn--primary pd__buynow" id="addMain" ${soldOut && !reserve ? "disabled" : ""}>${reserve ? "احجزه دلوقتي" : soldOut ? "خلص 😕" : `${cartPlusIcon} أضف للسلة`}</button>
           <button class="icon-btn pd__wish ${wishlist.includes(p.id) ? "active" : ""}" data-wish="${p.id}" aria-label="أضف للمفضلة">${heartIcon}</button>
           <button class="icon-btn pd__compare ${compareList.includes(p.id) ? "active" : ""}" data-compare="${p.id}" aria-label="قارن" title="قارن بمنتج تاني">⚖️</button>
           <button class="icon-btn" id="shareBtn" aria-label="مشاركة">
@@ -350,7 +349,7 @@ function renderDetail(p) {
       <div class="buybar__info">${productVisual(p)}<div><small>${esc(p.name)}</small><b>${fmt(p.price)}</b></div></div>
       ${soldOut ? "" : `<a class="buybar__wa" id="waBar" href="#" target="_blank" rel="noopener" aria-label="اطلب على واتساب">${WA_ICON}</a>`}
       ${alt && !reserve ? '<a class="btn btn--primary" href="#pdAltT" data-goalt>شوف البديل</a>' : ""}
-      <button class="btn btn--primary" id="addBar" ${alt && !reserve ? "hidden" : ""} ${soldOut && !reserve ? "disabled" : ""}>${reserve ? "احجزه" : soldOut ? "خلص 😕" : "اطلبه"}</button>
+      <button class="btn btn--primary" id="addBar" ${alt && !reserve ? "hidden" : ""} ${soldOut && !reserve ? "disabled" : ""}>${reserve ? "احجزه" : soldOut ? "خلص 😕" : "أضف للسلة"}</button>
     </div>`;
 
   $("#panel-desc").innerHTML = `
@@ -537,8 +536,6 @@ function bindDetail(p) {
 
   if ($("#pdFit")) fitMount($("#pdFit"), { product: p });
 
-  const add = () => addToCart(p.id, qty, selectedOptions());
-  $("#addMain").addEventListener("click", add);
   $("#pdReviewPlay")?.addEventListener("click", (e) => {
     const video = e.currentTarget.previousElementSibling;
     e.currentTarget.remove();
@@ -546,21 +543,18 @@ function bindDetail(p) {
     video.play().catch(() => {});
   });
 
-  const buy = () => {
+  // زرار واحد: بيضيف للسلة، والعميل هو اللي بيفتح السلة ويأكد طلبه (طلب صاحب المتجر)
+  const add = () => {
     const opts = selectedOptions();
     if (canReserve(p)) return void (location.href = `reserve.html?id=${p.id}&q=${qty}${opts ? `&o=${encodeURIComponent(opts)}` : ""}`);
-    const b = p.bundle && BUNDLES.find((x) => x.id === p.bundle);
-    const has = () => (b ? bundleInCart(b) : cart.some((i) => i.id === p.id && (i.opts || "") === opts));
-    // بيضيف للسلة بس، والعميل هو اللي بيفتح السلة ويأكد طلبه (طلب صاحب المتجر). الباقة ليها رسالتها وبتفتح السلة لوحدها
-    if (has()) { // موجود قبل كده: مانزوّدش الكمية من غير ما نقول
-      const n = b ? 0 : cart.find((i) => i.id === p.id && (i.opts || "") === opts).qty;
-      return toast(b ? "الباقة دي موجودة في السلة. افتح السلة وأكّد طلبك" : `المنتج ده موجود في السلة (الكمية ${num(n)}). افتح السلة وأكّد طلبك`);
-    }
-    add();
-    if (!b && has()) toast(`✅ "${p.name}" اتضاف للسلة. افتح السلة وأكّد طلبك`);
+    addToCart(p.id, qty, opts); // الباقة ليها رسالتها وبتفتح السلة لوحدها
+    const item = !p.bundle && cart.find((i) => i.id === p.id && (i.opts || "") === opts);
+    if (item && inStock(p)) toast(item.qty > qty
+      ? `✅ "${p.name}" اتضاف، وبقى منه ${num(item.qty)} في السلة. افتح السلة وأكّد طلبك`
+      : `✅ "${p.name}" اتضاف للسلة. افتح السلة وأكّد طلبك`);
   };
-  $("#addBar").addEventListener("click", buy);
-  $("#buyNow").addEventListener("click", buy);
+  $("#addMain").addEventListener("click", add);
+  $("#addBar").addEventListener("click", add);
 
   // طلب سريع على واتساب: رسالة جاهزة باسم المنتج والسعر والكمية والخيارات
   const waOrder = (e) => {
@@ -587,7 +581,7 @@ function bindDetail(p) {
 
   // شريط الشراء السفلي للموبايل
   new IntersectionObserver(([e]) => $("#buybar").classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0))
-    .observe($("#buyNow"));
+    .observe($("#addMain"));
 }
 
 function showPanel(name) {

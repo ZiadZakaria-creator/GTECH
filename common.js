@@ -168,7 +168,6 @@ function bundleDiscounts(items = cart) {
     .filter((d) => d.sets > 0);
 }
 const bundleTotal = (items = cart) => bundleDiscounts(items).reduce((s, d) => s + d.amount, 0);
-const bundleInCart = (b) => b.items.every((pid) => cart.some((i) => i.id === pid));
 function addBundle(id, qty = 1) {
   const b = BUNDLES.find((x) => x.id === id);
   if (!b || !bundleAvailable(b)) return toast("الباكدج ده مش متاح دلوقتي");

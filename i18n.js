@@ -289,7 +289,6 @@ const I18N_EN = {
 "أضف للمفضلة": "Add to wishlist",
 "قارن": "Compare",
 "أضف للسلة": "Add to cart",
-"الباقة دي موجودة في السلة. افتح السلة وأكّد طلبك": "This bundle is already in your cart. Open the cart to confirm your order",
 "⚖️ اتضاف للمقارنة — اختار منتج كمان": "⚖️ Added to compare — pick another product",
 "شيل": "Remove",
 "مسح": "Clear",
@@ -934,8 +933,8 @@ const I18N_PATTERNS = [
 "✅ \"{1}\" added to cart. Open the cart to confirm your order"
 ],
 [
-"^المنتج ده موجود في السلة \\(الكمية (.+?)\\)\\. افتح السلة وأكّد طلبك$",
-"This product is already in your cart (quantity {1}). Open the cart to confirm your order"
+"^✅ \"(.+?)\" اتضاف، وبقى منه (.+?) في السلة\\. افتح السلة وأكّد طلبك$",
+"✅ \"{1}\" added, you now have {2} in the cart. Open the cart to confirm your order"
 ],
 [
 "^✅ تمت إضافة \"(.+?)\" للسلة$",
