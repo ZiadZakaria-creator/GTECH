@@ -551,8 +551,13 @@ function bindDetail(p) {
     if (canReserve(p)) return void (location.href = `reserve.html?id=${p.id}&q=${qty}${opts ? `&o=${encodeURIComponent(opts)}` : ""}`);
     const b = p.bundle && BUNDLES.find((x) => x.id === p.bundle);
     const has = () => (b ? bundleInCart(b) : cart.some((i) => i.id === p.id && (i.opts || "") === opts));
-    if (!has()) add(); // لو موجود في السلة مانزوّدش الكمية تاني
-    if (has()) location.href = "checkout.html";
+    // بيضيف للسلة بس، والعميل هو اللي بيفتح السلة ويأكد طلبه (طلب صاحب المتجر). الباقة ليها رسالتها وبتفتح السلة لوحدها
+    if (has()) { // موجود قبل كده: مانزوّدش الكمية من غير ما نقول
+      const n = b ? 0 : cart.find((i) => i.id === p.id && (i.opts || "") === opts).qty;
+      return toast(b ? "الباقة دي موجودة في السلة. افتح السلة وأكّد طلبك" : `المنتج ده موجود في السلة (الكمية ${num(n)}). افتح السلة وأكّد طلبك`);
+    }
+    add();
+    if (!b && has()) toast(`✅ "${p.name}" اتضاف للسلة. افتح السلة وأكّد طلبك`);
   };
   $("#addBar").addEventListener("click", buy);
   $("#buyNow").addEventListener("click", buy);

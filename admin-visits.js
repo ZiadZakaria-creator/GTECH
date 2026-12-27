@@ -141,7 +141,7 @@ function renderAnalytics(days, rangeOrders) {
       <div class="funnel__row">
         <div class="funnel__label"><span>${icon} ${label}</span><b>${num(n)}</b></div>
         <div class="funnel__bar"><i style="width:${w}%"></i></div>
-        ${i ? `<small class="muted">${n > prev ? "اللي داسوا «اطلبه دلوقتي» بيدخلوا الدفع من غير السلة" : `${pct(n, prev)} من الخطوة اللي قبلها`}</small>` : `<small class="muted">${num(100)}%</small>`}
+        ${i ? `<small class="muted">${n > prev ? "فيه عملاء دخلوا الدفع بسلة متضافة من يوم قبله" : `${pct(n, prev)} من الخطوة اللي قبلها`}</small>` : `<small class="muted">${num(100)}%</small>`}
       </div>`;
   }).join("") + sinceNote + (tracked ? "" : `<p class="muted an-note">⏳ خطوات "شافوا منتج / السلة / الدفع" بتتعد من النهارده — بعد ما تحدّث قواعد الأمان في Firebase.</p>`);
 
