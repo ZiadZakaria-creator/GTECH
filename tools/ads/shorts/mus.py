@@ -29,7 +29,24 @@ def s_press(p=1):t=T(1.4);return .35*f('bandpass',[180,900],nz(t))*(t/1.4)**1.2*
 def s_spark(p=1):t=T(.25);return f('highpass',5000,nz(t))*np.exp(-t*30)*(rng.random(len(t))>.7)+.4*np.sin(2*np.pi*2800*t)*np.exp(-t*30)
 def s_rub(p=1):t=T(.75);return .8*f('bandpass',[1300,4800],nz(t))*np.sin(np.pi*t/.75)**1.3*(1+.5*np.sin(2*np.pi*47*t))
 def s_hum(p=1):t=T(2.2);return .3*(np.sin(2*np.pi*196*t)+.6*np.sin(2*np.pi*294.5*t))*np.sin(np.pi*t/2.2)
-PR={1:[(36,(60,64,67,71)),(33,(60,64,67,69)),(38,(60,65,69,72)),(31,(59,65,67,71))],2:[(33,(60,64,67,71)),(29,(60,64,65,69)),(36,(59,64,67,72)),(31,(59,62,67,69))],3:[(38,(60,65,69,72)),(34,(62,65,69,72)),(41,(60,64,69,72)),(36,(60,64,67,70))],4:[(35,(59,62,66,69)),(31,(59,62,66,69)),(38,(57,61,66,69)),(33,(57,61,64,67))],5:[(34,(58,62,65,69)),(31,(58,62,65,70)),(36,(58,63,67,70)),(29,(57,60,63,67))]}[EP]
+def s_horn(p=1):t=T(.36);return .6*np.tanh(1.6*sum(np.sin(2*np.pi*w*t)+.5*np.sin(4*np.pi*w*t)+.3*np.sin(6*np.pi*w*t) for w in(415,523))/2)*fade(t,.36,120,40)
+def s_shut(p=1):  # مصراع كاميرا صغير
+    t=T(.12);k=int(.045*SR);a=f('bandpass',[1800,7000],nz(t))*np.exp(-t*190);b=np.zeros(len(t));b[k:]=.8*a[:-k];return a+b
+# دوشة ثابتة زي موتور ومكيف: همهمة واطية + هوا
+def a_rum():
+    t=np.arange(N)/SR;lo=np.cumsum(rng.normal(size=N));lo=f('bandpass',[60,480],lo);lo/=lo.std();air=f('bandpass',[250,1500],rng.normal(size=N));air/=air.std()
+    ph=2*np.pi*np.cumsum(86+2.5*np.sin(2*np.pi*.7*t)+1.2*np.sin(2*np.pi*2.3*t))/SR;eng=sum(np.sin(k*ph+k)/k**.7 for k in range(1,9));eng/=eng.std();return (.55*lo+.38*air+.62*eng)*(1+.16*np.sin(2*np.pi*13*t))
+# كلام مش مفهوم: نبضات حنجرة بفلاتر حروف متحركة
+def a_talk():
+    o=np.zeros(N);V=[(730,1090,2440),(270,2290,3010),(300,870,2240),(530,1840,2480),(570,840,2410),(660,1720,2410)]
+    for base,off in((128,0.),(205,.33)):
+        x=off
+        while x<DUR:
+            d=rng.uniform(.10,.22);t=T(d);w=base*(1+.22*np.sin(x*2.1)+.06*rng.normal())*(1-.25*t/d*rng.random());ph=np.cumsum(w)/SR;src=2*(ph%1)-1;F=V[rng.integers(6)];y=sum(g*f('bandpass',[q*.9,q*1.1],src) for q,g in zip(F,(1,.6,.3)));y*=np.sin(np.pi*t/d)**.6
+            if rng.random()<.4:c=T(.05);y[:len(c)]+=.10*f('bandpass',[2500,7500],nz(c))*np.sin(np.pi*c/.05)
+            i=int(x*SR);y=y[:max(0,N-i)];o[i:i+len(y)]+=y;x+=d+rng.choice([.02,.04,.05,.28],p=[.4,.3,.15,.15])
+    return o/(o[np.abs(o)>1e-3].std())
+PR={1:[(36,(60,64,67,71)),(33,(60,64,67,69)),(38,(60,65,69,72)),(31,(59,65,67,71))],2:[(33,(60,64,67,71)),(29,(60,64,65,69)),(36,(59,64,67,72)),(31,(59,62,67,69))],3:[(38,(60,65,69,72)),(34,(62,65,69,72)),(41,(60,64,69,72)),(36,(60,64,67,70))],4:[(35,(59,62,66,69)),(31,(59,62,66,69)),(38,(57,61,66,69)),(33,(57,61,64,67))],5:[(34,(58,62,65,69)),(31,(58,62,65,70)),(36,(58,63,67,70)),(29,(57,60,63,67))],6:[(40,(59,62,67,69)),(36,(59,64,67,71)),(43,(59,62,66,69)),(38,(57,62,66,69))],7:[(37,(59,64,68,71)),(33,(59,61,64,68)),(40,(59,63,66,71)),(35,(59,63,66,69))],8:[(41,(60,63,68,70)),(37,(60,63,65,68)),(44,(60,63,67,70)),(39,(58,63,65,67))]}[EP]
 nb=int(round(DUR/B));cuts=[c/B for c in M['cuts']];K=[]
 for q in range(nb-2):
     t=q*B;r,c=PR[(q//4)%4];lite=q<2
@@ -54,5 +71,10 @@ for t0 in K:i=int(t0*SR);q=T(.22);sc[i:i+len(q)]=np.minimum(sc[i:i+len(q)],.5+.5
 env=np.abs(bus['sf']).max(1);env=np.maximum(f('lowpass',9,env,1),0);duck=1/(1+2.2*np.clip(env/ (np.percentile(env,98)+1e-9),0,1))
 nm=lambda k:float(np.sqrt((bus[k]**2).mean()))+1e-9
 G=dict(dr=.05,bass=.06,ch=.05,ld=.018);mus=sum(bus[k]*(G[k]/nm(k))*(sc[:,None] if k in('bass','ch') else 1) for k in G)+wet*.018/float(np.sqrt((wet**2).mean()))
-mix=mus*duck[:,None]+bus['sf']*.34;mix=np.stack([f('highpass',35,mix[:,c]) for c in(0,1)],1);mix=np.tanh(mix/np.percentile(np.abs(mix),99.85)*.95)
+ax=np.arange(N)/SR;au=lambda k:np.interp(ax,*zip(*k))[:,None]
+if 'mus' in M:mus=mus*au(M['mus'])
+mix=mus*duck[:,None]+bus['sf']*.34
+if 'amb' in M:
+    for k,g in(('rum',.17),('talk',.15)):mix=mix+(globals()['a_'+k]()*g)[:,None]*au(M['amb'][k])
+mix=np.stack([f('highpass',35,mix[:,c]) for c in(0,1)],1);mix=np.tanh(mix/np.percentile(np.abs(mix),99.85)*.95)
 z=int(DUR*SR);e=np.ones(N);q=int((DUR-.35)*SR);e[q:z]=np.linspace(1,0,z-q)**1.4;mix=(mix*e[:,None])[:z];mix*=.89/np.abs(mix).max();wavfile.write(f'mix{EP}.wav',SR,(mix*32767).astype(np.int16))

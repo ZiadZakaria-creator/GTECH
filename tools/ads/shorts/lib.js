@@ -27,3 +27,12 @@ function wipe(t,TS,cs){TS.forEach((T,i)=>{const d=.2;if(t<T-d||t>T+d+.04)return;
 const EPS={};function film(o){Object.assign(EPS,o);window.META={dur:o.dur,sfx:o.sfx,cuts:o.cuts};boot(o.img||[])}
 function scene(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;let sh=0;for(const[a,k]of EPS.hit||[])sh+=k*dec(t,a,.07);g.fillStyle=NV;g.fillRect(0,0,1080,1920);g.save();const z=1+sh*.0012;g.translate(540+Math.sin(t*151)*sh*.4,960+Math.cos(t*173)*sh*.5);g.scale(z,z);g.translate(-540,-960);let i=0;EPS.cuts.forEach((c,j)=>{if(t>=c)i=j+1});const zz=1+.0042*(t-(i?EPS.cuts[i-1]:0));g.translate(540,820);g.scale(zz,zz);g.translate(-540,-820);EPS.sc[i](t);g.restore();g.globalAlpha=1;wipe(t,EPS.cuts,EPS.wc)}
 window.frame=(t,n=1,sh=1/120)=>{if(n<=1){scene(t);out.globalAlpha=1;out.drawImage(buf,0,0);return}for(let i=0;i<n;i++){scene(Math.max(0,t+sh*(i/n-.5)));out.globalAlpha=1/(i+1);out.drawImage(buf,0,0)}out.globalAlpha=1};
+
+// ===== إضافات الحلقات 6-8 =====
+const nzw=u=>.62*Math.sin(u)+.27*Math.sin(2.3*u+1)+.16*Math.sin(4.1*u+.4);
+// موجة: A سعة (رقم أو دالة x)، L طول الموجة، v سرعة الجري
+function wave(x0,x1,y,A,L,ph,w,c,fn=nzw){g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();for(let x=x0;x<=x1;x+=5){const a=typeof A=='function'?A(x):A,yy=y-a*fn(x/L*2*Math.PI-ph);x==x0?g.moveTo(x,yy):g.lineTo(x,yy)}g.stroke()}
+const mix=(a,b,u)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),p=h(a),q=h(b);return'#'+p.map((v,i)=>Math.round(lp(v,q[i],cl(u))).toString(16).padStart(2,'0')).join('')};
+const circ=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+function tick(x,y,s,c,k=1){if(k<=0)return;const a=cl(k/.4),b=cl((k-.4)/.6),P=[[-54,4],[-14,46],[60,-44]].map(([p,q])=>[x+p*s,y+q*s]),L=[P[0],[lp(P[0][0],P[1][0],a),lp(P[0][1],P[1][1],a)]];if(b>0)L.push([lp(P[1][0],P[2][0],b),lp(P[1][1],P[2][1],b)]);line(L,24*s,c)}
+function cross(x,y,s,c,k=1){if(k<=0)return;const a=cl(k/.5),b=cl((k-.5)/.5);line([[x-42*s,y-42*s],[lp(x-42*s,x+42*s,a),lp(y-42*s,y+42*s,a)]],24*s,c);if(b>0)line([[x+42*s,y-42*s],[lp(x+42*s,x-42*s,b),lp(y-42*s,y+42*s,b)]],24*s,c)}
