@@ -1,4 +1,4 @@
-# برومبت الصوت + الترجمة SRT + وصف يوتيوب بالفصول والمصادر
+# (برومبت الصوت بقى في prompt.py) الترجمة SRT + وصف يوتيوب بالفصول والمصادر
 import json
 A='https://rog.asus.com/uk/articles/guides/what-are-1-lows-how-to-monitor-and-fix-stutters-in-your-pc-games/'
 D={1:dict(t='ليه الجيم بيقطّع والـ FPS عالي؟ 5 أسباب وحلولهم',
@@ -56,7 +56,7 @@ for e,d in D.items():
         if i==1 or V[i-2][3]!=s:L.append(f"\n--- {M['ch'][s][1]} ---")
         L.append(f"{i}) من {a:.1f} لحد {b:.1f}\n«{t}»"+(f" ({d['dos'][i]})" if i in d['dos'] else ''))
     gaps=[(V[i][1],V[i+1][0]) for i in range(len(V)-1) if V[i+1][0]-V[i][1]>.8]
-    open(f'GTECH-yt-{e}-prompt.txt','w').write(f"""محتاج منك تعليق صوتي (فويس أوفر) على الفيديو المرفق. الفيديو جاهز ومتمنتج ومدته {dur:.0f} ثانية ({mm(round(dur))}). المطلوب صوت المعلّق بس.
+    _=(f"""محتاج منك تعليق صوتي (فويس أوفر) على الفيديو المرفق. الفيديو جاهز ومتمنتج ومدته {dur:.0f} ثانية ({mm(round(dur))}). المطلوب صوت المعلّق بس.
 
 == الفيديو عن إيه ==
 {d['about']} مش إعلان، ومفيش فيه بيع.
