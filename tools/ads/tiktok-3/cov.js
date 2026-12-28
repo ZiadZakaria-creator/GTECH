@@ -1,0 +1,1 @@
+const fs=require('fs');(async()=>{const{p,end}=await require('./base')();const u=await p.evaluate(()=>{frame(0);return document.getElementById('c').toDataURL('image/png').slice(22)});fs.writeFileSync('cover.png',Buffer.from(u,'base64'));await end()})()
