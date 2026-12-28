@@ -1,0 +1,32 @@
+الباور سبلاي: محتاج كام وات؟ احسبها في 3 أرقام
+
+كارت الشاشة بيستهلك 145 وات، وشركته بتطلب باور 550. ليه؟ في دقيقتين هتعرف تحسب الباور بتاعك بنفسك.
+
+⏱️ الفصول
+0:00 145 وات، وباور 550؟
+0:10 الباور بيعمل إيه؟
+0:22 احسبها في 3 أرقام
+0:40 ليه مانجيبش 400؟
+1:03 القاعدة السريعة
+1:15 البرونز والجولد معناهم إيه؟
+1:31 الغلطتين اللي بيضرّوا الجهاز
+1:52 الخلاصة
+
+📚 المصادر
+• أرقام RTX 5060 و5060 Ti (NVIDIA): https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/
+• أرقام RTX 5070 و5070 Ti (NVIDIA): https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/
+• حساب الوات والمساحة (NZXT): https://nzxt.com/blogs/news/how-much-psu-wattage-do-i-need
+• اختيار الباور (Corsair): https://www.corsair.com/explorer/diy-builder/power-supply-units/how-to-pick-a-power-supply/
+• مستويات 80 Plus (CLEAResult): https://www.clearesult.com/80plus/program-details
+• كابلات الباور مش زي بعض (Corsair): https://www.corsair.com/pt/en/explorer/diy-builder/power-supply-units/are-psu-cables-universal/
+• حمايات الباور (Corsair): https://www.corsair.com/eu/en/explorer/diy-builder/power-supply-units/psu-protections-explained/
+
+الـ 150 وات للمعالج مثال، والـ 100 وات لباقي القطع تقدير. خد رقم معالجك من صفحته. كفاءة الجولد 92% عند نص الحمل على كهربا 230 ڤولت.
+
+💬 كارتك إيه؟ والباور عندك كام وات؟
+🌐 gtechmasr.com
+
+#باور_سبلاي #PSU #كمبيوتر #PC #تجميعة_جيمنج #كارت_شاشة #شرح #GTECH_MASR
+
+(الكلمات المفتاحية في خانة Tags)
+باور سبلاي, psu, كام وات, 80 plus, rtx 5060, rtx 5070, تجميعة pc, كمبيوتر جيمنج, كفاءة الباور, شرح pc

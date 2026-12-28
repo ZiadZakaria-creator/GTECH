@@ -1,0 +1,31 @@
+تجميعة PC من غير غلطات: 6 حاجات تراجعهم قبل ما تدفع
+
+القطع وصلت والمعالج مش راكب؟ راجع 6 حاجات قبل ما تدفع، وخد بالك من 4 غلطات وقت التركيب.
+
+⏱️ الفصول
+0:00 اشتريت القطع، ومش راكبة
+0:12 1: السوكت
+0:30 2: الرامة
+0:41 3: المقاسات
+0:55 4 و5 و6: الباور والهارد وحرف F
+1:19 4 غلطات وقت التركيب
+1:39 الخلاصة
+
+📚 المصادر
+• تجميع جهاز جيمنج (Intel): https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html
+• توافق القطع (MSI): https://www.msi.com/blog/how-do-i-check-if-parts-go-together-pc-compatibility-guide
+• DDR4 وDDR5 (Corsair): https://www.corsair.com/explorer/diy-builder/memory/is-ddr5-backwards-compatible/
+• سوكت AM5 (Wikipedia): https://en.wikipedia.org/wiki/Socket_AM5
+• معنى حرف F (Intel): https://www.intel.com/content/www/us/en/support/articles/000058487.html
+• أماكن الرامات (Corsair): https://www.corsair.com/explorer/diy-builder/memory/which-ram-slots-should-i-use/
+• أنواع M.2 (Intel): https://www.intel.com/content/www/us/en/support/articles/000087926/intel-nuc.html
+
+مكان فتحة الرامة في الرسم مكبّر للتوضيح. الفتحة 2 و4 هي الأغلب، وكتاب البوردة هو الحكم.
+
+💬 بتجمّع جهاز دلوقتي؟ اكتب القطع ونراجعها سوا.
+🌐 gtechmasr.com
+
+#تجميعة_PC #كمبيوتر #PC #جيمنج #معالج #رامات #كارت_شاشة #شرح #GTECH_MASR
+
+(الكلمات المفتاحية في خانة Tags)
+تجميعة pc, تجميع كمبيوتر, توافق القطع, am5, lga1700, ddr4 ddr5, m.2 nvme, معالج f, كمبيوتر جيمنج, شرح pc

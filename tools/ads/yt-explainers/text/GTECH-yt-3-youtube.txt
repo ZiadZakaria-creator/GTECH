@@ -1,0 +1,30 @@
+شاشة سودا؟ من زرار الباور لحد الويندوز، وإزاي تعرف الجهاز واقف فين
+
+دوست الزرار والشاشة لسه سودا؟ الجهاز بيعدّي على 5 محطات قبل الويندوز، ولمبات البوردة بتقولك هو واقف عند أنهي واحدة.
+
+⏱️ الفصول
+0:00 الشاشة السودا
+0:12 المحطة 1: الباور
+0:27 المحطة 2: المعالج
+0:40 المحطة 3: الرامة
+0:53 المحطة 4 و5: الكارت والهارد
+1:10 اللمبات اللي بتقولك المشكلة فين
+1:24 أعمل إيه مع كل لمبة؟
+1:40 الويندوز بيفتح
+
+📚 المصادر
+• لمبات Q-LED (ASUS): https://www.asus.com/support/faq/1042678/
+• مراحل الإقلاع (Microsoft): https://docs.microsoft.com/en-us/windows/client-management/img-boot-sequence
+• الفرق بين الإغلاق وRestart (Microsoft): https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/distinguishing-fast-startup-from-wake-from-hibernation
+• تدريب ذاكرة DDR5 ولحد 15 دقيقة (Crucial): https://uk.crucial.com/support/articles-faq-memory/ddr5-memory-training
+• إشارة Power Good (Wikipedia): https://en.wikipedia.org/wiki/Power_good_signal
+
+أسماء اللمبات وألوانها على بوردات ASUS، وغيرها ممكن يختلف. راجع كتاب البوردة. افصل الكهربا قبل ما تفك أي قطعة.
+
+💬 جهازك وقف قبل كده عند أنهي محطة؟
+🌐 gtechmasr.com
+
+#كمبيوتر #PC #شاشة_سودا #بايوس #رامات #ويندوز #صيانة #شرح #GTECH_MASR
+
+(الكلمات المفتاحية في خانة Tags)
+شاشة سوداء, الكمبيوتر مش بيفتح, bios, post, لمبة dram, لمبة vga, ddr5 memory training, اقلاع الويندوز, صيانة كمبيوتر, شرح pc

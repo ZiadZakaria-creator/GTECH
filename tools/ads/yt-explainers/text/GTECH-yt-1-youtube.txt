@@ -1,0 +1,31 @@
+ليه الجيم بيقطّع والـ FPS عالي؟ 5 أسباب وحلولهم
+
+عدّاد الفريمات مكتوب عليه 60، والجيم لسه بيقطّع؟ في دقيقتين ونص هتعرف مين السبب من 5، وكل واحد علامته إيه وحله إيه.
+
+⏱️ الفصول
+0:00 نفس الرقم، وإحساس مختلف
+0:11 يعني إيه تقطيع؟
+0:29 ليه المتوسط بيخدعك؟
+0:40 الرقم اللي يهمك: 1% Low
+0:55 السبب 1: الشيدرز
+1:13 السبب 2: ذاكرة كارت الشاشة
+1:26 السبب 3: الرامة
+1:40 السبب 4: الحرارة
+1:53 السبب 5: المعالج
+2:07 جرّب بالترتيب ده
+
+📚 المصادر
+• 1% Low وأسباب التقطيع (ASUS ROG): https://rog.asus.com/uk/articles/guides/what-are-1-lows-how-to-monitor-and-fix-stutters-in-your-pc-games/
+• طريقة حساب 1% Low (دليل NVIDIA FrameView): https://images.nvidia.com/content/geforce/technologies/frameview/frameview-1-7-user-guide-web-version.pdf
+• تجهيز الشيدرز (Epic / Unreal Engine): https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem
+• المعالج بيبطّأ نفسه من الحرارة (Intel): https://www.intel.com/content/www/us/en/support/articles/000088048.html
+
+أرقام الرسم (120 و98 و35 و90) للتوضيح، مش قياس على جهاز معين.
+
+💬 بيقطّع معاك في أنهي لعبة؟
+🌐 gtechmasr.com
+
+#جيمنج #FPS #كمبيوتر #PC #شرح #تقطيع_الجيم #كارت_شاشة #GTECH_MASR
+
+(الكلمات المفتاحية في خانة Tags)
+جيمنج, تقطيع الجيم, fps, 1% low, stutter, vram, حرارة المعالج, شيدرز, كمبيوتر جيمنج, شرح pc
