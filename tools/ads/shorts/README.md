@@ -5,3 +5,4 @@
 - التشغيل: فك `@fontsource/alexandria` و`@fontsource/outfit` جنب الملفات، وبعدين `EP=1 node chk.js`، و`python3 mus.py 1 && bash master.sh 1`، و`bash all.sh 1`.
 - `META.amb` في `e6.js` بيشغّل دوشة أو كلام متركّبين، وبيعلّوا ويوطوا مع الرسمة. و`META.mus` بيتحكم في مستوى المزيكا.
 - `ideas.txt`: العناوين والوصف و26 فكرة للحلقات الجاية.
+- `e12.js` هي الحلقة 9 (Gen3 ولا Gen4 ولا Gen5؟). الأرقام 9 و10 و11 محجوزة لريلز دليل اللابات (لينوفو وASUS وHP).
