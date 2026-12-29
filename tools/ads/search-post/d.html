@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:A;font-weight:900;src:url(pk_fontsource-alexandria/files/alexandria-arabic-900-normal.woff2);unicode-range:U+0600-06FF}@font-face{font-family:A;font-weight:900;src:url(pk_fontsource-alexandria/files/alexandria-latin-900-normal.woff2);unicode-range:U+0-24F}
+@font-face{font-family:A;font-weight:600;src:url(pk_fontsource-alexandria/files/alexandria-arabic-600-normal.woff2);unicode-range:U+0600-06FF}@font-face{font-family:A;font-weight:600;src:url(pk_fontsource-alexandria/files/alexandria-latin-600-normal.woff2);unicode-range:U+0-24F}
+@font-face{font-family:O;font-weight:900;src:url(pk_fontsource-outfit/files/outfit-latin-900-normal.woff2)}</style><canvas id=c></canvas><script>
+const c=document.getElementById('c');let g;const IM={};const isAr=s=>/[\u0600-\u06FF]/.test(s);
+const img=n=>new Promise((r,j)=>{const m=new Image();m.onload=r;m.onerror=j;m.src=n+'.png';IM[n]=m});
+const ready=Promise.all(['ms'].map(img).concat(['900 40px A','600 40px A','900 40px O'].map(f=>document.fonts.load(f,'سعر G5'))));
+let BOX=[];
+function text(s,x,top,size,col,o={}){const F=z=>{g.font=`${o.w||900} ${z}px ${isAr(s)||o.a?'A':'O'}`;g.direction=isAr(s)?'rtl':'ltr';g.textAlign=o.al||'center';g.textBaseline='alphabetic';return g.measureText(s)};let m=F(size);if(m.width>(o.mw||920)){size*=(o.mw||920)/m.width;m=F(size)}const b=top+m.actualBoundingBoxAscent;g.fillStyle=col;g.fillText(s,x,b);const end=b+m.actualBoundingBoxDescent;BOX.push([s,Math.round(top),Math.round(end),Math.round(x-m.actualBoundingBoxLeft),Math.round(x+m.actualBoundingBoxRight)]);return end}
+function pic(n,x,y,h,rot=0){const m=IM[n],w=h*m.width/m.height;g.save();g.translate(x,y);g.rotate(rot);g.shadowColor='rgba(8,12,40,.42)';g.shadowBlur=h*.09;g.shadowOffsetY=h*.05;g.drawImage(m,-w/2,-h/2,w,h);g.restore()}
+
+const BG='#1F5BE0',BG2='#1A4DC4',NV='#0C1430',YE='#FFC62E',SK='#CFE0FF';
+function lens(x,y,r){const a=Math.PI/4,w=r*.3,X=q=>x+Math.cos(a)*q,Y=q=>y+Math.sin(a)*q;g.lineCap='round';
+ g.strokeStyle='rgba(8,18,70,.35)';g.lineWidth=r*.36;g.beginPath();g.moveTo(X(r*1.2)+6,Y(r*1.2)+14);g.lineTo(X(r*1.86)+6,Y(r*1.86)+14);g.stroke();
+ g.strokeStyle='#fff';g.lineWidth=r*.2;g.beginPath();g.moveTo(X(r),Y(r));g.lineTo(X(r*1.3),Y(r*1.3));g.stroke();
+ g.strokeStyle=YE;g.lineWidth=r*.36;g.beginPath();g.moveTo(X(r*1.36),Y(r*1.3));g.lineTo(X(r*1.86),Y(r*1.86));g.stroke();
+ g.fillStyle=YE;g.beginPath();g.arc(x,y,r-w/2,0,7);g.fill();g.save();g.beginPath();g.arc(x,y,r-w,0,7);g.clip();pic('ms',x,y+r*.02,r*1.24,.16);g.fillStyle='rgba(255,255,255,.2)';g.beginPath();g.moveTo(x-r,y-r*.1);g.lineTo(x-r*.1,y-r);g.lineTo(x+r*.3,y-r);g.lineTo(x-r,y+r*.3);g.fill();g.restore();
+ g.strokeStyle='#fff';g.lineWidth=w;g.beginPath();g.arc(x,y,r-w/2,0,7);g.stroke()}
+function draw(W,H,L){c.width=W;c.height=H;g=c.getContext('2d');g.imageSmoothingQuality='high';BOX=[];
+ g.fillStyle=BG;g.fillRect(0,0,W,H);g.fillStyle=BG2;g.beginPath();g.arc(890,L.cy,L.R,0,7);g.fill();
+ let b=text('ظهرنا في بحث جوجل',1000,L.t,L.s1,'#fff',{al:'right',mw:920});b=text('أكتر من',1000,b+L.g1,L.s2,SK,{al:'right',w:600});
+ const y=b+L.g2,z=L.n;g.font=`900 ${z}px O`;g.direction='ltr';g.textAlign='left';const m=g.measureText('4,60'),d=g.measureText('0'),hh=d.actualBoundingBoxAscent,r=hh*.585;
+ const tw=m.width+r*2+6,x0=540-tw/2,cy=y+r,base=cy+hh/2;g.fillStyle='#fff';g.fillText('4,60',x0,base);BOX.push(['4,60',Math.round(cy-hh/2),Math.round(base+m.actualBoundingBoxDescent),Math.round(x0),Math.round(x0+m.width)]);const lx=x0+m.width+r+8;lens(lx,cy,r);
+ const hr=lx+r*1.86*.7071-r*.18*1.3-40;b=text('مرة في 6 شهور',hr,cy+r+L.g3,L.s3,YE,{al:'right',mw:hr-80});BOX.push(['handle',0,Math.round(cy+r*(1.86*.7071+.18)),Math.round(lx),Math.round(lx+r*(1.86*.7071+.18))]);
+ const py=H-L.f-L.sf-L.g5-L.ph;g.fillStyle='#fff';g.beginPath();g.roundRect(80,py,920,L.ph,L.ph/2);g.fill();
+ const mx=80+L.ph*.52,my=py+L.ph/2,q=L.ph*.15;g.strokeStyle=BG;g.lineWidth=L.ph*.07;g.lineCap='round';g.beginPath();g.arc(mx,my-q*.2,q,0,7);g.stroke();g.beginPath();g.moveTo(mx+q*.75,my+q*.55);g.lineTo(mx+q*1.4,my+q*1.2);g.stroke();
+ g.font=`900 ${L.ph*.42}px O`;const pm=g.measureText('gtechmasr.com'),px=80+L.ph*.95;text('gtechmasr.com',px,py+(L.ph-pm.actualBoundingBoxAscent-pm.actualBoundingBoxDescent)/2,L.ph*.42,NV,{al:'left'});g.fillStyle=BG;g.fillRect(px+pm.width+14,py+L.ph*.27,6,L.ph*.46);
+ text('دوّر علينا',1000-L.ph*.45,py+L.ph*.33,L.ph*.3,'#5A6788',{al:'right',w:600});
+ text('المصدر: Google Search Console، لحد ديسمبر 2026',540,H-L.f-L.sf*.8,L.sf,SK,{w:600,a:1});
+ return{BOX,py,H,lensR:Math.round(lx+r)}}
+const LS={story:[1080,1920,{t:300,g1:46,g2:40,g3:58,g5:44,s1:128,s2:84,s3:110,n:304,ph:136,f:290,sf:34,cy:900,R:560}],
+post:[1080,1350,{t:112,g1:40,g2:34,g3:46,g5:38,s1:126,s2:76,s3:106,n:304,ph:128,f:80,sf:33,cy:640,R:500}],
+square:[1080,1080,{t:80,g1:28,g2:26,g3:30,g5:28,s1:104,s2:60,s3:92,n:270,ph:108,f:62,sf:30,cy:480,R:400}]};
+window.go=async n=>{await ready;const[W,H,L]=LS[n];const r=draw(W,H,L);return[c.toDataURL('image/png').slice(22),r]};
+</script>
