@@ -670,7 +670,7 @@ async function loadProof(orderId) {
       proof = store.get("gtech-proofs-local", {})[orderId] || null;
     }
     if (openId !== orderId || !$("#odProof")) return;
-    $("#odProof").innerHTML = proof?.data
+    $("#odProof").innerHTML = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(proof?.data || "")
       ? `<small class="muted">صورة التحويل (${shortDate(proof.createdAt)}) — دوس عليها تكبر</small><img src="${proof.data}" alt="صورة التحويل" data-zoom />`
       : `<small class="muted">العميل لسه مارفعش صورة التحويل — ممكن يكون بعتها واتساب</small>`;
   } catch (err) {

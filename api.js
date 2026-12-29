@@ -67,6 +67,49 @@ const localOrders = {
   },
 };
 
+// ---------- توحيد شكل البيانات اللي جاية من قاعدة البيانات ----------
+// كل خانة بتوصل للوحة بنوعها (رقم أو نص أو تاريخ)، ولو حاجة ناقصة بتتحط بقيمة فاضية عشان سجل واحد مايوقفش القسم كله
+const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const asText = (v) => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "");
+const textFields = (v, keys) => { const src = isObj(v) ? v : {}; return { ...src, ...Object.fromEntries(keys.map((k) => [k, asText(src[k])])) }; };
+const numFields = (v, keys) => Object.fromEntries(keys.filter((k) => v[k] !== undefined && v[k] !== null).map((k) => [k, safeNum(v[k])]));
+const phoneText = (v) => asText(v).replace(/[^\d+ ]/g, ""); // رقم الموبايل بيدخل في لينكات واتساب
+const EPOCH = new Date(0).toISOString();
+// تاريخ سليم ومش في المستقبل، وإلا وقت السيرفر لو موجود
+function asDate(v, fallback) {
+  const t = typeof v === "string" ? Date.parse(v) : NaN;
+  if (t >= 0 && t < Date.now() + 864e5) return v;
+  try { return fallback?.toDate?.().toISOString() || EPOCH; } catch { return EPOCH; }
+}
+const itemList = (v) => (Array.isArray(v) ? v : []).filter(isObj).slice(0, 100).map((i) => ({ ...textFields(i, ["name"]), id: safeNum(i.id), price: safeNum(i.price), qty: safeNum(i.qty), ...numFields(i, ["listPrice"]) }));
+
+function cleanOrder(d, id) {
+  const { serverTime, ...o } = d;
+  const t = isObj(o.totals) ? o.totals : {};
+  const items = itemList(o.items).map((i) => ({ ...i, options: asText(i.options) }));
+  const out = {
+    ...o, items,
+    id: asText(id || o.id),
+    createdAt: asDate(o.createdAt, serverTime),
+    status: Object.keys(ORDER_STATUSES).includes(o.status) ? o.status : "new",
+    customer: { ...textFields(o.customer, ["name", "email", "uid"]), phone: phoneText(o.customer?.phone) },
+    address: textFields(o.address, ["gov", "city", "street", "notes"]),
+    shipping: { ...textFields(o.shipping, ["method", "label"]), cost: safeNum(o.shipping?.cost) },
+    payment: textFields(o.payment, ["method", "label"]),
+    totals: { ...t, ...Object.fromEntries(["subtotal", "shipping", "discount", "total"].map((k) => [k, safeNum(t[k])])) },
+  };
+  if (o.updatedAt !== undefined) out.updatedAt = asDate(o.updatedAt, serverTime);
+  if (o.bundles !== undefined) out.bundles = (Array.isArray(o.bundles) ? o.bundles : []).filter(isObj).map((b) => ({ ...textFields(b, ["name"]), ...numFields(b, ["id", "sets", "amount"]) }));
+  if (o.preorder) out.preorder = isObj(o.preorder) ? { ...o.preorder, ...numFields(o.preorder, ["days", "pct", "deposit"]) } : null;
+  if (out.payment.deposit !== undefined) out.payment.deposit = safeNum(out.payment.deposit);
+  ["promo", "source", "video", "heardFrom"].forEach((k) => { if (o[k] !== undefined && o[k] !== null) out[k] = asText(o[k]); });
+  // ناقصه حاجة أساسية: يفضل ظاهر، وفحص الطلب بينبّه عليه
+  if (!Array.isArray(o.items) || !items.length || items.length !== o.items.length || !isObj(o.address) || !isObj(o.shipping) || !isObj(o.payment)) out.incomplete = true;
+  return out;
+}
+// سجل واحد فيه حاجة غريبة مايوقفش الباقي
+const cleanAll = (docs, clean) => docs.flatMap((d) => { try { return [clean(d.data(), d.id)]; } catch (err) { console.warn("skipped record", d.id, err); return []; } });
+
 const firebaseOrders = {
   async col() {
     await loadFirebase(["auth", "firestore"]);
@@ -86,7 +129,7 @@ const firebaseOrders = {
     let stop = () => {};
     Promise.all([this.col(), ensureCustomerAuth()]).then(([col, u]) => {
       stop = col.where("customer.uid", "==", u.uid).onSnapshot(
-        (snap) => onData(snap.docs.map((d) => { const { serverTime, ...o } = d.data(); return o; }).filter((o) => !phone || o.customer.phone === phone)),
+        (snap) => onData(cleanAll(snap.docs, cleanOrder).filter((o) => !phone || o.customer.phone === phone)),
         onError
       );
     }, onError);
@@ -96,7 +139,7 @@ const firebaseOrders = {
     let stop = () => {};
     this.col().then((col) => {
       stop = col.orderBy("createdAt", "desc").limit(500).onSnapshot(
-        (snap) => onData(snap.docs.map((d) => { const { serverTime, ...o } = d.data(); return o; })),
+        (snap) => onData(cleanAll(snap.docs, cleanOrder)),
         onError
       );
     }, onError);

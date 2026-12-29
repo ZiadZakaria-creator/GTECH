@@ -11,7 +11,7 @@ const cartsStore = USE_FIREBASE
         let stop = () => {};
         loadFirebase(["auth", "firestore"]).then(() => {
           stop = firebase.firestore().collection("carts").onSnapshot(
-            (snap) => onData(snap.docs.map((d) => ({ ...d.data(), uid: d.id }))), onError);
+            (snap) => onData(cleanAll(snap.docs, cleanCart)), onError);
         }, onError);
         return () => stop();
       },
@@ -33,6 +33,11 @@ const cartsStore = USE_FIREBASE
         document.dispatchEvent(new Event("localcarts"));
       },
     };
+
+function cleanCart(d, uid) {
+  return { ...textFields(d, ["name", "email", "source"]), phone: phoneText(d.phone), uid, total: safeNum(d.total), updatedAt: asDate(d.updatedAt),
+    ...(d.remindedAt ? { remindedAt: asDate(d.remindedAt) } : {}), items: itemList(d.items).map((i) => ({ ...i, opts: asText(i.opts) })) };
+}
 
 let allCarts = [];
 let cartsNotified = false;
@@ -61,7 +66,7 @@ function cartEmailHtml(c) {
   const rows = c.items.map((i) => `
     <tr>
       <td style="padding:10px 0;border-bottom:1px solid #eef1f6">${e(i.name)}${i.opts ? `<br><span style="color:#8a94a6;font-size:12px">${e(i.opts)}</span>` : ""}</td>
-      <td style="padding:10px 0;border-bottom:1px solid #eef1f6;color:#6b7589;white-space:nowrap" align="center">${i.qty} ×</td>
+      <td style="padding:10px 0;border-bottom:1px solid #eef1f6;color:#6b7589;white-space:nowrap" align="center">${safeNum(i.qty)} ×</td>
       <td style="padding:10px 0;border-bottom:1px solid #eef1f6;white-space:nowrap" align="left">${egp(i.price * i.qty)}</td>
     </tr>`).join("");
   return `

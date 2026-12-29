@@ -10,7 +10,7 @@ const alertsStore = USE_FIREBASE
         let stop = () => {};
         loadFirebase(["auth", "firestore"]).then(() => {
           stop = firebase.firestore().collection("alerts").onSnapshot(
-            (snap) => onData(snap.docs.map((d) => ({ ...d.data(), _id: d.id }))), onError);
+            (snap) => onData(cleanAll(snap.docs, (d, id) => ({ ...d, createdAt: asDate(d.createdAt), _id: id }))), onError);
         }, onError);
         return () => stop();
       },
