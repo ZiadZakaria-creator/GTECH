@@ -9,7 +9,7 @@ const reviewsStore = USE_FIREBASE
       watch(onData, onError) {
         loadFirebase(["auth", "firestore"]).then(() => {
           firebase.firestore().collection("reviews").onSnapshot(
-            (snap) => onData(snap.docs.map((d) => ({ ...d.data(), id: d.id }))), onError);
+            (snap) => onData(cleanAll(snap.docs, (d, id) => ({ ...d, createdAt: asDate(d.createdAt), id }))), onError);
         }, onError);
       },
       remove: (id) => firebase.firestore().collection("reviews").doc(id).delete(),

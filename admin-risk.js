@@ -117,6 +117,7 @@ function priceIssues(o) {
   const issues = [];
   const t = o.totals || {};
   const items = Array.isArray(o.items) ? o.items : [];
+  if (o.incomplete) issues.push("بيانات الطلب ناقصة أو مش مكتوبة صح، راجعه مع العميل قبل ما تأكده");
   const n = (v) => (typeof v === "number" && isFinite(v) ? v : NaN);
   const sum = items.reduce((s, i) => s + n(i.price) * n(i.qty), 0);
   if (items.some((i) => !Number.isInteger(i.qty) || i.qty < 1 || !(n(i.price) > 0))) issues.push("فيه منتج كميته أو سعره مش منطقي");

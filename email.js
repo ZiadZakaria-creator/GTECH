@@ -14,7 +14,7 @@ const EMAIL_STAGES = {
 const EMAIL_STEPS = ["new", "confirmed", "shipped", "delivered"];
 const EMAIL_STEP_LABELS = { new: "تم الاستلام", confirmed: "تم التأكيد", shipped: "خرج للتوصيل", delivered: "تم التوصيل" };
 
-const egp = (n) => Number(n).toLocaleString("en-US") + " ج.م";
+const egp = (n) => safeNum(n).toLocaleString("en-US") + " ج.م";
 const siteUrl = (page) => new URL(page, document.baseURI).href; // baseURI عشان لوحة التحكم (admin/) تطلع روابط المتجر صح
 
 function orderEmailHtml(order, status) {
@@ -34,7 +34,7 @@ function orderEmailHtml(order, status) {
   const rows = order.items.map((i) => `
     <tr>
       <td style="padding:10px 0;border-bottom:1px solid #eef1f6">${e(i.name)}${i.options ? `<br><span style="color:#8a94a6;font-size:12px">${e(i.options)}</span>` : ""}</td>
-      <td style="padding:10px 0;border-bottom:1px solid #eef1f6;color:#6b7589;white-space:nowrap" align="center">${i.qty} ×</td>
+      <td style="padding:10px 0;border-bottom:1px solid #eef1f6;color:#6b7589;white-space:nowrap" align="center">${safeNum(i.qty)} ×</td>
       <td style="padding:10px 0;border-bottom:1px solid #eef1f6;white-space:nowrap" align="left">${egp(i.price * i.qty)}</td>
     </tr>`).join("");
   return `
@@ -51,7 +51,7 @@ function orderEmailHtml(order, status) {
       <p style="margin:14px 0 0;padding:12px 14px;background:#f5f8fd;border-radius:10px;font-size:14px">
         رقم الطلب: <b style="direction:ltr;unicode-bidi:embed">${e(order.id)}</b><br>
         الدفع: ${e(order.payment.label)} · الشحن: ${e(order.shipping.label)}${order.preorder ? `<br>
-        حجز مسبق: العربون <b>${egp(transferAmount(order))}</b>، والباقي عند الاستلام <b>${egp(order.totals.total - transferAmount(order))}</b>، وبيوصل خلال ${order.preorder.days} يوم من وصول العربون` : ""}
+        حجز مسبق: العربون <b>${egp(transferAmount(order))}</b>، والباقي عند الاستلام <b>${egp(order.totals.total - transferAmount(order))}</b>، وبيوصل خلال ${safeNum(order.preorder.days)} يوم من وصول العربون` : ""}
       </p>
     </td></tr>
     <tr><td style="padding:10px 24px">

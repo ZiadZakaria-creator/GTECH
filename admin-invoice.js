@@ -37,7 +37,7 @@ function invoiceHtml(o) {
   const c = o.customer || {};
   const a = o.address || {};
   const t = o.totals || {};
-  const egp = (n) => `${Number(n || 0).toLocaleString("en-US")}<span class="inv__cur"> ج.م</span>`;
+  const egp = (n) => `${safeNum(n).toLocaleString("en-US")}<span class="inv__cur"> ج.م</span>`;
   const created = new Date(o.createdAt);
   const date = created.toLocaleDateString("ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" });
   const paid = o.payment?.status === "paid";
@@ -117,7 +117,7 @@ function invoiceHtml(o) {
           <td class="n">${k + 1}</td>
           <td><b>${escapeHtml(i.name)}</b>${i.options ? `<small>${escapeHtml(i.options)}</small>` : ""}${Number(i.id) > 0 ? `<small>كود المنتج ${Number(i.id)}</small>` : ""}</td>
           <td class="w">${war ? `<span class="inv__war ${none ? "is-none" : ""}">${escapeHtml(war)}</span>` : "—"}</td>
-          <td class="q">${i.qty}</td>
+          <td class="q">${safeNum(i.qty)}</td>
           <td class="m">${egp(i.price)}</td>
           <td class="m"><b>${egp(i.price * i.qty)}</b></td>
         </tr>`;

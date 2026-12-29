@@ -27,8 +27,10 @@ const waLink = (text, phone = WHATSAPP) => `https://wa.me/${phone}?text=${encode
 
 // اللغة جاية من i18n.js (لوحة التحكم مش بتحمّله فبتفضل عربي)
 const LOCALE = typeof IS_EN !== "undefined" && IS_EN ? "en-GB" : "ar-EG";
-const fmt = (n) => (LOCALE === "ar-EG" ? n.toLocaleString("ar-EG") + " ج.م" : n.toLocaleString("en-US") + " EGP");
-const num = (n) => n.toLocaleString(LOCALE === "ar-EG" ? "ar-EG" : "en-US");
+// الناتج رقم دايماً: أي قيمة مش رقم بتبقى صفر
+const safeNum = (v) => { const n = typeof v === "number" || typeof v === "string" ? Number(v) : 0; return Number.isFinite(n) ? n : 0; };
+const fmt = (n) => (LOCALE === "ar-EG" ? safeNum(n).toLocaleString("ar-EG") + " ج.م" : safeNum(n).toLocaleString("en-US") + " EGP");
+const num = (n) => safeNum(n).toLocaleString(LOCALE === "ar-EG" ? "ar-EG" : "en-US");
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const toLatinDigits = (s) => s.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
