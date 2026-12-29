@@ -2489,6 +2489,8 @@ html[dir="ltr"] .hp__bg { background: linear-gradient(260deg, var(--pa), var(--p
   .hp__name { font-size: .74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hp__title { font-size: clamp(1.3rem, 6.6cqi, 1.75rem); line-height: 1.35; margin: 2px 0 0; }
   .hp__price { font-size: 1.25rem; }
+  .hp__dots { justify-content: flex-end; padding-inline-end: 8px; } .hp__dot { width: 27px; } .hp__dot[aria-pressed="true"] { width: 40px; } .hp__dot[aria-pressed="true"]::before { width: 28px; } /* ناحية المنتج، عشان ماتركبش على الزرار */
+  html[lang="en"] .hp__title { font-size: clamp(1.02rem, 5.2cqi, 1.4rem); }
   .hp__cta { margin-top: 6px; } .hp__cta .btn { padding: 9px 20px; font-size: .92rem; min-height: 40px; } .hp__cta .btn--ghost { display: none; }
   .hp__h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; } /* مكتوبة في الشريط اللي فوق */
 }

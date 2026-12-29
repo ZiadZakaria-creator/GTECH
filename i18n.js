@@ -1164,7 +1164,11 @@ if (IS_EN) {
     if (!AR_RE.test(v) || SKIP.has(n.parentNode?.nodeName)) return;
     const t = v.trim();
     const out = tr(t);
-    if (out !== t) n.nodeValue = v.replace(t, out);
+    if (out === t) return;
+    // اختيار من غير value: قيمته هي كلامه، فلازم تفضل عربي بعد الترجمة (الكود بيقارن بالعربي)
+    const o = n.parentNode;
+    if (o?.nodeName === "OPTION" && !o.hasAttribute("value")) o.setAttribute("value", t);
+    n.nodeValue = v.replace(t, out);
   };
   const doEl = (el) => {
     if (el.closest?.("[data-no-i18n]")) return;

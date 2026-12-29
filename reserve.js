@@ -63,7 +63,7 @@ function rsRenderPay() {
 
 function rsRenderGov() {
   const cur = rsForm.elements.gov.value;
-  rsForm.elements.gov.innerHTML = `<option value="">اختار المحافظة</option>` + GOVERNORATES.filter((g) => deliversTo(g.name)).map((g) => `<option>${g.name}</option>`).join("");
+  rsForm.elements.gov.innerHTML = `<option value="">اختار المحافظة</option>` + GOVERNORATES.filter((g) => deliversTo(g.name)).map((g) => `<option value="${g.name}">${g.name}</option>`).join("");
   rsForm.elements.gov.value = cur;
 }
 

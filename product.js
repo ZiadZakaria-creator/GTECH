@@ -211,7 +211,6 @@ function renderDetail(p) {
   const off = discount(p);
   const lowStock = p.stock <= 5;
   const soldOut = !inStock(p);
-  const delivery = new Date(Date.now() + 2 * 86400000).toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long" });
   // تكلفة الشحن للمحافظات اللي بنوصّلها (القاهرة والجيزة) — بتظهر في صفحة المنتج عشان مفيش مفاجآت في الطلب
   const shipRates = Object.entries((typeof shippingSettings !== "undefined" && shippingSettings.rates) || {})
     .filter(([g, r]) => (typeof DELIVERY_ONLY === "undefined" || !DELIVERY_ONLY.length || DELIVERY_ONLY.includes(g)) && r != null)
@@ -334,7 +333,7 @@ function renderDetail(p) {
 
         <div class="pd__perks">
           <div><span>💵</span><p>${reserve ? `عربون <b>${fmt(reserveDeposit(p))}</b> والباقي عند الاستلام` : "الدفع <b>عند الاستلام</b> — ادفع لما يوصلك"}</p></div>
-          <div><span>🚚</span><p><b>${shipText}</b> للقاهرة والجيزة${reserve ? "" : ` · متوقع ${delivery}`}</p></div>
+          <div><span>🚚</span><p><b>${shipText}</b> للقاهرة والجيزة${soldOut ? "" : " · خلال 2-4 أيام عمل"}</p></div>
           <div><span>🛡️</span><p>${hasWarranty(p) ? `ضمان لمدة <b>${esc(warrantyText(p))}</b>` : warrantyText(p) ? "المنتج ده <b>من غير ضمان</b>" : `الضمان: <b>${WARRANTY_ASK}</b>`}</p></div>
           <div><span>🔄</span><p><a href="policies.html#returns">استرجاع أو استبدال خلال <b>14 يوم</b></a></p></div>
         </div>

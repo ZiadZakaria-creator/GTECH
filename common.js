@@ -215,8 +215,8 @@ function addBundle(id, qty = 1) {
     if (typeof track === "function") track("add_to_cart", { items: [{ id: p.id, name: p.name, price: p.price, qty }] });
   });
   renderCart();
-  toast(`🎁 اتضاف "${b.name}" للسلة — وفّرت ${fmt(bundleFull(b) - bundlePrice(b))}`);
   if ($("#cart")) openCart(true);
+  toast(`🎁 اتضاف "${b.name}" للسلة — وفّرت ${fmt(bundleFull(b) - bundlePrice(b))}`);
 }
 
 function renderCart() {
@@ -408,6 +408,7 @@ $("#cartItems").addEventListener("click", (e) => {
 function openCart(open) {
   $("#cart").classList.toggle("open", open);
   $("#overlay").classList.toggle("show", open);
+  if (open) $("#toast")?.classList.add("toast--top"); // رسالة لسه ظاهرة ماتغطيش «إتمام الشراء»
 }
 $("#cartBtn").addEventListener("click", () => openCart(true));
 $("#cartClose").addEventListener("click", () => openCart(false));

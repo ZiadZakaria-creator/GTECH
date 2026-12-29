@@ -42,7 +42,7 @@ const ASK_STOP = new Set("انا عايز عاوز عايزه عاوزه محت�
 
 // أسماء بتتكتب بالعربي أو بأرقام رومانية: بنوحّدها في السؤال وفي اسم المنتج
 const ASK_WORDS = { "كلاود": "cloud", "ستينجر": "stinger", "ستنجر": "stinger", "هيرو": "hero", "برو": "pro", "ليبرتي": "liberty", "اولا": "aula", "كليب": "clip", "سليم": "slim", "باسبورت": "passport", "سامسونج": "samsung", "كروشيال": "crucial", "كروشال": "crucial", "سيجيت": "seagate", "iii": "3", "ii": "2" };
-const askNorm = (s) => searchNorm(toLatinDigits(String(s || ""))).replace(/[؟?!،,.:;"'()\[\]{}|\\/–—+-]/g, " ").replace(/(^|\s)جي ?(\d{3})/g, "$1g$2").replace(/(^|\s)كي ?(\d{3})/g, "$1k$2").replace(/(جي تي (ايه|اي)|جاتا|\bgta) ?(6|vi\b|سته)/g, "gta vi").replace(/جي تي (ايه|اي)(?=\s|$)|جاتا/g, "gta").split(/\s+/).map((w) => ASK_WORDS[w] || w).join(" ").trim();
+const askNorm = (s) => searchNorm(toLatinDigits(String(s || ""))).replace(/[؟?!،,.:;"'()\[\]{}|\\/–—+-]/g, " ").replace(/(^|\s)جي ?(\d{3})/g, "$1g$2").replace(/(^|\s)كي ?(\d{3})/g, "$1k$2").replace(/(جي تي (ايه|اي)|جاتا|\bgta) ?(6|vi\b|سته)/g, "gta vi").replace(/جي تي (ايه|اي)(?=\s|$)|جاتا/g, "gta").replace(/جي بي ال/g, "jbl").split(/\s+/).map(brandWord).map((w) => ASK_WORDS[w] || w).join(" ").trim();
 const askHay = (p) => askNorm(`${p.name} ${p.brand || ""} ${p.specs?.["الموديل"] || ""}`);
 const askFull = (p) => askNorm(`${p.name} ${p.brand || ""} ${Object.values(p.specs || {}).join(" ")} ${(p.highlights || []).join(" ")}`);
 

@@ -119,6 +119,19 @@
   </main>
 
   <script>
+    // اللي مختار إنجليزي في المتجر يشوف الصفحة دي إنجليزي برضه (نفس مفتاح i18n.js، من غير ما نحمّل ملف الترجمة كله)
+    (function(){
+      try{ if(localStorage.getItem("gtech-lang")!=="en") return; }catch(e){ return; }
+      var T={"كل سيت-أب الجيمنج بتاعك":"Your whole gaming setup","في متجر واحد":"in one store","💵 الدفع عند الاستلام":"💵 Cash on delivery","🚚 القاهرة والجيزة":"🚚 Cairo & Giza",
+        "✅ ماركات أصلية":"✅ Original brands","تصفّح المتجر كله":"Browse the whole store","اطلب أو اسأل على واتساب":"Order or ask on WhatsApp","تسوّق حسب القسم":"Shop by category",
+        "كيبوردات":"Keyboards","ماوسات":"Mice","سماعات":"Headsets","دراعات":"Controllers","تخزين":"Storage","GTECH MASR · إكسسوارات جيمنج وكمبيوتر أصلية":"GTECH MASR · Original gaming and PC accessories","←":"→",
+        "روابط المتجر":"Store links","الأقسام":"Categories","تابعنا":"Follow us","تيك توك":"TikTok","إنستجرام":"Instagram","يوتيوب":"YouTube","فيسبوك":"Facebook","واتساب":"WhatsApp"};
+      document.documentElement.lang="en"; document.documentElement.dir="ltr";
+      document.title="GTECH MASR | Your whole gaming setup in one place";
+      var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+      while((n=w.nextNode())){ var k=n.nodeValue.trim(); if(T[k]) n.nodeValue=n.nodeValue.replace(k,T[k]); }
+      document.querySelectorAll("[aria-label]").forEach(function(el){ var v=T[el.getAttribute("aria-label")]; if(v) el.setAttribute("aria-label",v); });
+    })();
     // نحافظ على مصدر الزيارة (utm_source) على كل روابط المتجر عشان لوحة التحكم تعرف إن الزائر جه من تيك توك/البايو
     (function(){
       try{
