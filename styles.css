@@ -1812,8 +1812,8 @@ h1, h2, h3 { text-wrap: balance; }
   .setup-item { padding: 10px; }
   .setup-item__price { font-size: 1.05rem; }
   .setup-item__swap .btn { font-size: .8rem; }
-  /* شريط الإجمالي سطر واحد، وسايب مكان لزرار واتساب العائم على اليمين */
-  .setup-bar { flex-wrap: nowrap; padding: 10px 12px; padding-inline-start: 76px; }
+  /* شريط الإجمالي سطر واحد، وسايب مكان لزرار واتساب العائم على الشمال (في العربي والإنجليزي) */
+  .setup-bar { flex-wrap: nowrap; padding: 10px 12px 10px 76px; }
   .setup-bar b { font-size: 1.15rem; }
   .setup-bar #setupLeft { display: none; }
   .setup-bar div { flex: none; white-space: nowrap; }

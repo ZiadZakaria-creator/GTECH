@@ -1,10 +1,17 @@
 // ============ صفحة المقارنة ============
 const cmpIds = new URLSearchParams(location.search).get("ids");
-if (cmpIds) {
-  // رابط مقارنة متشارك: ?ids=1,2,3
-  compareList = cmpIds.split(",").map(Number).filter((id) => findProduct(id)).slice(0, COMPARE_MAX);
+// رابط مقارنة متشارك: ?ids=1,2,3. أول زيارة المنتجات بتوصل بعد الصفحة، فاللينك بيستنى لحد ما توصل
+let cmpWaiting = !!cmpIds;
+function applyCmpLink() {
+  if (!cmpWaiting) return;
+  const wanted = [...new Set(cmpIds.split(",").map(Number))];
+  const found = wanted.filter((id) => findProduct(id));
+  if (catalogLoaded || found.length === wanted.length) cmpWaiting = false;
+  if (!found.length) return;
+  compareList = found.slice(0, COMPARE_MAX);
   store.set("gtech-compare", compareList);
 }
+applyCmpLink();
 
 function cmpRow(label, cells, { key = label, html = false } = {}) {
   const vals = cells.map((c) => (c === undefined || c === null || c === "" ? "—" : c));
@@ -73,6 +80,6 @@ $("#diffOnly").addEventListener("change", renderCompare);
 $("#addToCompare").addEventListener("change", (e) => {
   if (e.target.value) toggleCompare(+e.target.value);
 });
-document.addEventListener("comparechange", renderCompare);
-document.addEventListener("productschange", renderCompare);
+document.addEventListener("comparechange", () => { cmpWaiting = false; renderCompare(); }); // العميل عدّل بنفسه
+document.addEventListener("productschange", () => { applyCmpLink(); renderCompare(); });
 renderCompare();
