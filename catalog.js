@@ -71,11 +71,19 @@ const daysTxt = (n) => (n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n
 // ============ البحث: نفس المنطق في اقتراحات الهيدر وفي قايمة المنتجات ============
 // كل كلمة بيكتبها العميل لازم تكون موجودة (بأي ترتيب) في الاسم أو الماركة أو القسم، ومن غير حساسية للهمزات والتاء المربوطة
 const searchNorm = (s) => String(s || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[\u064B-\u0652ـ]/g, "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-const SEARCH_ALIASES = [[/^(هيدفون|هدفون|هيد فون|headset|headphones?)$/, "سماع"], [/^(سماعه|سماعات)$/, "سماع"], [/^(كونترولر|controller|دراعات)$/, "دراع"], [/^(ايربودز|اير|earbuds?|airpods?)$/, "ايربودز"], [/^(كيبوردات|keyboards?|لوحه)$/, "كيبورد"], [/^(ماوسات|mouse|mice|موس)$/, "ماوس"], [/^(هاردات|hard|hdd)$/, "هارد"], [/^(speakers?|سبيكرات)$/, "سبيكر"], [/^(مايكات|microphone|mic|ميكروفون)$/, "مايك"]];
-const searchHay = (p) => searchNorm(`${p.name} ${p.brand || ""} ${categories[p.cat] || ""}`);
+const SEARCH_ALIASES = [[/^(هيدفون|هدفون|هيد فون|headset|headphones?)$/, "سماع"], [/^(سماعه|سماعات)$/, "سماع"], [/^(كونترولر|controller|دراعات)$/, "دراع"], [/^(ايربودز|اير|earbuds?|airpods?)$/, "ايربودز"], [/^(كيبوردات|keyboards?|لوحه)$/, "كيبورد"], [/^(ماوسات|mouse|mice|موس)$/, "ماوس"], [/^(هاردات|hard|hdd)$/, "هارد"], [/^(speakers?|سبيكرات)$/, "سبيكر"], [/^(مايكات|microphone|mic|ميكروفون)$/, "مايك"],
+  // الكلمة نفسها أو معناها (أسماء زي "Red Switch" مكتوبة إنجليزي)
+  [/^(wireless|وايرلس)$/, ["wireless", "لاسلك"]], [/^white$/, ["white", "ابيض"]], [/^black$/, ["black", "اسود"]], [/^red$/, ["red ", "احمر"]], [/^blue$/, ["blue", "ازرق"]], [/^pink$/, ["pink", "بينك"]], [/^mechanical$/, ["mechanical", "ميكانيكال"]], [/^bluetooth$/, ["bluetooth", "بلوتوث"]]];
+// أسماء تانية بيكتبها الناس لنفس الحاجة
+const SEARCH_MORE = [[/بلايستيشن 5/, "ps5 ps 5"], [/بلايستيشن 4/, "ps4 ps 4"], [/بلايستيشن/, "playstation بلاي ستيشن"], [/gta vi/, "gta 6 gta6 جي تي ايه جاتا"], [/اكس بوكس/, "xbox"]];
+const searchHay = (p) => {
+  const en = typeof IS_EN !== "undefined" && IS_EN && typeof tr === "function" ? `${tr(p.name)} ${tr(categories[p.cat] || "")}` : "";
+  const hay = searchNorm(`${p.name} ${p.brand || ""} ${categories[p.cat] || ""} ${en}`);
+  return `${hay} ${SEARCH_MORE.filter(([re]) => re.test(hay)).map((x) => x[1]).join(" ")} `;
+};
 function productMatcher(query) {
   const words = searchNorm(query).split(/\s+/).filter(Boolean).map((w) => SEARCH_ALIASES.find(([re]) => re.test(w))?.[1] || w);
-  return (p) => { if (!words.length) return true; const hay = searchHay(p); return words.every((w) => hay.includes(w)); };
+  return (p) => { if (!words.length) return true; const hay = searchHay(p); return words.every((w) => (Array.isArray(w) ? w.some((x) => hay.includes(x)) : hay.includes(w))); };
 }
 // الخصم بيتكتب بالجنيه ("وفّر 350 ج.م") مش بالنسبة: أوضح للعميل وأصدق من نسبة كبيرة
 const productTag = (p) => p.tag || (discount(p) ? (typeof IS_EN !== "undefined" && IS_EN ? `Save ${num(p.old - p.price)} EGP` : `وفّر ${num(p.old - p.price)} ج.م`) : "");

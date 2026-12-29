@@ -655,7 +655,7 @@ const I18N_EN = {
 "0 ج.م": "0 EGP",
 "إتمام الشراء": "Checkout",
 "GTECH MASR الرئيسية": "GTECH MASR home",
-"ابحث عن ماوس، كيبورد، هارد، شاشة…": "Search for a mouse, keyboard, hard drive, monitor…",
+"ابحث عن ماوس، كيبورد، هارد، سماعة…": "Search for a mouse, keyboard, hard drive, headset…",
 "بحث": "Search",
 "المفضلة": "Wishlist",
 "القائمة": "Menu",

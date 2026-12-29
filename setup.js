@@ -141,8 +141,7 @@ $("#setupGrid").addEventListener("click", (e) => {
 $("#setupAdd").addEventListener("click", () => {
   const ids = activeSlots().map((s) => combo[s.key]).filter(Boolean);
   ids.forEach((id) => {
-    const item = cart.find((i) => i.id === id && !i.opts);
-    item ? item.qty++ : cart.push({ id, qty: 1, opts: "" });
+    putInCart(findProduct(id), 1);
   });
   renderCart();
   if (typeof track === "function") track("add_to_cart", { items: ids.map((id) => ({ ...findProduct(id), qty: 1 })) });

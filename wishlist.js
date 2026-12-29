@@ -19,8 +19,7 @@ $("#allToCart").addEventListener("click", () => {
   wishlist.forEach((id) => {
     const p = findProduct(id);
     if (!p || !isForSale(p) || !inStock(p)) return;
-    const item = cart.find((i) => i.id === id && !i.opts);
-    item ? item.qty++ : cart.push({ id, qty: 1, opts: "" });
+    putInCart(p, 1);
   });
   renderCart();
   toast(`🛒 تم نقل ${num(wishlist.length)} منتج للسلة`);

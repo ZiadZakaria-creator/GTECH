@@ -6,7 +6,9 @@ const grid = $("#productsGrid");
 
 // ============ الفلاتر المتقدمة ============
 // السعر، الماركة، الرام، المساحة، المتوفر بس، والترتيب
-const filters = { min: "", max: "", brands: new Set(), ram: new Set(), storage: new Set(), inStockOnly: false, sort: "" };
+const filters = { min: "", max: "", brands: new Set(), ram: new Set(), storage: new Set(), inStockOnly: false, onSale: false, sort: "" };
+// منتجات مختارة بالرقم (./?ids=88.83): «شوف الباقي» في السيرش الذكي بيفتح نفس اللي عدّه بالظبط
+let pickIds = params.has("ids") ? new Set(params.get("ids").split(".").map(Number).filter(Boolean)) : null;
 
 const lastNumber = (str) => { const m = String(str).match(/[\d.]+(?!.*[\d.])/); return m ? Number(m[0]) : null; };
 // "12 جيجا رام" ← 12 جيجا
@@ -48,7 +50,7 @@ const inFilter = (p) => filter === "all" || p.cat === filter || (CAT_GROUPS[filt
 
 function baseList() {
   const hit = productMatcher(query);
-  return shopProducts().filter((p) => inFilter(p) && hit(p));
+  return shopProducts().filter((p) => inFilter(p) && hit(p) && (!pickIds || pickIds.has(p.id)));
 }
 
 function applyFilters(list) {
@@ -59,7 +61,7 @@ function applyFilters(list) {
     (!filters.brands.size || filters.brands.has(p.brand.toUpperCase())) &&
     (!filters.ram.size || ramValues(p).some((v) => filters.ram.has(v))) &&
     (!filters.storage.size || storageValues(p).some((v) => filters.storage.has(v))) &&
-    (!filters.inStockOnly || inStock(p))
+    (!filters.inStockOnly || inStock(p)) && (!filters.onSale || discount(p) > 0)
   );
   const sorters = {
     "price-asc": (a, b) => a.price - b.price,
@@ -72,7 +74,7 @@ function applyFilters(list) {
 }
 
 const activeFilterCount = () =>
-  (filters.min ? 1 : 0) + (filters.max ? 1 : 0) + filters.brands.size + filters.ram.size + filters.storage.size + (filters.inStockOnly ? 1 : 0);
+  (filters.min ? 1 : 0) + (filters.max ? 1 : 0) + filters.brands.size + filters.ram.size + filters.storage.size + (filters.inStockOnly ? 1 : 0) + (filters.onSale ? 1 : 0);
 
 function chipGroup(title, key, values) {
   if (values.length < 2 && !filters[key].size) return "";
@@ -111,6 +113,7 @@ function renderFilterPanel(list) {
     ${chipGroup("المساحة", "storage", storages)}
     <div class="fp-foot">
       <label class="fp-switch"><input type="checkbox" id="fpStock" ${filters.inStockOnly ? "checked" : ""}/> <span>المتوفر بس</span></label>
+      <label class="fp-switch"><input type="checkbox" id="fpSale" ${filters.onSale ? "checked" : ""}/> <span>عليها خصم</span></label>
       <button type="button" class="link-btn" data-clear-filters ${activeFilterCount() ? "" : "hidden"}>امسح الفلاتر</button>
     </div>`;
   if (focused === "fpMin" || focused === "fpMax") {
@@ -122,7 +125,7 @@ function renderFilterPanel(list) {
 
 // ============ شرايط المنتجات ============
 // أول ما الصفحة تفتح (من غير قسم ولا بحث ولا فلتر) بتظهر شرايط بتتسحب بدل شبكة كل المنتجات
-let showAll = params.has("cat") || params.has("q") || params.has("max");
+let showAll = params.has("cat") || params.has("q") || params.has("max") || !!pickIds;
 // لينك مباشر لصفحة "تحت سعر معين": ./?max=500#products
 const BUDGET = 500;
 if (params.has("max")) { filters.max = String(Number(toLatinDigits(params.get("max"))) || BUDGET); filters.sort = "price-asc"; }
@@ -165,7 +168,7 @@ function newShelf(fresh) {
       </div>
       <div class="nw__stage" id="nwStage">${top.map((p, i) => `
         <article class="nw__card" data-nw="${i}" style="${posterColors(p)}">
-          <a class="nw__link" href="${productUrl(p.id)}"><span class="nw__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy" draggable="false">` : `<span class="nw__photo">${productVisual(p)}</span>`}</span><b dir="rtl">${escapeHtml(p.name)}</b></a>
+          <a class="nw__link" href="${productUrl(p.id)}"><span class="nw__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy" draggable="false">` : `<span class="nw__photo">${productVisual(p)}</span>`}</span><b dir="${NAME_DIR}">${escapeHtml(p.name)}</b></a>
           <span class="nw__buy"><em>${fmt(p.price)}</em><button type="button" class="nw__add" data-add="${p.id}">أضف للسلة</button></span>
         </article>`).join("")}
       </div>
@@ -247,12 +250,18 @@ $("#shelves").addEventListener("click", (e) => {
   if (!allBtn) return;
   const key = allBtn.dataset.shelfAll;
   showAll = true;
-  if (key === "deals") { filters.sort = "discount"; $("#sortSel").value = "discount"; setFilter("all"); }
-  else if (key === "new") { filters.sort = "newest"; $("#sortSel").value = "newest"; setFilter("all"); }
+  if (key === "deals") { showDeals(); }
+  else if (key === "new") { filters.onSale = false; filters.sort = "newest"; $("#sortSel").value = "newest"; setFilter("all"); }
   else if (key === "budget") { filters.max = String(BUDGET); filters.sort = "price-asc"; $("#sortSel").value = "price-asc"; setFilter("all"); }
   else setFilter(key);
   $("#products").scrollIntoView({ behavior: "smooth" });
 });
+// نفس العدد المكتوب على الزرار: المتوفر اللي عليه خصم بس
+function showDeals() {
+  Object.assign(filters, { onSale: true, inStockOnly: true, min: "", max: "", sort: "discount" });
+  $("#sortSel").value = "discount";
+  setFilter(QUICK_CAT && categories[QUICK_CAT] ? QUICK_CAT : "all");
+}
 $("#showAllBtn").addEventListener("click", () => {
   showAll = true;
   renderProducts();
@@ -277,7 +286,7 @@ function renderProducts() {
   $("#filterCount").hidden = !count;
   $("#filterCount").textContent = num(count);
   const use = useOf(filter);
-  $("#filterResult").innerHTML = shelves ? "" : `${use ? `<b>${use.icon} ${use.title}</b> · ` : ""}<span>${num(list.length)} منتج</span>`;
+  $("#filterResult").innerHTML = shelves ? "" : `${pickIds ? "<b>اختيارات السيرش الذكي</b> · " : ""}${use ? `<b>${use.icon} ${use.title}</b> · ` : ""}<span>${itemsTxt(list.length)}</span>`;
   $$("[data-clear-filters]").forEach((b) => { b.hidden = !count; });
   renderFilterPanel(base);
 }
@@ -294,6 +303,7 @@ $("#filterPanel").addEventListener("change", (e) => {
   const t = e.target;
   if (t.dataset.facet) filters[t.dataset.facet][t.checked ? "add" : "delete"](t.value);
   else if (t.id === "fpStock") filters.inStockOnly = t.checked;
+  else if (t.id === "fpSale") filters.onSale = t.checked;
   else return;
   renderProducts();
 });
@@ -306,13 +316,14 @@ $("#filterPanel").addEventListener("input", (e) => {
 });
 document.addEventListener("click", (e) => {
   if (!e.target.closest("[data-clear-filters]")) return;
-  Object.assign(filters, { min: "", max: "", inStockOnly: false });
+  Object.assign(filters, { min: "", max: "", inStockOnly: false, onSale: false });
   ["brands", "ram", "storage"].forEach((k) => filters[k].clear());
   renderProducts();
 });
 
-function setFilter(value) {
+function setFilter(value, first = false) {
   filter = value;
+  if (!first) pickIds = null;
   syncTabs();
   renderProducts();
 }
@@ -385,10 +396,10 @@ function moveInk(animate = true) {
   catBar.style.setProperty("--tc", color);
   if (!animate) requestAnimationFrame(() => ink.classList.remove("no-anim"));
 }
-function scrollActiveTab() {
+function scrollActiveTab(animate) {
   const t = tabsTrack.querySelector(".tab.active");
   if (!t || tabsTrack.scrollWidth <= tabsTrack.clientWidth) return;
-  tabsTrack.scrollTo({ left: t.offsetLeft - (tabsTrack.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
+  tabsTrack.scrollTo({ left: t.offsetLeft - (tabsTrack.clientWidth - t.offsetWidth) / 2, behavior: animate ? "smooth" : "instant" });
 }
 function updateCatArrows() {
   const over = tabsTrack.scrollWidth > tabsTrack.clientWidth + 2;
@@ -402,7 +413,8 @@ function syncTabs(animate = true) {
   $$(".tab").forEach((t) => { t.classList.toggle("active", t.dataset.filter === filter); t.setAttribute("aria-selected", String(t.dataset.filter === filter)); });
   $$("#hcats .hcat").forEach((c) => c.classList.toggle("is-on", c.dataset.jump === filter));
   moveInk(animate);
-  scrollActiveTab();
+  updateCatArrows(); // الأسهم بتغيّر عرض الشريط، فلازم تظهر قبل ما نحسب المكان
+  scrollActiveTab(animate);
   updateCatArrows();
 }
 tabsTrack.addEventListener("scroll", updateCatArrows, { passive: true });
@@ -438,6 +450,7 @@ document.addEventListener("click", (e) => {
   if (!el) return;
   e.preventDefault();
   showAll = true;
+  filters.onSale = false;
   query = $("#searchInput").value = ""; // اختار قسم: البحث القديم مايفضلش شغال فوقه ويطلّع "لا توجد منتجات"
   setFilter(el.dataset.filter || el.dataset.jump);
   $("#products").scrollIntoView({ behavior: "smooth" });
@@ -445,6 +458,7 @@ document.addEventListener("click", (e) => {
 
 $("#searchInput").addEventListener("input", (e) => {
   query = e.target.value;
+  pickIds = null;
   if (query) setFilter("all");
   else renderProducts();
 });
@@ -505,7 +519,7 @@ function renderQuick() {
   cards.forEach((c) => {
     const n = quickList(c.dataset.quick).length;
     c.hidden = !n;
-    c.querySelector("small").textContent = `${num(n)} ${n >= 3 && n <= 10 ? "منتجات" : "منتج"}`;
+    c.querySelector("small").textContent = itemsTxt(n);
   });
   const usable = cards.filter((c) => !c.hidden);
   $("#quick").hidden = !usable.length;
@@ -519,7 +533,7 @@ function renderQuick() {
   row.innerHTML = varied(list).slice(0, FAN_MAX).map((p, i) => `
     <a class="fcard" href="${productUrl(p.id)}" style="--i:${i}">
       <span class="fcard__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : `<span class="fcard__photo">${productVisual(p)}</span>`}</span>
-      <b dir="rtl">${escapeHtml(p.name)}</b>
+      <b dir="${NAME_DIR}">${escapeHtml(p.name)}</b>
       <span class="fcard__price">${fmt(p.price)}</span>
     </a>`).join("");
   row.scrollLeft = 0;
@@ -535,10 +549,11 @@ $("#quickChips")?.addEventListener("click", (e) => {
 });
 $("#quickAll")?.addEventListener("click", () => {
   showAll = true;
-  if (quickMax) { filters.max = quickMax; filters.sort = "price-desc"; }
-  else filters.sort = "discount";
-  $("#sortSel").value = filters.sort;
-  setFilter("all");
+  if (quickMax) {
+    Object.assign(filters, { max: quickMax, min: "", onSale: false, inStockOnly: true, sort: "price-desc" });
+    $("#sortSel").value = filters.sort;
+    setFilter(QUICK_CAT && categories[QUICK_CAT] ? QUICK_CAT : "all");
+  } else showDeals();
   $("#products").scrollIntoView({ behavior: "smooth" });
 });
 renderQuick();
@@ -616,7 +631,7 @@ if (location.hash === "#products" && "ResizeObserver" in window) {
 document.addEventListener("productschange", renderProducts);
 
 reveal(".section__head, .offer, .mini-offer, .newsletter, .feature");
-setFilter(filter);
+setFilter(filter, true);
 
 // ============ شريط تتبع الطلب ============
 // بيظهر للعميل اللي داخل وعنده طلب شغال، وبيتحدث لوحده لما حالته تتغير

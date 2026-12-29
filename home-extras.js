@@ -42,7 +42,7 @@ function renderMostViewed() {
   $("#mostViewedRow").innerHTML = list.map((p, i) => `
     <a class="mvc" href="${productUrl(p.id)}"><i>${num(i + 1)}</i>
       <span class="mvc__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : productVisual(p)}</span>
-      <b dir="rtl">${escapeHtml(p.name)}</b><span class="mvc__price">${fmt(p.price)}</span>
+      <b dir="${NAME_DIR}">${escapeHtml(p.name)}</b><span class="mvc__price">${fmt(p.price)}</span>
     </a>`).join("");
 }
 
@@ -75,7 +75,7 @@ function renderGamePicks() {
       <button type="button" class="gw__head" data-game="${g.key}" aria-expanded="${on}" aria-controls="gw-${g.key}"><b dir="auto">${escapeHtml(g.name)}</b><small>${escapeHtml(g.sub)}</small><span class="gw__peek">${gamePic(g.kit[0])}</span></button>
       <div class="gw__body" id="gw-${g.key}">
         <div class="gw__kit">${g.kit.map((p) => `
-          <a href="${productUrl(p.id)}"><span>${gamePic(p)}</span><b dir="rtl">${escapeHtml(p.name)}</b><i>${fmt(p.price)}</i></a>`).join("")}
+          <a href="${productUrl(p.id)}"><span>${gamePic(p)}</span><b dir="${NAME_DIR}">${escapeHtml(p.name)}</b><i>${fmt(p.price)}</i></a>`).join("")}
         </div>
         ${g.note && g.kit.some((p) => p.cat === "games") ? `<p class="gw__note">${escapeHtml(g.note)}</p>` : ""}
         <div class="gw__buy">
@@ -243,7 +243,9 @@ $("#cmBtn")?.addEventListener("click", () => {
   const prev = cmBest(), record = secs > 0 && (!prev || secs < prev);
   if (record) store.set(CM_KEY, Number(secs.toFixed(1)));
   const tail = record ? (prev ? ` · 🏆 كسرت رقمك (${oneDec(prev)} ث)!` : " · 🏆 ده رقمك القياسي… اكسره") : prev && secs ? ` · رقمك القياسي ${oneDec(prev)} ثانية` : "";
-  $("#cmHint").textContent = (cmEsc ? `هرب منك ${cmTimes(cmEsc)}${secs ? ` في ${oneDec(secs)} ثانية` : ""}… بس مسكته 💪` : "إيدك سريعة… مسكته من أول مرة ⚡") + tail;
+  if (SITE_EN) $("#cmHint").textContent = (cmEsc ? `It escaped ${num(cmEsc)} time${cmEsc === 1 ? "" : "s"}${secs ? ` in ${oneDec(secs)} seconds` : ""}, but you caught it 💪` : "Fast hands, caught on the first try ⚡")
+    + (record ? (prev ? ` · 🏆 You beat your ${oneDec(prev)} s record!` : " · 🏆 That is your record, now beat it") : prev && secs ? ` · Your record is ${oneDec(prev)} seconds` : "");
+  else $("#cmHint").textContent = (cmEsc ? `هرب منك ${cmTimes(cmEsc)}${secs ? ` في ${oneDec(secs)} ثانية` : ""}… بس مسكته 💪` : "إيدك سريعة… مسكته من أول مرة ⚡") + tail;
   const res = $("#cmRes");
   res.hidden = false;
   res.innerHTML = `
@@ -337,7 +339,7 @@ function renderBrands() {
   $("#shopBrandsRow").innerHTML = live.map((p, i) => `
     <a class="bxp" href="${productUrl(p.id)}" style="--i:${i}">
       <span class="bxp__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : `<span class="bxp__photo">${productVisual(p)}</span>`}</span>
-      <b dir="rtl">${escapeHtml(p.name)}</b><i>${fmt(p.price)}</i>
+      <b dir="${NAME_DIR}">${escapeHtml(p.name)}</b><i>${fmt(p.price)}</i>
     </a>`).join("");
   $("#shopBrandsRow").scrollLeft = 0;
   const all = $("#shopBrandsAll");
@@ -374,7 +376,7 @@ function renderEq(keep = false) {
     const p = findProduct(eqCombo[s.key]);
     return `
       <div class="eq__item" style="${posterColors(p)}">
-        <a href="${productUrl(p.id)}"><span class="eq__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : `<span class="gw__photo">${productVisual(p)}</span>`}</span><b dir="rtl">${escapeHtml(p.name)}</b><em>${fmt(p.price)}</em></a>
+        <a href="${productUrl(p.id)}"><span class="eq__img">${cutout(p) ? `<img src="${cutout(p)}" alt="" loading="lazy">` : `<span class="gw__photo">${productVisual(p)}</span>`}</span><b dir="${NAME_DIR}">${escapeHtml(p.name)}</b><em>${fmt(p.price)}</em></a>
         ${eqFits(s).length > 1 ? `<button type="button" data-eq-swap="${s.key}" aria-label="بدّل ${s.label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/></svg>بدّل</button>` : ""}
       </div><i class="eq__op" aria-hidden="true">${i < 2 ? "+" : "="}</i>`;
   }).join("") + `

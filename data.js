@@ -51,7 +51,7 @@ const GAME_PICKS = [
 
 // فيديوهات «شاشة العرض» في الرئيسية: id = رقم المنتج. الفيديو من غير صوت، والنسخة بالصوت على تيك توك (url)
 const PRODUCT_VIDEOS = [
-  { id: 95, title: "HyperX Cloud III S", line: "أنا و Cloud III S بعد التجربة", src: "videos/cloud3s-review.mp4", cover: "videos/cloud3s-review-cover.jpg", url: "https://www.tiktok.com/@gtech_masr/video/7707021164748557575" },
+  { id: 95, title: "HyperX Cloud III S", line: "أنا و Cloud III S بعد التجربة", src: "videos/cloud3s-review-2.mp4", cover: "videos/cloud3s-review-cover.jpg", url: "https://www.tiktok.com/@gtech_masr/video/7707021164748557575" },
   { id: 27, title: "Logitech G305", line: "رأيي بصراحة بعد التجربة", src: "videos/g305-review.mp4", cover: "videos/g305-review-cover.jpg", url: "https://www.tiktok.com/@gtech_masr/video/7700935018549366068" },
   { id: 99, title: "AULA HERO 75 HE", line: "أغلى كيبورد عندنا، يستاهل؟", src: "videos/hero75he-review.mp4", cover: "videos/hero75he-review-cover.jpg", url: "https://www.tiktok.com/@gtech_masr/video/7705535904777112839" },
 ];
@@ -166,6 +166,6 @@ let products = DEFAULT_PRODUCTS;
 // ضيف هنا بس فيديو اتصوّر فعلاً للمنتج ده (id من الكتالوج). icon: true لو الغلاف مفيهوش علامة تشغيل
 const REVIEW_VIDEOS = {
   27: { src: "videos/g305-review.mp4", poster: "videos/g305-review-cover.jpg", by: "زياد", tiktok: "https://www.tiktok.com/@gtech_masr/video/7700935018549366068" },
-  95: { src: "videos/cloud3s-review.mp4", poster: "videos/cloud3s-review-cover.jpg", icon: true, by: "زياد", tiktok: "https://www.tiktok.com/@gtech_masr/video/7707021164748557575" },
+  95: { src: "videos/cloud3s-review-2.mp4", poster: "videos/cloud3s-review-cover.jpg", icon: true, by: "زياد", tiktok: "https://www.tiktok.com/@gtech_masr/video/7707021164748557575" },
   99: { src: "videos/hero75he-review.mp4", poster: "videos/hero75he-review-cover.jpg", icon: true, by: "زياد", tiktok: "https://www.tiktok.com/@gtech_masr/video/7705535904777112839" },
 };

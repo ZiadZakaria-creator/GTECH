@@ -242,9 +242,7 @@ function reorder(o) {
     const p = findProduct(i.id);
     if (!p || !isForSale(p) || !inStock(p)) { missing++; continue; }
     const opts = i.options || "";
-    const line = cart.find((c) => c.id === p.id && (c.opts || "") === opts);
-    line ? (line.qty += i.qty) : cart.push({ id: p.id, qty: i.qty, opts });
-    added++;
+    putInCart(p, i.qty, opts) || inCart(p.id) ? added++ : missing++;
   }
   if (!added) return toast("😔 منتجات الطلب ده مش متاحة دلوقتي");
   renderCart();
