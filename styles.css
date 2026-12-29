@@ -791,6 +791,7 @@ html body .toast.toast--top.show { transform: translate(-50%, 0); }
   .checkout-page.co-btn-visible .co-bar { transform: translateY(110%); }
   .checkout-page { padding-bottom: 76px; }
   .checkout-page .wa-float { display: none; } /* بيغطي الخانات، وواتساب موجود تحت زرار الطلب */
+  .reserve-page:has(#rsView:not([hidden])) .wa-float { display: none; } /* نفس الحكاية وفورم الحجز مفتوح. بترجع بعد الحجز، وواتساب في آخر الصفحة */
   .checkout-page .toast { bottom: 92px; }
 }
 
