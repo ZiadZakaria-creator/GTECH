@@ -547,9 +547,9 @@ function bindDetail(p) {
   const add = () => {
     const opts = selectedOptions();
     if (canReserve(p)) return void (location.href = `reserve.html?id=${p.id}&q=${qty}${opts ? `&o=${encodeURIComponent(opts)}` : ""}`);
-    addToCart(p.id, qty, opts); // الباقة ليها رسالتها وبتفتح السلة لوحدها
+    const got = addToCart(p.id, qty, opts); // الباقة ليها رسالتها وبتفتح السلة لوحدها
     const item = !p.bundle && cart.find((i) => i.id === p.id && (i.opts || "") === opts);
-    if (item && inStock(p)) toast(item.qty > qty
+    if (item && got === qty) toast(item.qty > qty
       ? `✅ "${p.name}" اتضاف، وبقى منه ${num(item.qty)} في السلة. افتح السلة وأكّد طلبك`
       : `✅ "${p.name}" اتضاف للسلة. افتح السلة وأكّد طلبك`);
   };

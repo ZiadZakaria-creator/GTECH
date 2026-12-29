@@ -5,10 +5,40 @@ const productUrl = (id) => (FIREBASE_CONFIG ? `p/${id}.html` : `product.html?id=
 
 let cart = store.get("gtech-cart", []); // بيتفلتر تحت في pruneCart (بعد فك أي منتج باقة لقطعه)
 
+// أول زيارة من جهاز جديد: المنتجات لسه بتتحمّل، فالسلة المتحفظة بتستنى هنا لحد ما توصل (من غيرها كانت بتتمسح)
+let heldCart = null;
+// المتاح يتضاف من منتج = المخزون ناقص اللي في السلة منه (بكل اختياراته)
+const inCart = (id) => cart.reduce((s, i) => s + (i.id === id ? i.qty : 0), 0);
+const cartRoom = (p) => Math.max(0, (p.stock ?? 20) - inCart(p.id));
+const roomMsg = (p) => (p.stock === 1 ? "دي آخر قطعة عندنا، وهي في سلتك بالفعل" : `المتاح عندنا دلوقتي ${num(p.stock)} بس، وكلهم في سلتك`);
+// أي إضافة للسلة بتعدّي من هنا عشان مايتطلبش أكتر من الموجود. بترجّع العدد اللي اتضاف فعلاً
+function putInCart(p, qty, opts = "") {
+  const n = Math.min(qty, cartRoom(p));
+  if (n < 1) return 0;
+  const line = cart.find((i) => i.id === p.id && (i.opts || "") === opts);
+  line ? (line.qty += n) : cart.push({ id: p.id, qty: n, opts });
+  return n;
+}
+// المخزون قل بعد ما العميل حط في السلة: بنظبط الكمية ونقوله
+function fitCartToStock() {
+  const left = {};
+  let cut = false;
+  cart.forEach((i) => {
+    const p = findProduct(i.id);
+    if (!p || !inStock(p)) return; // اللي خلص خالص: صفحة الدفع بتقول للعميل يشيله
+    left[i.id] ??= p.stock ?? 20;
+    const n = Math.min(i.qty, left[i.id]);
+    if (n < i.qty) { i.qty = n; cut = true; }
+    left[i.id] -= n;
+  });
+  cart = cart.filter((i) => i.qty > 0);
+  return cut;
+}
+
 // رابط التذكير بالسلة المتروكة بيرجّع المنتجات: ?cart=رقم.كمية.الاختيارات,...
-(() => {
+function readCartLink() {
   const param = new URLSearchParams(location.search).get("cart");
-  if (!param) return;
+  if (!param || !products.length) return;
   param.split(",").forEach((part) => {
     const [id, qty] = part.split(".", 2).map(Number);
     const opts = part.split(".").slice(2).join(".").slice(0, 120);
@@ -18,7 +48,9 @@ let cart = store.get("gtech-cart", []); // بيتفلتر تحت في pruneCart 
     else cart.push({ id, qty: Math.min(qty, 20), opts });
   });
   history.replaceState(null, "", location.pathname + location.hash);
-})();
+}
+if (products.length) readCartLink();
+else { heldCart = cart; cart = []; }
 // لو منتج باقة دخل السلة قبل الربط: بيتفك لقطعه (عشان المخزون والخصم يتحسبوا على القطع)
 const unpackBundleItems = () => {
   if (typeof BUNDLES === "undefined") return;
@@ -77,7 +109,11 @@ const cardSpec = (h) => {
   const s = String(h).split(/\s[–-]\s|[،(]/)[0].trim();
   return s.includes(":") ? (/^\d/.test(s) ? s.split(":")[0].trim() : "") : s;
 };
-const cardSpecs = (p) => [...new Set((p.highlights || []).map(cardSpec).filter((h) => h.length > 3 && h.length <= 24))].slice(0, 2);
+const SITE_EN = typeof IS_EN !== "undefined" && IS_EN;
+// في الإنجليزي: المواصفة اللي مالهاش ترجمة مابتظهرش (بدل كارت نصه عربي ونصه إنجليزي)
+const cardSpecs = (p) => [...new Set((p.highlights || []).map(cardSpec).filter((h) => h.length > 3 && h.length <= 24).map((h) => (SITE_EN ? tr(h) : h)).filter((h) => !SITE_EN || !/[\u0600-\u06FF]/.test(h)))].slice(0, 2);
+const NAME_DIR = SITE_EN ? "auto" : "rtl"; // اسم المنتج: في الإنجليزي القص «…» لازم يبقى في آخر الاسم مش في أوله
+const itemsTxt = (n) => (n === 1 ? "منتج واحد" : n === 2 ? "منتجين" : `${num(n)} ${n >= 3 && n <= 10 ? "منتجات" : "منتج"}`);
 function productCard(p, i = 0) {
   const url = productUrl(p.id);
   const live = inStock(p);
@@ -171,10 +207,11 @@ const bundleTotal = (items = cart) => bundleDiscounts(items).reduce((s, d) => s 
 function addBundle(id, qty = 1) {
   const b = BUNDLES.find((x) => x.id === id);
   if (!b || !bundleAvailable(b)) return toast("الباكدج ده مش متاح دلوقتي");
+  const short = b.items.map(findProduct).find((p) => cartRoom(p) < qty);
+  if (short) return toast(roomMsg(short));
   b.items.forEach((pid) => {
     const p = findProduct(pid);
-    const item = cart.find((i) => i.id === pid && !i.opts);
-    item ? (item.qty += qty) : cart.push({ id: pid, qty, opts: "" });
+    putInCart(p, qty);
     if (typeof track === "function") track("add_to_cart", { items: [{ id: p.id, name: p.name, price: p.price, qty }] });
   });
   renderCart();
@@ -248,6 +285,7 @@ function renderCart() {
 
   if (cart.some((i) => i.qty >= 5)) $("#cartItems").insertAdjacentHTML("beforeend", '<p class="cart-bulk">بتطلب كمية؟ <a href="business.html">ابعتلنا القايمة ونرد عليك بسعر الكمية</a></p>');
 
+  if (heldCart) return; // المنتجات لسه ماوصلتش: مانكتبش سلة فاضية فوق سلة العميل
   store.set("gtech-cart", cart);
   document.dispatchEvent(new Event("cartchange"));
 }
@@ -313,11 +351,12 @@ function addToCart(id, qty = 1, opts = "") {
   if (!p || !isForSale(p)) return toast("المنتج ده مش متاح دلوقتي");
   if (p.bundle) return addBundle(p.bundle, qty); // منتج باقة: القطع نفسها بتنزل في السلة بخصم الباقة
   if (!inStock(p)) return toast("😔 المنتج ده نفد من المخزون");
-  const item = cart.find((i) => i.id === id && (i.opts || "") === opts);
-  item ? (item.qty += qty) : cart.push({ id, qty, opts });
+  const got = putInCart(p, qty, opts);
+  if (!got) return toast(roomMsg(p));
   renderCart();
-  if (typeof track === "function") track("add_to_cart", { items: [{ id: p.id, name: p.name, price: p.price, qty }] });
-  toast(`✅ تمت إضافة "${findProduct(id).name}" للسلة`);
+  if (typeof track === "function") track("add_to_cart", { items: [{ id: p.id, name: p.name, price: p.price, qty: got }] });
+  toast(got < qty ? `✅ اتضاف ${num(got)} بس، وده كل المتاح عندنا دلوقتي` : `✅ تمت إضافة "${findProduct(id).name}" للسلة`);
+  return got;
 }
 
 function toggleWish(id) {
@@ -357,7 +396,8 @@ $("#cartItems").addEventListener("click", (e) => {
   const q = e.target.closest("[data-qty]");
   const r = e.target.closest("[data-remove]");
   if (q) {
-    const item = cart[+q.dataset.qty];
+    const item = cart[+q.dataset.qty], p = findProduct(item.id);
+    if (+q.dataset.d > 0 && !cartRoom(p)) return toast(roomMsg(p));
     item.qty += +q.dataset.d;
     if (item.qty < 1) cart.splice(+q.dataset.qty, 1);
   }
@@ -822,10 +862,14 @@ const headerSpace = () => header.offsetHeight + (header.classList.contains("head
     document.documentElement.style.setProperty("--hdr", `${headerSpace()}px`);
   }, { passive: true });
 }
-$("#menuToggle").addEventListener("click", () => nav.classList.toggle("open"));
-nav.addEventListener("click", (e) => {
-  if (e.target.closest("a")) nav.classList.remove("open");
-});
+const menuToggle = $("#menuToggle");
+const setMenu = (on) => { nav.classList.toggle("open", on); menuToggle.setAttribute("aria-expanded", String(on)); };
+menuToggle.setAttribute("aria-controls", "nav");
+setMenu(false);
+menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("click", (e) => { if (nav.classList.contains("open") && !nav.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented && nav.classList.contains("open")) { setMenu(false); menuToggle.focus(); } });
 
 // ============ عروض Epic المجانية (p/epic.json بيتبني مع كل نشر — tools/free-games.mjs) ============
 // العرض بيختفي لوحده أول ما ميعاده يخلص، ولو اللعبة اللي بعدها بدأت والملف لسه ماتحدّثش بتبقى mystery
@@ -872,7 +916,7 @@ async function epicOffers() {
   }
   btn.addEventListener("click", () => set(panel.hidden));
   document.addEventListener("click", (e) => { if (!panel.hidden && (!box.contains(e.target) || e.target.closest(".navm a"))) set(false); });
-  box.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
+  box.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); set(false); btn.focus(); } });
   addEventListener("scroll", () => { if (header.classList.contains("header--slim")) set(false); }, { passive: true });
   if (/\/(test|free-games|original|typing)\.html$/.test(location.pathname)) btn.classList.add("is-on");
 })();
@@ -912,9 +956,10 @@ async function epicOffers() {
     if (q.length < 2) return close();
     const first = searchNorm(q).split(/\s+/)[0];
     // المتاح الأول، وبعده اللي اسمه بيبدأ بالكلمة
-    const list = shopProducts().filter(productMatcher(q)).sort((a, b) => inStock(b) - inStock(a) || searchNorm(b.name).startsWith(first) - searchNorm(a.name).startsWith(first));
+    const label = (p) => (en ? tr(p.name) : p.name), starts = (p) => searchNorm(label(p)).startsWith(first);
+    const list = shopProducts().filter(productMatcher(q)).sort((a, b) => inStock(b) - inStock(a) || starts(b) - starts(a));
     if (!list.length) return show("list", `<p class="search__none">${t("مالقيناش", "No results for")} «${escapeHtml(q)}»</p><a class="search__all" href="${waLink(t(`السلام عليكم، بدوّر على: ${q}`, `Hi, I am looking for: ${q}`))}" target="_blank" rel="noopener">${t("اسألنا عليه على واتساب", "Ask us on WhatsApp")}</a>`);
-    show("list", list.slice(0, 6).map((p) => `<a class="sres${inStock(p) ? "" : " sres--out"}" href="product.html?id=${p.id}"><img ${imageAttrs(p.images?.[0] || "")} alt="" width="52" height="52" /><span><b>${escapeHtml(p.name)}</b><small>${escapeHtml(p.brand || "")}</small></span><strong>${inStock(p) ? fmt(p.price) : t("خلص", "Sold out")}</strong></a>`).join("")
+    show("list", list.slice(0, 6).map((p) => `<a class="sres${inStock(p) ? "" : " sres--out"}" href="product.html?id=${p.id}"><img ${imageAttrs(p.images?.[0] || "")} alt="" width="52" height="52" /><span><b>${escapeHtml(label(p))}</b><small>${escapeHtml(p.brand || "")}</small></span><strong>${inStock(p) ? fmt(p.price) : t("خلص", "Sold out")}</strong></a>`).join("")
       + `<button type="submit" class="search__all">${t("شوف كل النتايج", "See all results")} (${num(list.length)})</button>`);
   }
   catsBtn.addEventListener("click", () => (mode === "cats" ? close() : showCats()));
@@ -1155,9 +1200,16 @@ renderCart();
 
 // لما المنتجات تتحدث من لوحة التحكم: شيل من السلة أي منتج اتشال واحسب بالأسعار الجديدة
 document.addEventListener("productschange", () => {
+  if (heldCart && products.length) { cart = [...heldCart, ...cart]; heldCart = null; readCartLink(); }
   pruneCart();
   renderCart();
   renderCompareTray();
+});
+// المخزون الأكيد وصل: لو السلة فيها أكتر منه بنظبطها ونقول للعميل
+document.addEventListener("catalogloaded", () => {
+  if (!products.length || !fitCartToStock()) return;
+  renderCart();
+  toast("عدّلنا الكمية في سلتك على المتاح عندنا دلوقتي");
 });
 
 renderCompareTray();
@@ -1202,7 +1254,7 @@ async function pullAccount() {
       if (line) line.qty = Math.max(line.qty, Math.min(it.qty, 20));
       else { cart.push({ id: it.id, qty: Math.min(it.qty, 20), opts }); added++; }
     }
-    if (added) { pruneCart(); renderCart(); }
+    if (added || fitCartToStock()) { pruneCart(); fitCartToStock(); renderCart(); }
     const wish = (d.wish || []).filter((id) => findProduct(id) && !wishlist.includes(id));
     if (wish.length) {
       wishlist = [...wishlist, ...wish];
@@ -1375,7 +1427,7 @@ function bestSetup(slots, budget) {
 // كذا منتج في السلة بضغطة واحدة. اللي موجود في السلة قبل كده مابيتكررش
 function addKit(ids, name = "العدّة نزلت") {
   const ok = ids.filter((id) => { const p = findProduct(id); return p && isForSale(p) && inStock(p); });
-  const fresh = ok.filter((id) => !cart.some((i) => i.id === id));
+  const fresh = ok.filter((id) => !inCart(id));
   fresh.forEach((id) => cart.push({ id, qty: 1, opts: "" }));
   if (fresh.length) {
     renderCart();

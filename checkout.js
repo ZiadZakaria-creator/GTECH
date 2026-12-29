@@ -160,6 +160,7 @@ form.addEventListener("submit", (e) => {
     bad[0].scrollIntoView({ behavior: "smooth", block: "center" });
     return toast("⚠️ راجع البيانات المطلوبة");
   }
+  if (fitCartToStock()) { renderCart(); return toast("عدّلنا الكمية في سلتك على المتاح عندنا دلوقتي"); }
   const soldOut = cart.map((i) => findProduct(i.id)).find((p) => !inStock(p));
   if (soldOut) return toast(`😔 "${soldOut.name}" نفد من المخزون، شيله من السلة وكمّل`);
   placeOrder();

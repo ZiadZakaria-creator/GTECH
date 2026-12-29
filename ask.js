@@ -14,9 +14,9 @@ const ASK_CATS = [
   ["board", /مازر ?بورد|مذر ?بورد|motherboard|بورده/, "مازربورد", (p) => p.cat === "pcparts"],
 ];
 // حاجات الناس بتسأل عليها ومش بنبيعها دلوقتي (لو اتضافت في الكتالوج، السيرش بيلاقي المنتج نفسه الأول)
-const ASK_NOT_SOLD = [[/شاشه|شاشات|monitor/, "شاشات"], [/كارت ?شاشه|كروت شاشه|\b(rtx|gtx|rx) ?\d{3,4}/, "كروت شاشة"], [/رامات|(^|\s)رام(\s|$)|\bram\b/, "رامات"], [/كرسي|chair/, "كراسي جيمنج"], [/موبايل|ايفون|iphone|سامسونج s\d/, "موبايلات"], [/بروسيسور|معالج|ryzen|core i\d/, "بروسيسورات لوحدها"], [/كيسه|case\b/, "كيسات"], [/راوتر|router/, "راوترات"]];
+const ASK_NOT_SOLD = [[/كارت ?(ال)?شاشه|كروت ?(ال)?شاشه|\b(rtx|gtx|rx) ?\d{3,4}/, "كروت شاشة"], [/شاشه|شاشات|monitor/, "شاشات"], [/رامات|(^|\s)رام(\s|$)|\bram\b/, "رامات"], [/كرسي|chair/, "كراسي جيمنج"], [/موبايل|ايفون|iphone|سامسونج s\d/, "موبايلات"], [/بروسيسور|معالج|ryzen|core i\d/, "بروسيسورات لوحدها"], [/كيسه|case\b/, "كيسات"], [/راوتر|router/, "راوترات"]];
 const ASK_LAPTOP = /لابتوب|لاب توب|(^|\s)(ال)?لاب(\s|$)|laptop|legion|loq|ideapad|yoga|thinkpad|victus|omen|pavilion|inspiron|latitude|vostro|alienware|\btuf\b|\brog\b|zephyrus|vivobook|zenbook|katana|gf63|cyborg|nitro|predator|aspire|macbook|ماك ?بوك|\bg15\b|\bv15\b/;
-const ASK_GAMES = [["fps", /فالورانت|فالو|valorant|\bcs ?2?\b|كاونتر|ببجي|بابجي|pubg|شوتر|call of duty|كود/], ["fc", /فيفا|fifa|\bfc\b|كوره/], ["fortnite", /فورت ?نايت|fortnite/], ["gta", /\bgta\b|جي تي ايه|جاتا/]];
+const ASK_GAMES = [["fps", /فالورانت|فالو|valorant|\bcs ?2?\b|كاونتر|ببجي|بابجي|pubg|شوتر|call of duty|\bcod\b|(كول|كود) (اوف|اف)/], ["fc", /فيفا|fifa|\bfc\b|كوره/], ["fortnite", /فورت ?نايت|fortnite/], ["gta", /\bgta\b/]];
 const ASK_ATTRS = [
   ["لاسلكي", /لاسلك|وايرلس|wireless|من غير سلك/, (h) => /لاسلكي/.test(h)],
   ["سلكي", /(^|\s)سلكي|wired|بسلك/, (h) => /(^|\s)سلكي/.test(h) && !/لاسلكي/.test(h)],
@@ -34,14 +34,15 @@ const ASK_FAQ = [
   [/توصيل|شحن.*(كام|فين|لحد)|بتوصلوا|المحافظات|اسكندري|المنصوره|طنطا/, "التوصيل", () => `بنوصّل القاهرة والجيزة بس دلوقتي، خلال 2–4 أيام. وسعر الشحن بيظهرلك في صفحة الدفع قبل ما تأكد.`],
   [/ادفع|الدفع|كاش|فيزا|انستاباي|instapay/, "الدفع", () => `الدفع كاش لما الطلب يوصلك لحد باب البيت. ولو عايز تحوّل، الطرق المتاحة بتظهرلك في صفحة الدفع.`],
   [/استرجاع|ارجع|استبدال|مرتجع/, "الاسترجاع", () => `تقدر ترجّع المنتج خلال 14 يوم لو مش مناسبك. الشروط كلها في <a href="policies.html">صفحة السياسات</a>.`],
-  [/^(ال)?ضمان|مده الضمان/, "الضمان", () => `الضمان مختلف من منتج للتاني، ومكتوب في صفحة كل منتج. اكتب اسم المنتج هنا وهقولك ضمانه.`],
+  [/كود|كوبون|برومو|promo|coupon/, "أكواد الخصم", () => `مفيش كود خصم عام شغال دلوقتي. لو معاك كود من صانع محتوى، اكتبه في صفحة الدفع. والمنتجات اللي نازل سعرها فعلاً هتلاقيها في <a href="./#offers">عليها خصم دلوقتي</a>.`],
+  [/(^|\s)(ال)?ضمان/, "الضمان", () => `الضمان مختلف من منتج للتاني، ومكتوب في صفحة كل منتج. اكتب اسم المنتج هنا وهقولك ضمانه.`],
   [/تقسيط|قسط/, "التقسيط", () => `مفيش تقسيط على الموقع دلوقتي. الدفع كاش عند الاستلام أو تحويل.`],
 ];
 const ASK_STOP = new Set("انا عايز عاوز عايزه عاوزه محتاج محتاجه نفسي في مثلا ممكن لو سمحت حاجه بتاع بتاعه بتاعت اي ايه هو هي ده دي كل تفاصيل التفاصيل مواصفات سعر بكام كام عندكم عندك فيه من على ل عن الي اللي يكون تكون كويس كويسه حلو حلوه احسن افضل ارخص اغلي رشحلي ترشيح مناسب مناسبه لعبه العاب جيمنج gaming للجيمنج the a for best price تحت لحد اقل في حدود ميزانيه ميزانيتي معايا جنيه جم ج م الف و او ولا يركب بيركب بيقبل يقبل بياخد ينفع جهاز جهازي لابتوب لاب توب laptop".split(" "));
 
 // أسماء بتتكتب بالعربي أو بأرقام رومانية: بنوحّدها في السؤال وفي اسم المنتج
 const ASK_WORDS = { "كلاود": "cloud", "ستينجر": "stinger", "ستنجر": "stinger", "هيرو": "hero", "برو": "pro", "ليبرتي": "liberty", "اولا": "aula", "كليب": "clip", "سليم": "slim", "باسبورت": "passport", "سامسونج": "samsung", "كروشيال": "crucial", "كروشال": "crucial", "سيجيت": "seagate", "iii": "3", "ii": "2" };
-const askNorm = (s) => searchNorm(toLatinDigits(String(s || ""))).replace(/[؟?!،,.:;"'()\[\]{}|\\/–—+-]/g, " ").replace(/(^|\s)جي ?(\d{3})/g, "$1g$2").replace(/(^|\s)كي ?(\d{3})/g, "$1k$2").split(/\s+/).map((w) => ASK_WORDS[w] || w).join(" ").trim();
+const askNorm = (s) => searchNorm(toLatinDigits(String(s || ""))).replace(/[؟?!،,.:;"'()\[\]{}|\\/–—+-]/g, " ").replace(/(^|\s)جي ?(\d{3})/g, "$1g$2").replace(/(^|\s)كي ?(\d{3})/g, "$1k$2").replace(/(جي تي (ايه|اي)|جاتا|\bgta) ?(6|vi\b|سته)/g, "gta vi").replace(/جي تي (ايه|اي)(?=\s|$)|جاتا/g, "gta").split(/\s+/).map((w) => ASK_WORDS[w] || w).join(" ").trim();
 const askHay = (p) => askNorm(`${p.name} ${p.brand || ""} ${p.specs?.["الموديل"] || ""}`);
 const askFull = (p) => askNorm(`${p.name} ${p.brand || ""} ${Object.values(p.specs || {}).join(" ")} ${(p.highlights || []).join(" ")}`);
 
@@ -67,6 +68,7 @@ function askBudget(q, hasCat) {
 
 // أقرب منتج للكلام: رقم الموديل أهم من اسم البراند، واسم القسم لوحده مايكفيش
 function askProducts(q) {
+  q = q.replace(/(^|\s)(?:ps|playstation|بلاي ستيشن) ?(\d)?(?=\s|$)/g, (_, a, n) => `${a}بلايستيشن${n ? ` ${n}` : ""}`);
   const words = q.split(" ").filter((w) => (w.length > 1 || /\d/.test(w)) && !ASK_STOP.has(w) && !ASK_CATS.some(([k, re]) => re.test(w) && !/\d/.test(w)));
   if (!words.length) return { hits: [], words };
   const W = (w) => (/^\d$/.test(w) ? 1.4 : /\d/.test(w) ? 3 : /[a-z]/.test(w) ? 1.6 : 1.2), all = words.reduce((s, w) => s + W(w), 0);
@@ -125,6 +127,14 @@ function askAnswer(raw) {
   const lapHits = fitWords.length ? fitSearch(fitWords.join(" ")) : [];
   if (lapHits.length && lapHits.length <= 12 && !(top?.strong && top.s > .85)) return { type: "laptop", list: lapHits };
   const con = /ps ?5|بلايستيشن ?5|بلاي ?ستيشن ?5|سوني ?5/.test(q) ? "ps5" : /ps ?4|بلايستيشن ?4|بلاي ?ستيشن ?4/.test(q) ? "ps4" : /xbox|اكس ?بوكس/.test(q) ? "xbox" : "";
+  // الجهاز أو اللعبة نفسها: «PS5 Pro»، «GTA 6 بكام»
+  if (!cat && !askBudget(q, false)) {
+    const units = con === "ps5" && /جهاز|\bslim\b|\bpro\b/.test(q) ? shopProducts().filter((p) => p.cat === "consoles") : [];
+    const unit = units.find((p) => (/\bpro\b/.test(q) ? /pro/i : /slim/i).test(p.name)) || units[0];
+    if (unit) return { type: "product", p: unit, more: units.filter((p) => p !== unit) };
+    const gta = /\bgta( vi)?\b/.test(q) && shopProducts().find((p) => p.cat === "games" && /gta vi/i.test(p.name));
+    if (gta) return { type: "product", p: gta, more: (GAME_PICKS.find((g) => g.key === "gta")?.items || []).map(findProduct).filter((p) => p && p !== gta && isForSale(p) && inStock(p)) };
+  }
   if (con && (!cat || cat[0] === "storage") && !/جهاز|\bslim\b|\bpro\b/.test(q)) return { type: "console", kind: con };
   if (faq && !(top?.strong)) return { type: "faq", title: faq[1], html: faq[2]() };
   // منتج بعينه
@@ -136,7 +146,7 @@ function askAnswer(raw) {
   if (none && !cat) return { type: "none", what: none[1], q: raw };
   // ترشيح: قسم أو ميزانية أو لعبة أو براند
   const game = ASK_GAMES.find(([, re]) => re.test(q)), attrs = ASK_ATTRS.filter(([, re]) => re.test(q));
-  const brand = !top?.strong && hits.length ? hits.filter((h) => h.s >= .6).map((h) => h.p) : [];
+  const brand = !game && !top?.strong && hits.length ? hits.filter((h) => h.s >= .6).map((h) => h.p) : [];
   if (cat || budget || game || brand.length) return askPick({ cat, budget, game, attrs, brand, raw });
   if (hits.length && top.s >= .6) return { type: "product", p: top.p, more: hits.slice(1, 5).map((h) => h.p) };
   return { type: "none", what: "", q: raw };
@@ -147,17 +157,20 @@ function askPick({ cat, budget, game, attrs, brand, raw }) {
   let pool = shopProducts().filter((p) => inStock(p) && p.brand !== "GTECH" && (!cat || cat[3](p)) && (!brand.length || brand.includes(p)));
   if (!cat && picks) pool = pool.filter((p) => picks.items.includes(p.id));
   if (picks) { const g = pool.filter((p) => GAMING_RE.test(p.name) || picks.items.includes(p.id)); if (g.length) pool = g; }
+  // «سماعة جيمنج»: الجيمنج بس، مش أي إيربودز رخيص
+  const gaming = /جيمنج|gaming/.test(askNorm(raw)) && pool.some((p) => GAMING_RE.test(p.name));
+  if (gaming) pool = pool.filter((p) => GAMING_RE.test(p.name));
   const got = attrs.filter(([, , t]) => pool.some((p) => t(askFull(p)))), missed = attrs.filter((a) => !got.includes(a)).map((a) => a[0]);
   const strict = pool.filter((p) => got.every(([, , t]) => t(askFull(p))));
   const base = strict.length ? strict : pool;
   const fits = budget ? base.filter((p) => p.price <= budget) : base;
   if (!base.length) return { type: "none", what: cat?.[2] || "", q: raw };
   const rank = (p) => (picks?.items.includes(p.id) ? 2 : 0) + (budget ? p.price / budget : 0) * 1.4 + (REVIEW_VIDEOS[p.id] ? .5 : 0) + (typeof viewsOf === "function" ? Math.min(.6, viewsOf(p) / 200) : 0);
-  if (!fits.length) return { type: "pick", over: true, budget, cat, list: [...base].sort((a, b) => a.price - b.price).slice(0, 3), all: base.length, missed };
+  if (!fits.length) return { type: "pick", over: true, budget, cat, list: [...base].sort((a, b) => a.price - b.price).slice(0, 3), ids: base.map((p) => p.id), gaming, missed };
   const best = [...fits].sort((a, b) => rank(b) - rank(a)).slice(0, 3);
   const cheap = [...fits].sort((a, b) => a.price - b.price)[0];
   if (best.length === 3 && !best.includes(cheap) && !budget && !picks) best[2] = cheap;
-  return { type: "pick", budget, cat, game: picks, list: best, cheap: cheap.id, all: fits.length, find: cat && categories[cat[0]] ? "" : brand.length ? raw : cat?.[2] || "", attrs: got.map((a) => a[0]), missed };
+  return { type: "pick", budget, cat, game: picks, list: best, cheap: cheap.id, ids: fits.map((p) => p.id), gaming, attrs: got.map((a) => a[0]), missed };
 }
 
 // ============ الرد ============
@@ -229,12 +242,12 @@ const ASK_VIEW = {
       <p class="ask-note">${d ? `الأوفر: ${escapeHtml(lo.name.split(" – ")[0])}، أقل بـ ${fmt(d)}.` : "الاتنين بنفس السعر، فاختار على حسب المواصفات."}</p>
       <a class="ask-more" href="compare.html?ids=${a.id},${b.id}">المقارنة الكاملة</a>`;
   },
-  pick({ list, budget, cat, game, cheap, all, over, find, attrs = [], missed = [] }) {
-    const what = cat?.[2] || "اختيارات", t = [what, ...attrs, game ? `لـ ${game.name}` : "", budget && !over ? `لحد ${fmt(budget)}` : ""].filter(Boolean).join(" ");
+  pick({ list, budget, cat, game, cheap, ids, over, gaming, attrs = [], missed = [] }) {
+    const what = cat?.[2] || "اختيارات", t = [what, gaming ? "جيمنج" : "", ...attrs, game ? `لـ ${game.name}` : "", budget && !over ? `لحد ${fmt(budget)}` : ""].filter(Boolean).join(" ");
     return `<header><span class="ask-kind">ترشيح</span><h3>${escapeHtml(t)}</h3></header>
       ${over ? `<p class="ask-note">مفيش عندنا ${escapeHtml(what)} في حدود ${fmt(budget)} دلوقتي. دي أقرب حاجة:</p>` : missed.length ? `<p class="ask-note">مالقيناش ${escapeHtml(missed.join(" و"))} بالظبط، ودي أقرب اختيارات:</p>` : ""}
       <div class="ask-list">${list.map((p, i) => askRow(p, cardSpecs(p).join(" · "), over ? "" : i === 0 ? "ترشيحنا" : p.id === cheap ? "الأوفر" : "")).join("")}</div>
-      ${all > list.length ? `<a class="ask-more" href="./?${find ? `q=${encodeURIComponent(find)}` : cat && categories[cat[0]] ? `cat=${cat[0]}` : ""}${budget && !over ? `&max=${budget}` : ""}#products">شوف الباقي (${num(all)})</a>` : ""}`;
+      ${ids.length > list.length ? `<a class="ask-more" href="./?ids=${ids.join(".")}#products">شوفهم كلهم (${num(ids.length)})</a>` : ""}`;
   },
   tech({ t }) {
     const [, title, , ans, o = {}] = t, A = typeof ans === "string" ? { t: ans } : ans;
@@ -314,8 +327,15 @@ function askLog(raw, type) {
   // أمثلة بتتبدّل في الخانة طول ما العميل ماكتبش
   const EX = ["الألعاب بتقطّع عندي", "ماوس لاسلكي تحت 1500", "إيه الفرق بين SATA وNVMe؟", "لينوفو ليجون 5", "المايك مش شغال", "G305 ولا G309"];
   let k = 0;
-  input.placeholder = `مثلاً: ${EX[0]}`;
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!input.value && document.activeElement !== input && !document.hidden) input.placeholder = `مثلاً: ${EX[++k % EX.length]}`; }, 2800);
+  // على الموبايل بنعرض الأمثلة اللي بتكمّل في الخانة بس (من غير «مثلاً» ومن غير كلمة مقطوعة)
+  const pen = document.createElement("canvas").getContext("2d"), css = getComputedStyle(input);
+  pen.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+  const room = input.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) - 6;
+  const fits = (s) => pen.measureText(s).width <= room;
+  const pre = EX.every((x) => fits(`مثلاً: ${x}`)) ? "مثلاً: " : "";
+  const good = EX.filter((x) => fits(pre + x)), hints = good.length ? good : EX.slice(0, 1);
+  input.placeholder = pre + hints[0];
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!input.value && document.activeElement !== input && !document.hidden) input.placeholder = pre + hints[++k % hints.length]; }, 2800);
   // لينك مباشر: ./?ask=ليجون 5
   const deep = new URLSearchParams(location.search).get("ask");
   if (deep) document.addEventListener("catalogloaded", () => run(deep), { once: true });
