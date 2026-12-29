@@ -1,7 +1,14 @@
 # (برومبت الصوت بقى في prompt.py) الترجمة SRT + وصف يوتيوب بالفصول والمصادر
 import json
 A='https://rog.asus.com/uk/articles/guides/what-are-1-lows-how-to-monitor-and-fix-stutters-in-your-pc-games/'
-D={1:dict(t='ليه الجيم بيقطّع والـ FPS عالي؟ 5 أسباب وحلولهم',
+D={
+5:dict(t='رامة واحدة 16 ولا اتنين 8؟ الفرق بالأرقام، وتاخد إيه',
+ about='',say=[],dos={},
+ intro='سؤال جه من كومنت: لابتوب فيه كارت شاشة و16 جيجا، بس رامة واحدة، والجيم بيقطّع. الرامة التانية هتفرق؟ في أقل من 3 دقايق هتعرف الفرق في الألعاب، وإمتى الرامة التانية تستاهل، وإمتى توفّر فلوسك.',
+ src=[('تجربة 16 مقابل 8+8 على نفس اللابتوب (LaptopMedia)','https://laptopmedia.com/fr/analysis/gaming-on-dual-channel-vs-single-channel-ram-what-is-the-fps-difference/'),('الكارت المدمج وتأثير الرامة (Tom\'s Hardware)','https://www.tomshardware.com/reviews/raven-ridge-memory-scaling-benchmarks,5489.html'),('Single وDual Channel (Corsair)','https://www.corsair.com/de/zh/explorer/diy-builder/memory/is-one-stick-of-ram-enough-single-and-dual-channel-memory-explained'),('إزاي تتأكد إنهم Dual (CGDirector)','https://www.cgdirector.com/check-ram-dual-channel'),('أماكن الرامات (Corsair)','https://www.corsair.com/explorer/diy-builder/memory/which-ram-slots-should-i-use/')],
+ note='أرقام الألعاب من لابتوب Core i7-8750H وGTX 1660 Ti على رام DDR4-2667، وده متوسط الفريمات. جهازك ممكن يفرق أكتر أو أقل. سرعة 25.6 و51.2 جيجا أقصى رقم نظري لـ DDR4-3200.',q='افتح Task Manager: عندك Slots used كام؟ اكتبها مع نوع الكارت.',tags='#رامات #RAM #جيمنج #لابتوب_جيمنج #كمبيوتر #FPS #DualChannel #شرح #GTECH_MASR',
+ yt='رامات, single channel, dual channel, 16 جيجا رام, 8+8, رامة واحدة ولا اتنين, لابتوب جيمنج, fps, ddr4, cpu-z, شرح pc'),
+1:dict(t='ليه الجيم بيقطّع والـ FPS عالي؟ 5 أسباب وحلولهم',
  about='شرح تعليمي ليوتيوب: ليه اللعبة بتقطّع مع إن عدّاد الفريمات عالي. بيشرح زمن الصورة، ورقم 1% Low، وبعدها 5 أسباب، وكل سبب معاه علامته وحله.',
  say=['1% Low = «وان بيرسنت لو».','«الشيدرز» = Shaders، و«التكستشرز» = Textures.','FrameView = «فريم ڤيو»، وNVIDIA = «إنفيديا».'],
  dos={6:'سيب الجملة معلّقة، اللي بعدها بيكمّلها',7:'«وبعدين تنط» خفيفة',13:'سؤال، كأنك بتبدأ تحقيق',28:'اضغط على «ستين ثابتين»'},
