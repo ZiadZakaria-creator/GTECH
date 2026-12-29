@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "note": "سيجما و2B (عن طريق Qarenly) بيتحدّثوا أوتوماتيك مع كل نشر. الباقي من نتايج البحث. افتح اللينك واتأكد قبل ما تطبّق.",
  "trusted": [
   "Games2Egypt",
@@ -51,7 +51,20 @@
     "store": "Sigma",
     "price": 475,
     "url": "https://sigma-computer.com/en/item?id=aula-sc101-wireless-gaming-mouse-kbxidpe2f9lb",
-    "checked": "2026-11-11T00:06:23.442Z"
+    "checked": "2026-12-29"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 479,
+    "url": "https://www.amazon.eg/-/en/AULA-SC101-Bluetooth-Rechargeable-Ergonomic/dp/B0HBQN5VRF",
+    "note": "ظهر كمان بـ 433 في عرض",
+    "checked": "2026-12-29"
+   },
+   {
+    "store": "Noon",
+    "price": 479,
+    "note": "من صفحة القسم على نون",
+    "checked": "2026-12-29"
    }
   ],
   "16": [
@@ -295,6 +308,12 @@
     "price": 1199,
     "url": "https://sigma-computer.com/en/item?id=havit-kb922l-wired-black-jiuzi-red-switch-rgb-backlit-mechanical-gaming-keyboard-kb922l-bk-gt8dsm3j6spw",
     "checked": "2026-11-11T00:06:48.616Z"
+   },
+   {
+    "store": "Games World",
+    "price": 1199,
+    "url": "https://www.gamesworldegypt.com/havit-gamenote-kb922l-wired-black-(jiuzi-red-switch)-rgb-backlit-mechanical-gaming-keyboard-kb922l-bk",
+    "checked": "2026-12-29"
    }
   ],
   "32": [
@@ -466,14 +485,13 @@
     "store": "Sigma",
     "price": 3675,
     "url": "https://sigma-computer.com/en/item?id=hiksemi-wave-512gb-pcie-gen-3-nvme-m2-qgqoz4pylto7",
-    "checked": "2026-11-11T00:07:01.712Z"
+    "checked": "2026-12-29"
    },
    {
     "store": "Noon",
-    "price": 3888,
-    "url": "https://eg.pricena.com/ar/product/hiksemi-wave-p-512gb-nvme-pcie-3-0-m-2-ssd-price-in-Egypt-33033703",
-    "note": "عن طريق Pricena – WAVE(P)",
-    "checked": "2026-12-13"
+    "price": 3810,
+    "url": "https://www.noon.com/egypt-en/hiksemi-wave-512gb-nvme-pcie-3-0-m-2-ssd/Z4303ABCC8557C5FBDE9CZ/p/",
+    "checked": "2026-12-29"
    },
    {
     "store": "Jumia",
@@ -481,6 +499,12 @@
     "url": "https://eg.pricena.com/ar/product/hiksemi-wave-p-512gb-nvme-pcie-3-0-m-2-ssd-price-in-Egypt-33033703",
     "note": "عن طريق Pricena – WAVE(P)",
     "checked": "2026-11-19"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 3640,
+    "url": "https://www.amazon.eg/-/en/Hiksemi-Wave-512GB-NVMe-PCIe/dp/B0C4V14SJT",
+    "checked": "2026-12-29"
    }
   ],
   "41": [
@@ -613,16 +637,36 @@
    },
    {
     "store": "Games2Egypt",
-    "price": 899,
+    "price": 900,
     "url": "https://www.games2egypt.com/Product/26224/redragon-h260-hylas-rgb-gaming-headphone-black",
     "note": "مكتوب إن التوصيل للبيت مش متاح",
-    "checked": "2026-12-13"
+    "checked": "2026-12-29",
+    "stock": "out"
    },
    {
     "store": "2B",
     "price": 939,
     "url": "https://2b.com.eg/en/redragon-h260-rgb-gaming-headset-black.html",
     "checked": "2026-12-13"
+   },
+   {
+    "store": "Noon",
+    "price": 921,
+    "url": "https://www.noon.com/egypt-en/hylas-h260-rgb-wired-gaming-headset-for-pc-ps5-ps4-xbox-one-black/N52510390A/p/",
+    "note": "باقي 5 قطع",
+    "checked": "2026-12-29"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 950,
+    "url": "https://www.amazon.eg/-/en/Redragon-H260-HYLAS-Gaming-Headset/dp/B09BFZSRGN",
+    "checked": "2026-12-29"
+   },
+   {
+    "store": "Games World",
+    "price": 990,
+    "url": "https://www.gamesworldegypt.com/redragon-hylas-h260-rgb-gaming-headset-black",
+    "checked": "2026-12-29"
    }
   ],
   "49": [
@@ -689,6 +733,25 @@
     "price": 1099,
     "url": "https://www.games2egypt.com/Product/46546/redragon-h270-mento-wired-rgb-gaming-headphone-pink",
     "checked": "2026-12-13"
+   },
+   {
+    "store": "Noon",
+    "price": 1050,
+    "url": "https://www.noon.com/egypt-en/h270-mento-rgb-gaming-headset-with-microphone-wired-compatible-with-xbox-one-nintendo-switch-ps4-ps5-pc-laptops-and-nintendo-switch-pink/N53067020A/p/",
+    "note": "باقي 3 قطع",
+    "checked": "2026-12-29"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 1300,
+    "url": "https://www.amazon.eg/H270-P/dp/B09YMRRLTD",
+    "checked": "2026-12-29"
+   },
+   {
+    "store": "Games World",
+    "price": 1100,
+    "url": "https://www.gamesworldegypt.com/ps/playstation-headsets/redragon-h270-rgb-wired-gaming-headset-pink",
+    "checked": "2026-12-29"
    }
   ],
   "54": [
@@ -867,9 +930,14 @@
    {
     "store": "Amazon.eg",
     "price": 1300,
-    "url": "https://eg.pricena.com/en/product/cougar-egy-k22-black-wireless-gaming-controller-with-rgb-lighting-price-in-Egypt-35990725",
-    "note": "السعر من Pricena (1,299.9 ج.م)",
-    "checked": "2026-12-15"
+    "url": "https://www.amazon.eg/-/en/COUGAR-EGY-Wireless-Gaming-Controller-Lighting/dp/B0H9XY7YNN",
+    "checked": "2026-12-29"
+   },
+   {
+    "store": "Noon",
+    "price": 1500,
+    "url": "https://www.noon.com/egypt-en/cougar-egy-k22-wireless-gaming-controller-black-with-rgb-lighting-hall-effect-sticks/ZBC6F5925DC16DCBD3B16Z/p/",
+    "checked": "2026-12-29"
    }
   ],
   "86": [
@@ -1017,6 +1085,18 @@
     "note": "النسخة السودا (إحنا الأبيض)",
     "stock": "out",
     "checked": "2026-11-11T00:07:42.582Z"
+   },
+   {
+    "store": "Games World",
+    "price": 8199,
+    "url": "https://www.gamesworldegypt.com/razer-blackshark-v2-hyperspeed-gaming-headset-white-rz04-04960200-r3m1",
+    "checked": "2026-12-29"
+   },
+   {
+    "store": "Noon",
+    "price": 6999,
+    "note": "الأبيض، من صفحة القسم على نون",
+    "checked": "2026-12-29"
    }
   ],
   "97": [
@@ -1094,6 +1174,12 @@
     "price": 1799,
     "url": "https://sigma-computer.com/en/item?id=redragon-k636glr-r-94-key-red-sw-backlight-mechanical-keyboard-iuefukpqbewn",
     "checked": "2026-11-11T00:07:46.949Z"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 1985,
+    "url": "https://www.amazon.eg/-/en/Redragon-Mechanical-Keyboard-hot-swappable-Programmable/dp/B0CDWWFDR5",
+    "checked": "2026-12-29"
    }
   ],
   "108": [
@@ -1488,11 +1574,45 @@
     "stock": "out",
     "checked": "2026-12-27"
    }
+  ],
+  "74": [
+   {
+    "store": "Amazon.eg",
+    "price": 950,
+    "url": "https://www.amazon.eg/-/en/Oraimo-SpaceBox-OBS%E2%80%91382-Portable-Bluetooth/dp/B0DX735FB4",
+    "note": "وفيه ليستة تانية بـ 984",
+    "checked": "2026-12-29"
+   },
+   {
+    "store": "Noon",
+    "price": 1220,
+    "url": "https://www.noon.com/egypt-en/spacebox-8w-fm-wireless-speaker-space-grey/N70188554V/p/",
+    "note": "باقي قطعتين",
+    "checked": "2026-12-29"
+   }
+  ],
+  "76": [
+   {
+    "store": "Amazon.eg",
+    "price": 1700,
+    "url": "https://www.amazon.eg/-/en/SoundCore-R60i-NC-Cancelling-Translation/dp/B0G4S52T6X",
+    "note": "السعر بيتغير عندهم من 1,578 لـ 2,057، افتح اللينك واتأكد",
+    "checked": "2026-12-29"
+   }
+  ],
+  "91": [
+   {
+    "store": "Games World",
+    "price": 3499,
+    "url": "https://www.gamesworldegypt.com/aula-wind-f108-pro-(zephyr-switch)-v3-pro-wireless-mechanical-keyboard-with-screen-knob,full-size-keyboard-with-8000mah-battery,pre-lubed-switches,side-printed-pbt-keycaps,rgb-backlit-hot-swappable-custom-gaming-keyboards",
+    "stock": "out",
+    "checked": "2026-12-29"
+   }
   ]
  },
  "sigmaUpdated": "2026-11-11T00:07:49.192Z",
  "searched": {
-  "101": "2026-12-13",
+  "101": "2026-12-29",
   "107": "2026-12-25",
   "56": "2026-12-21",
   "57": "2026-12-19",
@@ -1509,7 +1629,7 @@
   "69": "2026-12-21",
   "47": "2026-12-21",
   "49": "2026-12-27",
-  "96": "2026-12-13",
+  "96": "2026-12-29",
   "54": "2026-12-21",
   "18": "2026-12-27",
   "19": "2026-12-21",
@@ -1521,39 +1641,39 @@
   "99": "2026-12-27",
   "73": "2026-12-21",
   "51": "2026-12-21",
-  "91": "2026-12-13",
+  "91": "2026-12-29",
   "109": "2026-12-25",
   "110": "2026-12-27",
-  "74": "2026-12-13",
-  "71": "2026-12-13",
+  "74": "2026-12-29",
+  "71": "2026-12-29",
   "75": "2026-12-23",
-  "76": "2026-12-13",
+  "76": "2026-12-29",
   "72": "2026-12-27",
   "77": "2026-12-27",
   "36": "2026-12-27",
   "41": "2026-12-27",
-  "43": "2026-12-13",
+  "43": "2026-12-29",
   "34": "2026-12-19",
   "23": "2026-12-27",
   "24": "2026-12-23",
-  "48": "2026-12-13",
-  "103": "2026-12-15",
+  "48": "2026-12-29",
+  "103": "2026-12-29",
   "28": "2026-12-27",
   "97": "2026-12-21",
-  "53": "2026-12-13",
+  "53": "2026-12-29",
   "92": "2026-12-15",
-  "29": "2026-12-15",
+  "29": "2026-12-29",
   "86": "2026-12-15",
   "84": "2026-12-15",
   "85": "2026-12-15",
   "83": "2026-12-15",
   "90": "2026-12-15",
   "38": "2026-12-15",
-  "31": "2026-12-15",
-  "15": "2026-12-15",
+  "31": "2026-12-29",
+  "15": "2026-12-29",
   "46": "2026-12-15",
   "52": "2026-12-15",
-  "82": "2026-12-15",
+  "82": "2026-12-29",
   "111": "2026-12-21",
   "112": "2026-12-21",
   "113": "2026-12-17",
@@ -1561,7 +1681,7 @@
   "87": "2026-12-17",
   "32": "2026-12-17",
   "30": "2026-12-17",
-  "40": "2026-12-13",
+  "40": "2026-12-29",
   "78": "2026-12-17",
   "33": "2026-12-19",
   "55": "2026-12-21",
