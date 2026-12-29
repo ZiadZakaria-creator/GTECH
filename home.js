@@ -53,14 +53,15 @@ function baseList() {
   return shopProducts().filter((p) => inFilter(p) && hit(p) && (!pickIds || pickIds.has(p.id)));
 }
 
-function applyFilters(list) {
+// skip: خانة واحدة مانطبّقهاش (عشان نعرف اختياراتها اللي ليها منتجات فعلاً)
+function applyFilters(list, skip = "") {
   const min = Number(toLatinDigits(filters.min)) || 0;
   const max = Number(toLatinDigits(filters.max)) || Infinity;
   const out = list.filter((p) =>
     p.price >= min && p.price <= max &&
-    (!filters.brands.size || filters.brands.has(p.brand.toUpperCase())) &&
-    (!filters.ram.size || ramValues(p).some((v) => filters.ram.has(v))) &&
-    (!filters.storage.size || storageValues(p).some((v) => filters.storage.has(v))) &&
+    (skip === "brands" || !filters.brands.size || filters.brands.has(p.brand.toUpperCase())) &&
+    (skip === "ram" || !filters.ram.size || ramValues(p).some((v) => filters.ram.has(v))) &&
+    (skip === "storage" || !filters.storage.size || storageValues(p).some((v) => filters.storage.has(v))) &&
     (!filters.inStockOnly || inStock(p)) && (!filters.onSale || discount(p) > 0)
   );
   const sorters = {
@@ -88,9 +89,10 @@ function chipGroup(title, key, values) {
 }
 
 function renderFilterPanel(list) {
-  const brands = [...new Set(list.map((p) => p.brand.toUpperCase()).filter(Boolean))].sort();
-  const rams = [...new Set(list.flatMap(ramValues))].sort((a, b) => sizeRank(a) - sizeRank(b));
-  const storages = [...new Set(list.flatMap(storageValues))].sort((a, b) => sizeRank(a) - sizeRank(b));
+  // كل خانة بتعرض اللي ليه منتجات بعد باقي الفلاتر (السعر والمتوفر…)، عشان مفيش اختيار نتيجته صفر
+  const brands = [...new Set(applyFilters(list, "brands").map((p) => p.brand.toUpperCase()).filter(Boolean))].sort();
+  const rams = [...new Set(applyFilters(list, "ram").flatMap(ramValues))].sort((a, b) => sizeRank(a) - sizeRank(b));
+  const storages = [...new Set(applyFilters(list, "storage").flatMap(storageValues))].sort((a, b) => sizeRank(a) - sizeRank(b));
   // اللي متعلّم ومش موجود في القسم ده يفضل ظاهر عشان يتشال
   filters.brands.forEach((v) => brands.includes(v) || brands.push(v));
   filters.ram.forEach((v) => rams.includes(v) || rams.push(v));

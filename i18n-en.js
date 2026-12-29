@@ -666,7 +666,7 @@ I18N_PATTERNS.push(
 ["^(\\d+) دقيقة$", "{1} min"],
 ["^اللي جاية (.+)\\.$", "The next one is {1}."],
 ["^شحن (\\d.*)$", "Shipping {1}"],
-["^للقاهرة والجيزة · متوقع (.+)$", "to Cairo & Giza · expected {1}"],
+["^([\\d,.٠-٩٬]+) مشاهدة$", "{1} views"],
 ["^كل (.+?) \\((\\d+)\\)$", "All {1} ({2})"],
 ["^(.+) — (\\S+) ج\\.م$", "{1} — {2} EGP"],
 ["^الأنالوج بيرجع للنص مظبوط \\((\\d+)%\\)\\.$", "The stick returns to the centre correctly ({1}%)."],
@@ -691,6 +691,18 @@ I18N_RX.unshift(...I18N_PATTERNS.slice(-59).map(([rx, en]) => [new RegExp(rx), e
 // ============ كروت المنتجات (أهم مواصفتين) والألعاب الصغيرة في الرئيسية ============
 // مواصفة جديدة من غير ترجمة مابتظهرش في الكارت الإنجليزي (cardSpecs في common.js)
 Object.assign(I18N_EN, {
+"للقاهرة والجيزة": "to Cairo & Giza",
+"للقاهرة والجيزة · خلال 2-4 أيام عمل": "to Cairo & Giza · within 2-4 business days",
+"اختبار الكيبورد والماوس والدراع والمايك أونلاين | GTECH MASR": "Keyboard, mouse, controller and mic test online | GTECH MASR",
+"أصلي ولا مضروب؟ إزاي تتأكد من أنكر وJBL ودراع PS5 | GTECH MASR": "Original or fake? How to check Anker, JBL and PS5 controllers | GTECH MASR",
+"اختبار سرعة الكتابة بالعربي | كام كلمة في الدقيقة؟ | GTECH MASR": "Typing speed test | How many words per minute? | GTECH MASR",
+"لعبة ببلاش من Epic Games النهارده | GTECH MASR": "Today's free game from Epic Games | GTECH MASR",
+"جملة وكميات للسايبرات والشركات والمدارس في القاهرة والجيزة | GTECH MASR": "Bulk orders for gaming cafes, offices and schools in Cairo & Giza | GTECH MASR",
+"أنهي هارد أو SSD يركب على جهازك؟ | GTECH MASR": "Which drive or SSD fits your device? | GTECH MASR",
+"سياسة الاسترجاع والضمان والشحن | GTECH MASR": "Returns, warranty and shipping policy | GTECH MASR",
+"جهّز سيت أب جيمنج بميزانيتك | ماوس وكيبورد وسماعة | GTECH MASR": "Build a gaming setup on your budget | Mouse, keyboard and headset | GTECH MASR",
+"GTECH Arena | اختبر سرعة إيدك ورد فعلك وتصويبك": "GTECH Arena | Test your speed, reaction and aim",
+"GTECH MASR | حجز منتج": "GTECH MASR | Reserve a product",
 "إكسسوارات جيمنج في مصر | ماوسات وكيبوردات وسماعات | GTECH MASR": "Gaming accessories in Egypt | Mice, keyboards and headsets | GTECH MASR",
 "منتج واحد": "1 product",
 "منتجين": "2 products",

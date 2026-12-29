@@ -76,13 +76,19 @@ const SEARCH_ALIASES = [[/^(هيدفون|هدفون|هيد فون|headset|headph
   [/^(wireless|وايرلس)$/, ["wireless", "لاسلك"]], [/^white$/, ["white", "ابيض"]], [/^black$/, ["black", "اسود"]], [/^red$/, ["red ", "احمر"]], [/^blue$/, ["blue", "ازرق"]], [/^pink$/, ["pink", "بينك"]], [/^mechanical$/, ["mechanical", "ميكانيكال"]], [/^bluetooth$/, ["bluetooth", "بلوتوث"]]];
 // أسماء تانية بيكتبها الناس لنفس الحاجة
 const SEARCH_MORE = [[/بلايستيشن 5/, "ps5 ps 5"], [/بلايستيشن 4/, "ps4 ps 4"], [/بلايستيشن/, "playstation بلاي ستيشن"], [/gta vi/, "gta 6 gta6 جي تي ايه جاتا"], [/اكس بوكس/, "xbox"]];
+// نفس الماركة بكذا كتابة («لوجيتيك»، «ريدراغون»، «رايزر») ← الكتابة اللي في أسماء المنتجات. بيستخدمها السيرش اللي فوق والسيرش الذكي (ask.js)
+const BRAND_SPELLINGS = [[/^(لوجي?تي?[كش]|logite[ck]|logtech)$/, "لوجيتك"], [/^(ريد|رد)را[جغق]و?ن$/, "ريدراجون"], [/^ر(ا|ي|اي)ز[اي]?ر$/, "ريزر"], [/^ها?يبر ?ا?كس$/, "هايبر اكس"],
+  [/^(ا?ونيك[وا]ما)$/, "اونيكوما"], [/^اورا?ي?مو$/, "اورايمو"], [/^س(ا|او)?وند ?كور$/, "ساوندكور"], [/^(اتك|اتاك)$/, "اتاك"], [/^فانتي?ك$/, "فانتك"], [/^(هافت|هفيت)$/, "هافيت"], [/^(اولا|اولي|عولا)$/, "aula"],
+  [/^(جيم|جايم)سي?ر$/, "جيمسير"], [/^(بلادي|بلودى)$/, "بلودي"], [/^كروشيال$/, "كروشال"], [/^(سيجت|سيجايت)$/, "سيجيت"], [/^سامسونغ$/, "سامسونج"], [/^كو[جغ]ا?ر$/, "كوجر"], [/^[اع]سوس$/, "asus"], [/^و[اي]*سترن$/, "western"]];
+const brandWord = (w) => BRAND_SPELLINGS.find(([re]) => re.test(w))?.[1] || w;
+const PS4_RE = /PS ?4|بلايستيشن 4/i; // سماعات مكتوب في مواصفاتها إنها بتشتغل على PS4
 const searchHay = (p) => {
   const en = typeof IS_EN !== "undefined" && IS_EN && typeof tr === "function" ? `${tr(p.name)} ${tr(categories[p.cat] || "")}` : "";
   const hay = searchNorm(`${p.name} ${p.brand || ""} ${categories[p.cat] || ""} ${en}`);
-  return `${hay} ${SEARCH_MORE.filter(([re]) => re.test(hay)).map((x) => x[1]).join(" ")} `;
+  return `${hay} ${SEARCH_MORE.filter(([re]) => re.test(hay)).map((x) => x[1]).join(" ")} ${PS4_RE.test(`${Object.values(p.specs || {}).join(" ")} ${(p.highlights || []).join(" ")}`) ? "ps4 ps 4 بلايستيشن 4 " : ""}`;
 };
 function productMatcher(query) {
-  const words = searchNorm(query).split(/\s+/).filter(Boolean).map((w) => SEARCH_ALIASES.find(([re]) => re.test(w))?.[1] || w);
+  const words = searchNorm(query).replace(/جي بي ال/g, "jbl").split(/\s+/).filter(Boolean).map(brandWord).map((w) => SEARCH_ALIASES.find(([re]) => re.test(w))?.[1] || w);
   return (p) => { if (!words.length) return true; const hay = searchHay(p); return words.every((w) => (Array.isArray(w) ? w.some((x) => hay.includes(x)) : hay.includes(w))); };
 }
 // الخصم بيتكتب بالجنيه ("وفّر 350 ج.م") مش بالنسبة: أوضح للعميل وأصدق من نسبة كبيرة
