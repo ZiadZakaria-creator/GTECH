@@ -111,8 +111,61 @@ document.addEventListener("dashboardready", () => privLoad("customers"));
 if (!$("#dashboard").hidden) privLoad("customers");
 
 // ============ فحص أسعار الطلب ============
-// الطلب بيتبني في متصفح العميل، فممكن حد يعدّل الأسعار قبل ما يبعته.
-// هنا بنقارن كل طلب بأسعار المنتجات على الموقع وبحسابه هو نفسه، ونعلّم بالأحمر على أي حاجة مش مظبوطة.
+// الطلب بيتبني في متصفح العميل، فبنعيد حسابه هنا من الأول: سعر كل منتج، والخصم، والشحن، والعربون.
+// أي حاجة أقل من اللي الموقع كان بيعرضه وقت الطلب بتتعلّم بالأحمر.
+// الطلب اللي متسجّل من حسابك (واتساب) بيتصدّق في الشحن، وفي السعر والخصم لو سعر متفق عليه.
+
+// سجل الأسعار بتاريخها (ملف ثابت بيتحدّث مع كل نشر، مش Firestore): عشان لو غيّرت السعر بعد الطلب مايطلعش تنبيه غلط
+let priceHist = null;
+const RISK_DAY = 864e5;
+const riskDay = (d) => Date.parse(d + "T00:00:00Z");
+
+// أقل سعر كان ظاهر على الموقع للمنتج يوم الطلب (أو دلوقتي)
+function lowestSitePrice(p, o) {
+  const at = Date.parse(o.createdAt);
+  // طلب «جديد» بتاريخ قديم: التاريخ بيكتبه متصفح العميل، فبنقارنه بسعر النهارده بس
+  const h = o.status === "new" && Date.now() - at > 3 * RISK_DAY ? [] : priceHist?.[p.id] || [];
+  const seen = h.filter(([d], i) => at >= riskDay(d) - RISK_DAY && (!h[i + 1] || at <= riskDay(h[i + 1][0]) + RISK_DAY)).map(([, v]) => v);
+  const deal = typeof PRODUCT_DEALS !== "undefined" && PRODUCT_DEALS[p.id];
+  const now = [p.price, ...(deal && p.price === deal.price ? [deal.after] : [])];
+  const pct = (typeof CATEGORY_SALES !== "undefined" && Number(CATEGORY_SALES[p.cat])) || 0;
+  const low = Math.min(...[...now.map((v) => Math.round(v * (1 - pct / 100))), ...seen].filter((v) => v > 0));
+  // السجل لسه ماتحمّلش والمنتج اتعدّل بعد الطلب: ممكن السعر هو اللي اتغيّر
+  return !priceHist?.[p.id] && p.updatedAt > o.createdAt ? low * 0.9 : low;
+}
+
+// نسبة الكود يوم الطلب (0 لو مش شغال). خصم التطبيق متوقف: لو رجع (APP_FIRST_ON في checkout.js) ضيف كوده هنا
+function promoRate(code, o) {
+  if (!code) return 0;
+  const day = new Date(o.createdAt).toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
+  const partner = Object.hasOwn(PARTNER_CODES, code) ? PARTNER_CODES[code] : null;
+  if (partner) return day <= partner.last ? partner.rate : 0;
+  if (PROMO_CODES_ON && ["GTECH10", "SHUKRAN10"].includes(code)) return 0.1;
+  return REFERRAL_ON && /^(REF|REWARD)-/.test(code) ? REF_RATE : 0;
+}
+
+// الخصم المفروض: الباقات الكاملة في الطلب (بنفس حساب السلة) + الكود لو شغال
+function expectedDiscount(o, items) {
+  const qty = (id) => items.filter((i) => i.id === id).reduce((s, i) => s + i.qty, 0);
+  const price = (id) => items.find((i) => i.id === id)?.price || 0;
+  const bundle = (typeof BUNDLES === "undefined" ? [] : BUNDLES).reduce((s, b) => {
+    const sets = Math.min(...b.items.map(qty));
+    if (!(sets > 0)) return s;
+    const full = b.items.reduce((x, id) => x + price(id), 0);
+    return s + sets * (b.price > 0 && b.price < full ? full - b.price : Math.round((full * (b.off || 0)) / 100));
+  }, 0);
+  return bundle + Math.round((o.totals.subtotal - bundle) * promoRate(o.promo, o));
+}
+
+// اسم المنتج في الطلب بتاع الرقم ده فعلاً؟ (لو الاسم اتعدّل بعد الطلب: يكفي نص الكلمات)
+function sameProduct(i, p, o, catalog) {
+  if (i.name === p.name) return true;
+  if (catalog.some((x) => x.id !== p.id && x.name === i.name) || !(p.updatedAt > o.createdAt)) return false;
+  const words = (t) => new Set(searchNorm(t).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1));
+  const a = words(i.name), b = words(p.name);
+  return [...a].filter((w) => b.has(w)).length >= Math.max(a.size, b.size) / 2;
+}
+
 function priceIssues(o) {
   const issues = [];
   const t = o.totals || {};
@@ -122,20 +175,39 @@ function priceIssues(o) {
   const sum = items.reduce((s, i) => s + n(i.price) * n(i.qty), 0);
   if (items.some((i) => !Number.isInteger(i.qty) || i.qty < 1 || !(n(i.price) > 0))) issues.push("فيه منتج كميته أو سعره مش منطقي");
   if (!(Math.abs(sum - n(t.subtotal)) <= 1)) issues.push(`مجموع المنتجات ${fmt(sum)} مش زي المجموع المكتوب ${fmt(t.subtotal || 0)}`);
-  if (!(Math.abs(n(t.subtotal) + n(t.shipping) - n(t.discount) - n(t.total)) <= 1)) issues.push("الإجمالي مش مطابق للمجموع + الشحن − الخصم");
+  if (!(Math.abs(n(t.subtotal) + n(t.shipping) - n(t.discount || 0) - n(t.total)) <= 1)) issues.push("الإجمالي مش مطابق للمجموع + الشحن − الخصم");
   if (n(t.shipping) < 0 || n(t.discount) < 0) issues.push("شحن أو خصم بالسالب");
-  const agreed = !!o.agreedPrice && typeof isMyEntry === "function" && isMyEntry(o); // سعر متفق عليه على واتساب
-  if (!agreed && n(t.discount) > n(t.subtotal) * 0.3) issues.push(`خصم ${fmt(t.discount)} أكبر من 30% من المجموع`);
-  // مقارنة بسعر الموقع: بس للطلبات اللي لسه ماتشحنتش (الطلبات القديمة ممكن السعر اتغير بعدها)
+  const mine = typeof isMyEntry === "function" && isMyEntry(o);
+  const agreed = !!o.agreedPrice && mine; // سعر متفق عليه على واتساب
+  // المقارنة بالموقع: بس للطلبات اللي لسه ماتشحنتش
   const catalog = typeof productsLoaded !== "undefined" && productsLoaded && adminProducts.length ? adminProducts : null;
-  if (catalog && ["new", "confirmed"].includes(o.status)) {
-    items.forEach((i) => {
+  if (["new", "confirmed"].includes(o.status)) {
+    if (catalog) items.forEach((i) => {
       const p = catalog.find((x) => x.id === i.id);
-      if (!p) issues.push(`«${i.name}» مش موجود في منتجات الموقع`);
-      else if (!agreed && n(i.price) < p.price * 0.9) issues.push(`«${p.name}» في الطلب بـ ${fmt(i.price)} وسعره على الموقع ${fmt(p.price)}`);
+      if (!p) return issues.push(`«${i.name}» مش موجود في منتجات الموقع`);
+      if (!sameProduct(i, p, o, catalog)) issues.push(`مكتوب «${i.name}»، بس رقم المنتج بتاع «${p.name}»`);
+      if (!agreed && n(i.price) < lowestSitePrice(p, o) - 0.5) issues.push(`«${p.name}» في الطلب بـ ${fmt(i.price)} وسعره على الموقع ${fmt(p.price)}`);
     });
+    if (!agreed) {
+      const due = expectedDiscount(o, items);
+      if (n(t.discount) > due + 1) issues.push(`فيه خصم ${fmt(t.discount)}، والمفروض ${due > 0 ? fmt(due) : "مفيش خصم"}${o.promo && !promoRate(o.promo, o) ? ` (الكود «${o.promo}» مش شغال)` : ""}`);
+    }
+    if (!mine) {
+      const fee = shipCost(o.address?.gov, "standard", t.subtotal);
+      if (fee === null) issues.push(`العنوان في «${o.address?.gov || "محافظة مش مكتوبة"}»، ودي مش من المحافظات اللي بنوصّلها`);
+      else if (n(t.shipping) < fee && privGet("shipOk")[o.id] !== t.shipping) issues.push(`الشحن في الطلب ${fmt(t.shipping)}، وسعره على الموقع ${fmt(fee)}. لو ده اتفاقك مع العميل، دوس «تعديل» جنب الشحن واكتب نفس الرقم`);
+    }
+    if (o.preorder && catalog) {
+      const i = items[0], p = i && catalog.find((x) => x.id === i.id), rule = p?.preorder;
+      if (items.length !== 1 || !(rule?.pct > 0)) issues.push("ده مكتوب حجز مسبق، والمنتج مش مفتوح للحجز");
+      else {
+        const dep = reserveDeposit({ price: i.price, preorder: rule }, i.qty);
+        if (n(o.preorder.deposit) < dep) issues.push(`العربون في الطلب ${fmt(o.preorder.deposit)}، والمفروض ${fmt(dep)}`);
+        if (o.preorder.days < rule.days) issues.push(`الحجز مكتوب إنه هيوصل خلال ${daysTxt(o.preorder.days)}، والمكتوب على الموقع ${daysTxt(rule.days)}`);
+      }
+    }
   }
-  if (issues.length && o.agreedPrice && !agreed) issues.push("مكتوب إنه سعر متفق عليه، بس الطلب متسجّل من حساب غير حسابك");
+  if (issues.length && !mine && (o.agreedPrice || o.enteredBy === "admin")) issues.push("الطلب متسجّل كطلب واتساب من حساب غير حسابك، راجعه مع اللي سجّله");
   return issues;
 }
 
@@ -155,5 +227,9 @@ function priceBox(o) {
     </div>`;
 }
 
-// أول ما المنتجات تتحمّل نعيد رسم الطلبات عشان مقارنة الأسعار بالموقع تظهر
-document.addEventListener("adminproducts", () => { if (typeof render === "function" && typeof orders !== "undefined" && orders.length) render(); });
+// أول ما المنتجات أو سجل الأسعار أو أسعار الشحن تتحمّل نعيد رسم الطلبات عشان المقارنة تظهر
+const redrawChecks = () => { if (typeof render === "function" && typeof orders !== "undefined" && orders.length) render(); };
+["adminproducts", "shippingchange"].forEach((e) => document.addEventListener(e, redrawChecks));
+fetch("p/prices.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d?.items) { priceHist = d.items; redrawChecks(); } }).catch(() => {});
+document.addEventListener("dashboardready", () => privLoad("shipOk").then(redrawChecks));
+if (!$("#dashboard").hidden) privLoad("shipOk").then(redrawChecks);
