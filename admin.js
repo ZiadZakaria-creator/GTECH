@@ -743,12 +743,21 @@ async function editShipping(o) {
   const fee = Number(String(typed).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\d.]/g, ""));
   if (String(typed).trim() === "" || !Number.isFinite(fee) || fee < 0 || fee > 1000) return toast("⚠️ اكتب سعر شحن صح (من 0 لـ 1000)");
   const shipping = Math.round(fee);
-  if (shipping === (t.shipping || 0)) return toast("نفس سعر الشحن الحالي");
+  // فحص السعر (admin-risk.js) بيعرف إن سعر الشحن ده موافقتك إنت مش العميل اللي كاتبه
+  const approve = () => privPatch("shipOk", { [o.id]: shipping });
+  if (shipping === (t.shipping || 0)) {
+    if (shipping >= (std ?? 0)) return toast("نفس سعر الشحن الحالي");
+    await approve();
+    render();
+    openOrder(o.id, false);
+    return toast(`✅ اتسجّل إنك موافق على شحن ${fmt(shipping)} للطلب ده`);
+  }
   const total = t.subtotal - (t.discount || 0) + shipping;
   // لو كان سريع واتغير سعره، بيتحوّل لشحن عادي
   const toStandard = o.shipping?.method === "express";
   if (!confirm(`الشحن: ${fmt(t.shipping || 0)} ← ${fmt(shipping)}\nالإجمالي: ${fmt(t.total)} ← ${fmt(total)}${toStandard ? "\nوطريقة الشحن هتبقى: شحن عادي" : ""}`)) return;
   try {
+    await approve();
     await updateOrder(o.id, {
       totals: { subtotal: t.subtotal, shipping, discount: t.discount || 0, total },
       shipping: { ...o.shipping, cost: shipping, ...(toStandard ? { method: "standard", label: "شحن عادي (2-4 أيام)" } : {}) },
