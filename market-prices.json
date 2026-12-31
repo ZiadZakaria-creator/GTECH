@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-31",
  "note": "سيجما و2B (عن طريق Qarenly) بيتحدّثوا أوتوماتيك مع كل نشر. الباقي من نتايج البحث. افتح اللينك واتأكد قبل ما تطبّق.",
  "trusted": [
   "Games2Egypt",
@@ -128,7 +128,19 @@
     "store": "Sigma",
     "price": 900,
     "url": "https://sigma-computer.com/en/item?id=onikuma-dm01-12800dpi-24ghz-bt-wired-tri-mode-gaming-mouse-white-197twdiqrj4g",
-    "checked": "2026-11-11T00:06:30.707Z"
+    "checked": "2026-12-31"
+   },
+   {
+    "store": "Noon",
+    "price": 815,
+    "url": "https://www.noon.com/egypt-en/dm01-tri-mode-wireless-gaming-mouse-with-12800-dpi-50h-battery-life-1000hz-polling-rate-2-4ghz-wireless-bluetooth-and-wired-connectivity-lightweight-ergonomic-design-for-windows-mac-ios-android-and-linux-white/ZEDE3DF7AC785B772708BZ/p/",
+    "checked": "2026-12-31"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 815,
+    "url": "https://www.amazon.eg/-/en/DM01-Tri-Mode-Bluetooth-Lightweight-Ergonomic/dp/B0GL2WM8RS",
+    "checked": "2026-12-31"
    }
   ],
   "21": [
@@ -136,7 +148,14 @@
     "store": "Sigma",
     "price": 500,
     "url": "https://sigma-computer.com/en/item?id=onikuma-cw929-wired-gaming-mouse-white-qe3qicicvdwn",
-    "checked": "2026-11-11T00:06:32.440Z"
+    "checked": "2026-12-31"
+   },
+   {
+    "store": "Games World",
+    "price": 415,
+    "url": "https://www.gamesworldegypt.com/Onikuma",
+    "note": "الأبيض، من صفحة الماركة عندهم",
+    "checked": "2026-12-31"
    }
   ],
   "22": [
@@ -226,35 +245,37 @@
   "27": [
    {
     "store": "Games2Egypt",
-    "price": 2049,
+    "price": 2099,
     "url": "https://www.games2egypt.com/Product/24559/logitech-g305-lightspeed-wireless-gaming-mouse-black",
-    "checked": "2026-11-21"
+    "checked": "2026-12-31"
    },
    {
     "store": "Amazon.eg",
-    "price": 2047,
+    "price": 2099,
     "url": "https://www.amazon.eg/-/en/Logitech-Lightspeed-Wireless-Gaming-Mouse/dp/B07CGPZ3ZQ",
-    "note": "السعر من Pricena",
-    "checked": "2026-11-21"
+    "note": "فيه بياع تاني بـ 1,935",
+    "checked": "2026-12-31"
    },
    {
     "store": "Sigma",
-    "price": 1799,
+    "price": 2099,
     "url": "https://sigma-computer.com/en/item?id=logitech-g305-black-lightspeed-wireless-gaming-mouse-features-a-hero-sensor-200-12000-dpi-1000hz-wireless-report-rate-250-hour-battery-life-99g-weight-and-1-onboard-profile-with-a-2-year-warranty-910-005283-8erm5owt8p5m",
     "note": "ضمان سنتين",
-    "checked": "2026-11-11T00:06:41.754Z"
+    "checked": "2026-12-31"
    },
    {
     "store": "Games World",
     "price": 2099,
-    "url": "https://www.gamesworldegypt.com/logitech-g305-lightspeed-wireless-gaming-mouse-black"
+    "url": "https://www.gamesworldegypt.com/logitech-g305-lightspeed-wireless-gaming-mouse-black",
+    "stock": "out",
+    "checked": "2026-12-31"
    },
    {
     "store": "2B",
     "price": 2199,
     "stock": "out",
     "url": "https://2b.com.eg/en/logitech-g305-lightspeed-wireless-gaming-mouse-black.html",
-    "checked": "2026-11-11"
+    "checked": "2026-12-31"
    },
    {
     "store": "Jumia",
@@ -344,13 +365,15 @@
     "store": "Sigma",
     "price": 1649,
     "url": "https://sigma-computer.com/en/item?id=redragon-kumara-k552-rgb-blue-switches-mechanical-gaming-keyboard-lyrzpxpb5ltf",
-    "checked": "2026-11-11T00:06:52.756Z"
+    "checked": "2026-12-31",
+    "stock": "out"
    },
    {
     "store": "Games2Egypt",
     "price": 1749,
     "url": "https://www.games2egypt.com/Product/27578/redragon-k552-rgb-kumara-mechanical-gaming-keyboard-blue-clicky-switches",
-    "checked": "2026-12-19"
+    "checked": "2026-12-31",
+    "stock": "out"
    }
   ],
   "35": [
@@ -609,7 +632,14 @@
     "store": "Sigma",
     "price": 888,
     "url": "https://sigma-computer.com/en/item?id=fantech-alto-mh91-features-50mm-drivers-detachable-noise-cancelling-mic-trrs-connector-2m-cable-and-durable-abs-aluminium-build-ggyy8ohjt2ce",
-    "checked": "2026-11-11T00:07:10.742Z"
+    "checked": "2026-12-31"
+   },
+   {
+    "store": "Games World",
+    "price": 1049,
+    "url": "https://www.gamesworldegypt.com/fantech-mh91-alto-wired-multi-platform-gaming-headset-black-mh91",
+    "stock": "out",
+    "checked": "2026-12-31"
    }
   ],
   "47": [
@@ -948,6 +978,19 @@
     "note": "الأسود",
     "stock": "out",
     "checked": "2026-11-11T00:07:31.273Z"
+   },
+   {
+    "store": "Games World",
+    "price": 1336,
+    "url": "https://www.gamesworldegypt.com/attack-shark-r1-wireless-wired-gaming-mouse-black",
+    "stock": "out",
+    "checked": "2026-12-31"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 1540,
+    "url": "https://www.amazon.eg/-/en/ATTACK-SHARK-R1-Superlight-Adjustable/dp/B0CP4PFRDL",
+    "checked": "2026-12-31"
    }
   ],
   "87": [
@@ -975,6 +1018,24 @@
     "price": 2599,
     "url": "https://sigma-computer.com/en/item?id=aula-f75-mechanical-reaper-switch-rgb-backlight-tri-mode-bt24gusb-c-hot-swappable-gradient-grey-9913-kpyyo4osn5qg",
     "checked": "2026-11-11T00:07:35.451Z"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 2598,
+    "url": "https://www.amazon.eg/-/en/AULA-F75-Wireless-Mechanical-Keyboard/dp/B0DDT8YRWT",
+    "checked": "2026-12-31"
+   },
+   {
+    "store": "Games World",
+    "price": 2599,
+    "url": "https://www.gamesworldegypt.com/aula-f75-mechanical-keyboard-gaming,-2.4-ghz-type-c-bt5.0-wireless-gaming-keyboard-75-percent,-side-engraved,-structure-of-seal,-hot-swappable-wireless-keyboard-rgb-(grey-with-colour-gradient)",
+    "checked": "2026-12-31"
+   },
+   {
+    "store": "Jumia",
+    "price": 2599,
+    "url": "https://www.jumia.com.eg/aula-f75-75-tri-mode-wireless-mechanical-gaming-keyboard-arabic-english-layout-gasket-mount-hot-swappable-rgb-grey-with-colour-gradient-135596168.html",
+    "checked": "2026-12-31"
    }
   ],
   "92": [
@@ -984,6 +1045,18 @@
     "url": "https://sigma-computer.com/en/item?id=redragon-p018-taurus-gaming-mouse-pad-size-930-x-300-x-3mm-lqx13j3onc8a",
     "stock": "out",
     "checked": "2026-11-11T00:07:36.847Z"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 499,
+    "url": "https://www.amazon.eg/-/en/Redragon-P018-Taurus-Gaming-Mouse/dp/B0797BV97D",
+    "checked": "2026-12-31"
+   },
+   {
+    "store": "Games World",
+    "price": 515,
+    "url": "https://www.gamesworldegypt.com/redragon-p018-taurus-gaming-mouse-pad-size-930-x-300-x-3mm",
+    "checked": "2026-12-31"
    }
   ],
   "93": [
@@ -1399,17 +1472,18 @@
   "116": [
    {
     "store": "Sigma",
-    "price": 3899,
-    "note": "من سكرين صفحة سيجما اللي زياد بعته (3 ديسمبر) – مفيش لينك",
-    "checked": "2026-12-03"
+    "price": 3999,
+    "note": "ظهر بـ 4,099 في صفحة تانية عندهم",
+    "checked": "2026-12-31",
+    "url": "https://sigma-computer.com/en/item?id=7389"
    }
   ],
   "117": [
    {
     "store": "Sigma",
     "price": 4800,
-    "note": "من سكرين صفحة سيجما اللي زياد بعته (3 ديسمبر) – مفيش لينك",
-    "checked": "2026-12-03"
+    "checked": "2026-12-31",
+    "url": "https://www.sigma-computer.com/en/item?id=7308"
    }
   ],
   "118": [
@@ -1608,6 +1682,45 @@
     "stock": "out",
     "checked": "2026-12-29"
    }
+  ],
+  "83": [
+   {
+    "store": "Games World",
+    "price": 1497,
+    "url": "https://www.gamesworldegypt.com/attack-shark-x11-lightweight-wireless-gaming-mouse-with-rgb-charging-dock,tri-mode-2.4g-usb-c-wired-bt,22k-dpi,paw3311-optical-sensor,huyu-switch,-5-programmable-buttons-for-pc-mac(white-sticker)",
+    "checked": "2026-12-31"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 1799,
+    "url": "https://www.amazon.eg/dp/B0D3KQW28Y",
+    "note": "بالستيكر. الأبيض من غير ستيكر ظهر بـ 1,365 و1,536",
+    "checked": "2026-12-31"
+   }
+  ],
+  "84": [
+   {
+    "store": "Games World",
+    "price": 1299,
+    "url": "https://www.gamesworldegypt.com/attack-shark-v3pro-ultra-light-tri-mode-gaming-mouse-with-charging-dock-white",
+    "checked": "2026-12-31"
+   },
+   {
+    "store": "Jumia",
+    "price": 1299,
+    "url": "https://www.jumia.com.eg/computing/attack-shark/",
+    "note": "من صفحة الماركة على جوميا، اتأكد من البياع والقاعدة",
+    "checked": "2026-12-31"
+   }
+  ],
+  "85": [
+   {
+    "store": "Amazon.eg",
+    "price": 1899,
+    "url": "https://www.amazon.eg/-/en/ATTACK-SHARK-Magnetic-Charging-Ergonomic/dp/B0G243G651",
+    "note": "نسخة بقاعدة شحن. فيه بياع تاني في نفس الصفحة بـ 1,399",
+    "checked": "2026-12-31"
+   }
   ]
  },
  "sigmaUpdated": "2026-11-11T00:07:49.192Z",
@@ -1653,7 +1766,7 @@
   "36": "2026-12-27",
   "41": "2026-12-27",
   "43": "2026-12-29",
-  "34": "2026-12-19",
+  "34": "2026-12-31",
   "23": "2026-12-27",
   "24": "2026-12-23",
   "48": "2026-12-29",
@@ -1661,32 +1774,32 @@
   "28": "2026-12-27",
   "97": "2026-12-21",
   "53": "2026-12-29",
-  "92": "2026-12-15",
+  "92": "2026-12-31",
   "29": "2026-12-29",
-  "86": "2026-12-15",
-  "84": "2026-12-15",
-  "85": "2026-12-15",
-  "83": "2026-12-15",
-  "90": "2026-12-15",
+  "86": "2026-12-31",
+  "84": "2026-12-31",
+  "85": "2026-12-31",
+  "83": "2026-12-31",
+  "90": "2026-12-31",
   "38": "2026-12-15",
   "31": "2026-12-29",
   "15": "2026-12-29",
-  "46": "2026-12-15",
-  "52": "2026-12-15",
+  "46": "2026-12-31",
+  "52": "2026-12-31",
   "82": "2026-12-29",
   "111": "2026-12-21",
   "112": "2026-12-21",
   "113": "2026-12-17",
-  "108": "2026-12-17",
-  "87": "2026-12-17",
+  "108": "2026-12-31",
+  "87": "2026-12-31",
   "32": "2026-12-17",
   "30": "2026-12-17",
   "40": "2026-12-29",
   "78": "2026-12-17",
   "33": "2026-12-19",
   "55": "2026-12-21",
-  "20": "2026-12-17",
-  "21": "2026-12-17",
+  "20": "2026-12-31",
+  "21": "2026-12-31",
   "80": "2026-12-17",
   "79": "2026-12-17",
   "93": "2026-12-17",
@@ -1698,7 +1811,7 @@
   "50": "2026-12-19",
   "89": "2026-12-19",
   "14": "2026-12-19",
-  "27": "2026-12-19",
+  "27": "2026-12-31",
   "35": "2026-12-23",
   "68": "2026-12-23",
   "95": "2026-12-25",
@@ -1712,9 +1825,9 @@
   "100": "2026-12-25",
   "114": "2026-12-25",
   "115": "2026-12-17",
-  "116": "2026-12-17",
-  "117": "2026-12-17",
-  "118": "2026-12-17",
+  "116": "2026-12-31",
+  "117": "2026-12-31",
+  "118": "2026-12-31",
   "119": "2026-12-23",
   "120": "2026-12-23",
   "124": "2026-12-23",
