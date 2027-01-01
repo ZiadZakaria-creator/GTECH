@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "note": "سيجما و2B (عن طريق Qarenly) بيتحدّثوا أوتوماتيك مع كل نشر. الباقي من نتايج البحث. افتح اللينك واتأكد قبل ما تطبّق.",
  "trusted": [
   "Games2Egypt",
@@ -17,8 +17,8 @@
     "store": "Amazon.eg",
     "price": 915,
     "url": "https://www.amazon.eg/-/en/Logitech-LightSync-Gaming-Grade-Sensor-Computer/dp/B092ZP78R5",
-    "note": "السعر من Pricena",
-    "checked": "2026-11-29"
+    "note": "فيه عرض تاني للأبيض بـ 990",
+    "checked": "2027-01-01"
    },
    {
     "store": "Pricena",
@@ -28,10 +28,10 @@
    },
    {
     "store": "Sigma",
-    "price": 749,
+    "price": 999,
     "url": "https://sigma-computer.com/en/item?id=logitech-g102-lightsync-gaming-mouse-features-8000-dpi-6-programmable-buttons-lightsync-rgb-lighting-1000hz-report-rate-and-a-21m-cable-910-005824-5vqic6nlth9w",
     "note": "ضمان سنتين",
-    "checked": "2026-11-11T00:06:21.947Z"
+    "checked": "2027-01-01"
    },
    {
     "store": "Noon",
@@ -44,6 +44,13 @@
     "price": 975,
     "url": "https://compuscience.com.eg/en/mouse/4787-logitech-g102-wired-gaming-mouse-white.html",
     "checked": "2026-12-20"
+   },
+   {
+    "store": "2B",
+    "price": 1079,
+    "url": "https://2b.com.eg/en/logitech-g102-light-sync-gaming-mouse-white.html",
+    "stock": "out",
+    "checked": "2027-01-01"
    }
   ],
   "15": [
@@ -72,7 +79,19 @@
     "store": "Sigma",
     "price": 399,
     "url": "https://sigma-computer.com/en/item?id=redragon-bm-2638-wireless-mouse-2400-dpi-blue-prcq2u4yilbp",
-    "checked": "2026-11-11T00:06:24.853Z"
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 550,
+    "url": "https://www.amazon.eg/-/en/BM-2638-Wireless-Mouse-2400-Blue/dp/B0FKHPLQGJ",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Games World",
+    "price": 399,
+    "note": "الأزرق من صفحة الماركة عندهم، والتوفر مش مكتوب",
+    "checked": "2027-01-01"
    }
   ],
   "17": [
@@ -80,7 +99,19 @@
     "store": "Sigma",
     "price": 875,
     "url": "https://sigma-computer.com/en/item?id=meetion-g3325-programmable-gaming-mouse-bwcemh9lmyml",
-    "checked": "2026-11-11T00:06:26.258Z"
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 1045,
+    "url": "https://www.amazon.eg/-/en/Meetion-G3325-Professional-Gaming-Laptop/dp/B07ZC2KNWD",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Jumia",
+    "price": 1249,
+    "note": "من نتايج البحث، اتأكد من البياع",
+    "checked": "2027-01-01"
    }
   ],
   "18": [
@@ -231,15 +262,36 @@
     "store": "Sigma",
     "price": 175,
     "url": "https://sigma-computer.com/en/item?id=meetion-m371-usb-wired-backlit-mouse-bqnexc8she2j",
-    "checked": "2026-11-11T00:06:38.600Z"
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Jumia",
+    "price": 175,
+    "url": "https://www.jumia.com.eg/meetion-m371-rainbow-backlit-wired-gaming-mouse-with-adjustable-dpi-131391890.html",
+    "note": "باقي قطعة واحدة عندهم",
+    "checked": "2027-01-01"
    }
   ],
   "26": [
    {
     "store": "Sigma",
-    "price": 299,
+    "price": 349,
     "url": "https://sigma-computer.com/en/item?id=aula-am210-dual-mode-rechargeable-bluetooth-wireless-gaming-mouse-black-46akq5ti5mp4",
-    "checked": "2026-11-11T00:06:40.024Z"
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 349,
+    "url": "https://www.amazon.eg/-/en/mouse-aula/s?k=mouse+aula",
+    "note": "من صفحة البحث، وصفحة منتج تانية بـ 366",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Jumia",
+    "price": 451,
+    "url": "https://www.jumia.com.eg/mlp-k-bluetooth-mouse/",
+    "note": "من صفحة القسم، اتأكد من البياع",
+    "checked": "2027-01-01"
    }
   ],
   "27": [
@@ -320,7 +372,7 @@
     "store": "Sigma",
     "price": 1325,
     "url": "https://sigma-computer.com/en/item?id=fantech-atom96-mk890v2-blue-switch-95-layout-3-color-double-injection-keycaps-hot-swappable-3-pin-10-lighting-modes-full-key-rollover-pwtdtuqz6ijj",
-    "checked": "2026-11-11T00:06:47.194Z"
+    "checked": "2027-01-01"
    }
   ],
   "31": [
@@ -340,9 +392,10 @@
   "32": [
    {
     "store": "Sigma",
-    "price": 1150,
+    "price": 1200,
     "url": "https://sigma-computer.com/en/item?id=onikuma-g52-75-rgb-blue-switches-gaming-mechanical-keyboard-ux2y9btlz1vw",
-    "checked": "2026-11-11T00:06:50.070Z"
+    "checked": "2027-01-01",
+    "stock": "out"
    }
   ],
   "33": [
@@ -350,7 +403,7 @@
     "store": "Sigma",
     "price": 699,
     "url": "https://sigma-computer.com/en/item?id=t-dagger-bora-t-tgk313-blue-switch-rainbow-led-mechanical-gaming-keyboard-nubuy6tlbjgq",
-    "checked": "2026-11-11T00:06:51.474Z"
+    "checked": "2027-01-01"
    },
    {
     "store": "Games World",
@@ -358,6 +411,18 @@
     "url": "https://www.gamesworldegypt.com/t-dagger-tgk313-bora-gaming-mechanical-keyboard-rainbow-led-lighting-hot-swappable-switches-(blue-switch),-usb",
     "note": "Blue Switch",
     "checked": "2026-12-19"
+   },
+   {
+    "store": "Noon",
+    "price": 725,
+    "url": "https://www.noon.com/egypt-en/tgk313-bora-gaming-mechanical-keyboard-with-led-lighting-rainbow-blue-switch/ZB1A285F7DFC5C7104C1FZ/p/",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 868,
+    "url": "https://www.amazon.eg/-/en/T-DAGGER-TGK313-Mechanical-Keyboard-Rainbow/dp/B0F1KV6VKG",
+    "checked": "2027-01-01"
    }
   ],
   "34": [
@@ -718,14 +783,20 @@
     "store": "Sigma",
     "price": 499,
     "url": "https://sigma-computer.com/en/item?id=kotion-each-g5000-gaming-headset-with-mic-71-surround-sound-rgb-led-oyuu1xpxyuyv",
-    "checked": "2026-11-11T00:07:16.622Z"
+    "checked": "2027-01-01"
    },
    {
     "store": "Jumia",
-    "price": 649,
+    "price": 655,
     "url": "https://www.jumia.com.eg/slp/kotion-each-g9000-headset/",
     "note": "من صفحة بحث جوميا – اتأكد من البائع والتوفر",
-    "checked": "2026-12-19"
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 582,
+    "url": "https://www.amazon.eg/-/en/KOTION-EACH-G5000-Isolating-Gold-Plated/dp/B0GYJH7JXN",
+    "checked": "2027-01-01"
    }
   ],
   "51": [
@@ -895,10 +966,22 @@
    },
    {
     "store": "Jumia",
-    "price": 872,
-    "url": "https://www.jumia.com.eg/mlp-mechanical-keyboard/",
-    "note": "من صفحة قسم الكيبوردات الميكانيكال (Blue Switch) – اتأكد من البياع",
-    "checked": "2026-12-17"
+    "price": 899,
+    "url": "https://www.jumia.com.eg/t-dagger-arena-tgk321-mechanical-gaming-keyboard-with-60-key-travel-61-keys-with-blue-switches-and-rainbow-134348309.html",
+    "note": "اتأكد من البياع والتوفر",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Games World",
+    "price": 780,
+    "url": "https://www.gamesworldegypt.com/t-dagger-arena-t-tgk321-60-mechanical-gaming-keyboard-(blue-switch)-black",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Noon",
+    "price": 780,
+    "url": "https://www.noon.com/egypt-en/arena-tgk321-60-mechanical-gaming-keyboard-61-keys-blue-switch-rgb-rainbow-backlit-compact-wired-keyboard-with-usb-type-c-doubleshot-keycaps-floating-key-design-durable-50m-keystrokes-black/ZE3CADA4864E1CE5124F8Z/p/",
+    "checked": "2027-01-01"
    }
   ],
   "81": [
@@ -1073,6 +1156,25 @@
     "url": "https://www.jumia.com.eg/slp/havit-hv-mp830-gaming-mousepad",
     "note": "ظاهر في صفحة بحث هافيت – اتأكد من البياع",
     "checked": "2026-12-17"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 255,
+    "url": "https://www.amazon.eg/-/en/Mousepad-jacquard-protection-Non-Slip-Material/dp/B09N7R3DV1",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Noon",
+    "price": 250,
+    "url": "https://www.noon.com/egypt-en/havit-mp845-mousepad-with-premium-jacquard-edge-protection-non-slip-material-700-x-300-x-3-mm/N52270891A/p/",
+    "note": "باقي قطعتين بس عندهم",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Games World",
+    "price": 326,
+    "url": "https://www.gamesworldegypt.com/havit-mp845-gaming-mousepad-black",
+    "checked": "2027-01-01"
    }
   ],
   "94": [
@@ -1294,6 +1396,19 @@
     "url": "https://www.games2egypt.com/ar/Product/40358/anker-soundcore-r50i-nc-earbuds",
     "note": "اللون مش محدد في الصفحة",
     "checked": "2026-12-19"
+   },
+   {
+    "store": "Noon",
+    "price": 1480,
+    "note": "الأزرق، من صفحة الماركة عندهم",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Jumia",
+    "price": 1699,
+    "url": "https://www.jumia.com.eg/slp/anker-r50i-nc-blue/",
+    "note": "من صفحة بحث جوميا، اتأكد من البياع",
+    "checked": "2027-01-01"
    }
   ],
   "58": [
@@ -1309,6 +1424,20 @@
     "url": "https://www.games2egypt.com/ar/Product/40358/anker-soundcore-r50i-nc-earbuds",
     "note": "اللون مش محدد في الصفحة",
     "checked": "2026-12-19"
+   },
+   {
+    "store": "Noon",
+    "price": 1575,
+    "url": "https://www.noon.com/egypt-en/soundcore-r50i-nc-true-wireless-bluetooth-earbuds-a3959-black/N70126745V/p/",
+    "note": "فيه عروض تانية للأسود من 1,149 لـ 1,600",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Amazon.eg",
+    "price": 1277,
+    "url": "https://www.amazon.eg/-/en/Soundcore-Wireless-Bluetooth-Earphones-Cancelling/dp/B0DM9KBP4B",
+    "note": "سعر بياع على أمازون، اتأكد من الضمان",
+    "checked": "2027-01-01"
    }
   ],
   "59": [
@@ -1721,6 +1850,50 @@
     "note": "نسخة بقاعدة شحن. فيه بياع تاني في نفس الصفحة بـ 1,399",
     "checked": "2026-12-31"
    }
+  ],
+  "113": [
+   {
+    "store": "Games2Egypt",
+    "price": 4999,
+    "url": "https://www.games2egypt.com/Product/38033/gta-6-ps5-box-with-code-no-disc",
+    "note": "كود في علبة، بيشتغل على حسابات السعودية والإمارات",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Noon",
+    "price": 5299,
+    "url": "https://www.noon.com/egypt-en/ts-ae-en-gta-6-ps5/",
+    "note": "نسخة الإمارات، وفيه بياعين تانيين لحد 5,699",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Jumia",
+    "price": 5999,
+    "note": "نسخة الإمارات، من نتايج البحث، اتأكد من البياع",
+    "checked": "2027-01-01"
+   }
+  ],
+  "79": [
+   {
+    "store": "Noon",
+    "price": 299,
+    "url": "https://www.noon.com/egypt-en/genius-scorpion-k5-gaming-keyboard/Z03A9436DB2218444C485Z/p/",
+    "checked": "2027-01-01"
+   }
+  ],
+  "80": [
+   {
+    "store": "Amazon.eg",
+    "price": 799,
+    "url": "https://www.amazon.eg/-/en/XTRIKE-GK916-Gaming-Mechanical-Keyboard/dp/B0FBX1XZY3",
+    "checked": "2027-01-01"
+   },
+   {
+    "store": "Noon",
+    "price": 799,
+    "url": "https://www.noon.com/egypt-en/gk916-mechanical-gaming-keyboard-with-red-switches-rainbow-led-backlight-black/Z1AEE719D06E25A285038Z/p/",
+    "checked": "2027-01-01"
+   }
   ]
  },
  "sigmaUpdated": "2026-11-11T00:07:49.192Z",
@@ -1728,8 +1901,8 @@
   "101": "2026-12-29",
   "107": "2026-12-25",
   "56": "2026-12-21",
-  "57": "2026-12-19",
-  "58": "2026-12-19",
+  "57": "2027-01-01",
+  "58": "2027-01-01",
   "59": "2026-12-25",
   "60": "2026-12-25",
   "61": "2026-12-25",
@@ -1781,7 +1954,7 @@
   "85": "2026-12-31",
   "83": "2026-12-31",
   "90": "2026-12-31",
-  "38": "2026-12-15",
+  "38": "2027-01-01",
   "31": "2026-12-29",
   "15": "2026-12-29",
   "46": "2026-12-31",
@@ -1789,28 +1962,28 @@
   "82": "2026-12-29",
   "111": "2026-12-21",
   "112": "2026-12-21",
-  "113": "2026-12-17",
+  "113": "2027-01-01",
   "108": "2026-12-31",
   "87": "2026-12-31",
-  "32": "2026-12-17",
-  "30": "2026-12-17",
+  "32": "2027-01-01",
+  "30": "2027-01-01",
   "40": "2026-12-29",
-  "78": "2026-12-17",
-  "33": "2026-12-19",
+  "78": "2027-01-01",
+  "33": "2027-01-01",
   "55": "2026-12-21",
   "20": "2026-12-31",
   "21": "2026-12-31",
-  "80": "2026-12-17",
-  "79": "2026-12-17",
-  "93": "2026-12-17",
-  "16": "2026-12-19",
-  "17": "2026-12-19",
+  "80": "2027-01-01",
+  "79": "2027-01-01",
+  "93": "2027-01-01",
+  "16": "2027-01-01",
+  "17": "2027-01-01",
   "22": "2026-12-27",
-  "25": "2026-12-19",
-  "26": "2026-12-19",
-  "50": "2026-12-19",
+  "25": "2027-01-01",
+  "26": "2027-01-01",
+  "50": "2027-01-01",
   "89": "2026-12-19",
-  "14": "2026-12-19",
+  "14": "2027-01-01",
   "27": "2026-12-31",
   "35": "2026-12-23",
   "68": "2026-12-23",
@@ -1824,7 +1997,7 @@
   "98": "2026-12-23",
   "100": "2026-12-25",
   "114": "2026-12-25",
-  "115": "2026-12-17",
+  "115": "2027-01-01",
   "116": "2026-12-31",
   "117": "2026-12-31",
   "118": "2026-12-31",
