@@ -240,6 +240,16 @@ function renderShelves() {
   $("#showAllCount").textContent = `(${num(all.length)})`;
 }
 
+// «العروض» وإحنا فاتحين قايمة منتجات: قسم "عليها خصم" بيبقى مخفي، فبنرجّع الأقسام الأول وبعدها اللينك بينزل له عادي
+document.addEventListener("click", (e) => {
+  const a = e.target.closest?.('a[href$="#offers"]');
+  if (!a || a.pathname !== location.pathname || !$("#shelves").hidden || !products.length) return;
+  freshStart();
+  showAll = false;
+  setFilter("all");
+  // بعد ما الصفحة تترسم، عشان لو لسه بتنزل من ضغطة قبلها تروح للعروض برضه
+  requestAnimationFrame(() => ($("#offers") || $("#products")).scrollIntoView({ behavior: "smooth" }));
+}, true);
 // لينك "العروض" في الهيدر (./#offers) بيوصل لقسم "عليها خصم" بعد ما يترسم
 document.addEventListener("catalogloaded", () => {
   if (location.hash === "#offers") requestAnimationFrame(() => $("#offers")?.scrollIntoView());
@@ -252,15 +262,17 @@ $("#shelves").addEventListener("click", (e) => {
   if (!allBtn) return;
   const key = allBtn.dataset.shelfAll;
   showAll = true;
+  freshStart();
   if (key === "deals") { showDeals(); }
-  else if (key === "new") { filters.onSale = false; filters.sort = "newest"; $("#sortSel").value = "newest"; setFilter("all"); }
+  else if (key === "new") { filters.sort = "newest"; $("#sortSel").value = "newest"; setFilter("all"); }
   else if (key === "budget") { filters.max = String(BUDGET); filters.sort = "price-asc"; $("#sortSel").value = "price-asc"; setFilter("all"); }
   else setFilter(key);
   $("#products").scrollIntoView({ behavior: "smooth" });
 });
 // نفس العدد المكتوب على الزرار: المتوفر اللي عليه خصم بس
 function showDeals() {
-  Object.assign(filters, { onSale: true, inStockOnly: true, min: "", max: "", sort: "discount" });
+  freshStart();
+  Object.assign(filters, { onSale: true, inStockOnly: true, sort: "discount" });
   $("#sortSel").value = "discount";
   setFilter(QUICK_CAT && categories[QUICK_CAT] ? QUICK_CAT : "all");
 }
@@ -316,10 +328,19 @@ $("#filterPanel").addEventListener("input", (e) => {
   clearTimeout(priceTimer);
   priceTimer = setTimeout(renderProducts, 350);
 });
-document.addEventListener("click", (e) => {
-  if (!e.target.closest("[data-clear-filters]")) return;
+function clearFilters() {
   Object.assign(filters, { min: "", max: "", inStockOnly: false, onSale: false });
   ["brands", "ram", "storage"].forEach((k) => filters[k].clear());
+}
+// أي زرار بيفتح قايمة جديدة («عرض الكل»، كارت قسم، ماركة): مفيش فلتر أو بحث قديم يفضل شغال فوقه، عشان العدد المكتوب يساوي اللي بيفتح
+function freshStart() {
+  clearFilters();
+  filters.sort = $("#sortSel").value = "";
+  query = $("#searchInput").value = "";
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-clear-filters]")) return;
+  clearFilters();
   renderProducts();
 });
 
@@ -334,7 +355,11 @@ $("#tabs").addEventListener("click", (e) => {
   const tab = e.target.closest(".tab");
   if (!tab) return;
   showAll = true;
-  setFilter(tab.dataset.filter);
+  filter = tab.dataset.filter;
+  pickIds = null;
+  // الفلتر بيكمّل مع العميل من قسم لقسم، إلا لو مالوش ولا منتج في القسم الجديد (زي ماركة مش موجودة فيه): بيتمسح بدل صفحة فاضية
+  if (activeFilterCount() && baseList().length && !applyFilters(baseList()).length) clearFilters();
+  setFilter(filter);
   // النتايج بتظهر تحت الفلتر — بننزل لها عشان العميل يشوف إن القسم اتغيّر
   const target = grid.hidden || !grid.children.length ? $("#emptyState") : grid;
   const top = target.getBoundingClientRect().top;
@@ -452,8 +477,7 @@ document.addEventListener("click", (e) => {
   if (!el) return;
   e.preventDefault();
   showAll = true;
-  filters.onSale = false;
-  query = $("#searchInput").value = ""; // اختار قسم: البحث القديم مايفضلش شغال فوقه ويطلّع "لا توجد منتجات"
+  freshStart();
   setFilter(el.dataset.filter || el.dataset.jump);
   $("#products").scrollIntoView({ behavior: "smooth" });
 });
@@ -552,7 +576,8 @@ $("#quickChips")?.addEventListener("click", (e) => {
 $("#quickAll")?.addEventListener("click", () => {
   showAll = true;
   if (quickMax) {
-    Object.assign(filters, { max: quickMax, min: "", onSale: false, inStockOnly: true, sort: "price-desc" });
+    freshStart();
+    Object.assign(filters, { max: quickMax, inStockOnly: true, sort: "price-desc" });
     $("#sortSel").value = filters.sort;
     setFilter(QUICK_CAT && categories[QUICK_CAT] ? QUICK_CAT : "all");
   } else showDeals();
@@ -849,7 +874,7 @@ document.addEventListener("catalogloaded", renderBrands);
 $("#brandsTrack")?.addEventListener("click", (e) => {
   const b = e.target.closest("[data-brand]");
   if (!b) return;
-  filters.brands.clear();
+  freshStart();
   filters.brands.add(b.dataset.brand);
   showAll = true;
   setFilter("all");
