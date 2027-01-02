@@ -1,6 +1,6 @@
 // تصاميم اليوم: G305، T-Dagger Arena، Kumara، 3 ماوسات Attack Shark، G435
 const c=document.getElementById('c');let g,W,H,S,Q,BOX;const IM={},isAr=s=>/[\u0600-\u06FF]/.test(s),WH='#fff';
-window.ready=Promise.all([...['27-3','27-1','35-1','34-1','78-3','x11','v3','v6','sea','shark'].map(n=>new Promise((r,j)=>{const i=new Image();i.onload=r;i.onerror=j;i.src=n+'.png';IM[n]=i})),...['900 40px A','600 40px A','900 40px O'].map(f=>document.fonts.load(f,'سعر G5'))]);
+window.ready=Promise.all([...['27-3','27-1','35-1','34-1','78-3','x11','v3','v6','sea','shark','ic'].map(n=>new Promise((r,j)=>{const i=new Image();i.onload=r;i.onerror=j;i.src=n+'.png';IM[n]=i})),...['900 40px A','600 40px A','900 40px O'].map(f=>document.fonts.load(f,'سعر G5'))]);
 function F(s,z,o){g.font=`${o.w||900} ${z}px ${isAr(s)?'A':'O'}`;g.direction=isAr(s)?'rtl':'ltr';g.textAlign='center';g.textBaseline='alphabetic';return g.measureText(s)}
 function tx(s,x,top,z,col,o={}){let m=F(s,z,o);const mw=o.mw||920;if(m.width>mw){z*=mw/m.width;m=F(s,z,o)}const A=m.actualBoundingBoxAscent,D=m.actualBoundingBoxDescent;g.fillStyle=col;g.fillText(s,x,top+A);if(!o.bg)BOX.push([s,x-m.actualBoundingBoxLeft,top,x+m.actualBoundingBoxRight,top+A+D]);return top+A+D}
 function mid(s,x,cy,z,col,o={}){let m=F(s,z,o);const mw=o.mw||920;if(m.width>mw){z*=mw/m.width;m=F(s,z,o)}return tx(s,x,cy-(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)/2,z,col,o)}
@@ -35,6 +35,11 @@ sharks(){const i=IM.sea;g.drawImage(i,0,S?0:Q?330:200,1080,H,0,0,W,H);[[40,.3,15
  M.forEach((m,k)=>{const q=IM[m[0]];im(m[0],X[k],top+mh/2+(k==1?-P(18,14,8):0),mh*q.width/q.height,0,'rgba(0,30,60,.5)')});
  const cw=300,ct=top+mh+P(44,38,28),ch=P(300,272,218);M.forEach((m,k)=>{g.fillStyle=WH;g.beginPath();g.roundRect(X[k]-cw/2,ct,cw,ch,34);g.fill();let e=tx(m[1],X[k],ct+P(36,30,22),P(64,60,50),IK,{mw:250});e=tx(m[2],X[k],e+P(26,24,16),P(34,33,30),'#0A6E93',{w:600,mw:256});tx(m[3]+' ج.م',X[k],e+P(36,30,20),P(54,52,46),IK,{mw:250})});
  return[ct+ch+P(36,38,28),WH,'#FFE14D']},
+qr(){const B='#1E4FE0',IK='#0B1440';g.fillStyle=B;g.fillRect(0,0,W,H);g.fillStyle='#3C6BFF';g.beginPath();g.arc(540,P(930,700,560),P(620,590,500),0,7);g.fill();
+ let y=tx('المتجر كله',540,P(270,84,52),P(150,136,104),WH);y=tx('في صورة واحدة',540,y+P(30,26,18),P(92,84,66),'#FFD84A');
+ const n=QRM.length,z=P(650,650,510),t=y+P(54,48,34),L=540-z/2;g.save();g.shadowColor='rgba(0,10,70,.4)';g.shadowBlur=100;g.shadowOffsetY=50;g.fillStyle=WH;g.beginPath();g.roundRect(L,t,z,z,48);g.fill();g.restore();
+ const m=z/(n+8);g.fillStyle=IK;QRM.forEach((r,j)=>r.forEach((v,i)=>{if(v)g.fillRect(L+(i+4)*m,t+(j+4)*m,m+.3,m+.3)}));
+ y=t+z+P(60,46,32);y=tx('افتح الكاميرا ووجّهها على المربع',540,y,P(52,48,40),WH,{w:600,mw:900});tx('gtechmasr.com',540,y+P(30,26,18),P(70,64,52),'#FFD84A');return null},
 g435(){const IK='#10180A',L='#C8F135';g.fillStyle=L;g.fillRect(0,0,W,H);const cy=P(830,612,478),wy=cy+P(30,20,10);
  // سلك مقطوع من الناحيتين
  const wire=(d)=>{g.strokeStyle=IK;g.lineCap='round';g.lineJoin='round';g.lineWidth=P(26,24,20);g.beginPath();const e=540+d*P(440,440,410),x0=540+d*640;g.moveTo(x0,wy+150);g.bezierCurveTo(540+d*560,wy+190,540+d*520,wy-60,e,wy-20);g.stroke();['#E2602B','#F5F7EC','#2F7BFF'].forEach((k,i)=>{g.strokeStyle=k;g.lineWidth=7;g.beginPath();g.moveTo(e-d*8,wy-20);g.quadraticCurveTo(e-d*26,wy-20+(i-1)*6,e-d*48,wy-20+(i-1)*24);g.stroke()})};
@@ -45,7 +50,7 @@ g435(){const IK='#10180A',L='#C8F135';g.fillStyle=L;g.fillRect(0,0,W,H);const cy
  chips(['دونجل وبلوتوث','لحد 18 ساعة','PC وPS5 والموبايل'],y+P(66,58,50),P(68,64,56),IK,L,P(36,34,31));
  return[y+P(122,112,100),IK,IK,L,'3,749 ج.م',IK]}};
 window.draw=(k,w,h)=>{W=w;H=h;S=h>1500;Q=h<1200;BOX=[];c.width=2*w;c.height=2*h;g=c.getContext('2d');g.scale(2,2);g.imageSmoothingQuality='high';
- const[y,col,ac,pc,pr,pb]=D[k]();if(pr){ // السعر ناحية والموقع ناحية
+ const[y,col,ac,pc,pr,pb]=D[k]()||[];if(y==null);else if(pr){ // السعر ناحية والموقع ناحية
   const h=P(112,104,88),cy=y+h/2;pill(pr,770,cy,h,pb||col,pb?pc:WH,P(62,58,50),{bw:420,r:30});let e=tx('الدفع عند الاستلام',310,cy-h/2+4,P(40,37,33),col,{w:600,mw:440});tx('gtechmasr.com',310,e+P(20,18,14),P(48,45,39),ac,{mw:440})}else foot(y,col,ac);
  const R=[];for(let i=0;i<BOX.length;i++){const p=BOX[i];if(p[1]<78||p[3]>1002)R.push('EDGE '+p[0]+' '+Math.round(Math.min(p[1],1080-p[3])));if(S&&p[4]>1552)R.push('LOW '+p[0]+Math.round(p[4]));if(!S&&p[4]>h-36)R.push('BOT '+p[0]+Math.round(h-p[4]));for(let j=i+1;j<BOX.length;j++){const q=BOX[j];if(Math.min(p[3],q[3])>Math.max(p[1],q[1])){const v=Math.round(Math.max(p[2],q[2])-Math.min(p[4],q[4]));if(v<12)R.push(v+' '+p[0]+' | '+q[0])}}}
  return[c.toDataURL('image/jpeg',.92).slice(23),R,Math.round(h-Math.max(...BOX.map(b=>b[4])))]};
